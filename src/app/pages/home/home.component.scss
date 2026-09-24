@@ -321,7 +321,9 @@
     transition: transform var(--ease-dur) var(--ease-out);
   }
 
-  &:hover {
+  // Teclado recebe o mesmo retorno visual do mouse.
+  &:hover,
+  &:focus-visible {
     transform: translateY(-4px);
     border-color: var(--c-teal);
     box-shadow: var(--sh-md);
@@ -331,8 +333,10 @@
     }
 
     .card__go {
-      opacity: 1;
-      transform: translate(0, 0);
+      background: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+      transform: rotate(-45deg);
     }
 
     .card__icon img {
@@ -379,6 +383,8 @@
   max-width: 42ch;
 }
 
+// Sempre visível, para o card se anunciar como link também no toque.
+// Em repouso é um contorno; no hover/foco vira o botão cheio.
 .card__go {
   position: absolute;
   top: var(--space-7);
@@ -387,13 +393,13 @@
   place-items: center;
   width: 34px;
   height: 34px;
+  border: 1px solid var(--c-teal);
   border-radius: var(--r-full);
-  background: var(--signal);
-  color: var(--on-signal);
-  opacity: 0;
-  transform: translate(-6px, 6px);
+  color: var(--c-teal);
   transition:
-    opacity var(--ease-dur) var(--ease-out),
+    background var(--ease-dur) var(--ease-out),
+    border-color var(--ease-dur) var(--ease-out),
+    color var(--ease-dur) var(--ease-out),
     transform var(--ease-dur) var(--ease-out);
 }
 

@@ -116,6 +116,8 @@
               <h3 class="card__title">{{ service.labelKey | translate }}</h3>
               <p class="card__blurb">{{ service.blurbKey | translate }}</p>
 
+              <!-- Sempre visível: no toque não existe hover, e a seta
+                   escondida não dizia a ninguém que o card é um link. -->
               <span class="card__go" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
                   <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
