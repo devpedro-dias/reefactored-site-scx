@@ -8,6 +8,13 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Notícias do MDIC via função (netlify/functions/noticias.mjs). Precisa
+# vir antes do redirect abaixo, que capturaria /api/* também.
+[[redirects]]
+  from = "/api/noticias"
+  to = "/.netlify/functions/noticias"
+  status = 200
+
 # O Angular resolve as rotas no cliente. Sem este redirect, abrir
 # /frete-maritimo direto (ou recarregar a página) devolve 404, porque o
 # servidor procura um arquivo que não existe. O status 200 entrega o

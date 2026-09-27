@@ -1,0 +1,153 @@
+<!-- Se o feed falhar logo de cara a seção some inteira: um bloco vazio
+     ou uma mensagem de erro na home diria mais sobre o gov.br do que
+     sobre a SCX. -->
+@if (!oculta()) {
+  <section class="news">
+    <div class="news__inner">
+      <header class="news__head" appReveal>
+        <div>
+          <p class="u-eyebrow">{{ 'home.news.eyebrow' | translate }}</p>
+          <h2>{{ 'home.news.title' | translate }}</h2>
+        </div>
+
+        <a class="news__more" [href]="maisUrl()" target="_blank" rel="noopener">
+          {{ 'home.news.more' | translate }}
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M4 10l6-6M5 4h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </header>
+
+      <div class="news__bar">
+        <div class="tabs" role="tablist" [attr.aria-label]="'home.news.title' | translate">
+          @for (a of abas; track a.id; let i = $index) {
+            <button
+              #botaoAba
+              type="button"
+              role="tab"
+              class="tabs__tab"
+              [id]="'aba-' + a.id"
+              [class.is-active]="aba() === a.id"
+              [attr.aria-selected]="aba() === a.id"
+              [attr.tabindex]="aba() === a.id ? 0 : -1"
+              aria-controls="noticias-painel"
+              (click)="selecionar(a.id)"
+              (keydown)="navegarAbas($event, i)"
+            >
+              {{ 'home.news.tabs.' + a.id | translate }}
+            </button>
+          }
+        </div>
+
+        @if (estado() === 'ok' && totalPaginas() > 1) {
+          <div class="arrows">
+            <button type="button" class="arrows__btn" [attr.aria-label]="'home.news.prev' | translate" (click)="adiar(); anterior()">
+              <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M12 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="arrows__btn" [attr.aria-label]="'home.news.next' | translate" (click)="adiar(); proxima()">
+              <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- Hover e foco pausam o autoplay enquanto duram; seta, bolinha
+           ou arrasto só adiam o próximo passo. -->
+      <div
+        id="noticias-painel"
+        class="news__panel"
+        role="tabpanel"
+        [attr.aria-labelledby]="'aba-' + aba()"
+        [attr.aria-busy]="estado() === 'carregando'"
+        aria-roledescription="carrossel"
+        (mouseenter)="pausar('hover')"
+        (mouseleave)="retomar('hover')"
+        (focusin)="aoFocar($event)"
+        (focusout)="retomar('foco')"
+      >
+        @switch (estado()) {
+          @case ('ok') {
+            <ul #trilha class="track" role="list" (scroll)="aoRolar()" (pointerdown)="adiar()">
+              @for (noticia of noticias(); track noticia.link; let i = $index) {
+                <li
+                  class="track__slide"
+                  role="group"
+                  aria-roledescription="slide"
+                  [attr.aria-label]="(i + 1) + ' / ' + noticias().length"
+                >
+                  <a class="item" [href]="noticia.link" target="_blank" rel="noopener">
+                    <span class="item__meta u-mono">
+                      @if (noticia.data) {
+                        <time [attr.datetime]="noticia.data.toISOString()">
+                          {{ noticia.data | date: 'dd MMM yyyy' : '' : locale() }}
+                        </time>
+                      }
+                      @if (noticia.tema) {
+                        <span class="item__tag">{{ noticia.tema }}</span>
+                      }
+                    </span>
+
+                    <h3 class="item__title">{{ noticia.titulo }}</h3>
+
+                    @if (noticia.resumo) {
+                      <p class="item__summary">{{ noticia.resumo }}</p>
+                    }
+
+                    <span class="item__go">
+                      {{ 'home.news.read' | translate }}
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+
+            @if (totalPaginas() > 1) {
+              <div class="dots">
+                @for (p of paginas(); track p) {
+                  <button
+                    type="button"
+                    class="dots__dot"
+                    [class.is-active]="pagina() === p"
+                    [attr.aria-current]="pagina() === p"
+                    [attr.aria-label]="'home.news.page' | translate: { n: p + 1 }"
+                    (click)="adiar(); irPara(p)"
+                  ></button>
+                }
+              </div>
+            }
+          }
+
+          @case ('erro') {
+            <p class="news__error">
+              {{ 'home.news.error' | translate }}
+              <a [href]="maisUrl()" target="_blank" rel="noopener">{{ 'home.news.more' | translate }}</a>
+            </p>
+          }
+
+          @default {
+            <ul class="track" role="list" aria-hidden="true">
+              @for (skeleton of [0, 1, 2]; track skeleton) {
+                <li class="track__slide item item--loading">
+                  <span class="item__meta"></span>
+                  <span class="item__title"></span>
+                  <span class="item__summary"></span>
+                </li>
+              }
+            </ul>
+            <p class="u-sr-only">{{ 'common.loading' | translate }}</p>
+          }
+        }
+      </div>
+
+      <!-- Conteúdo do gov.br sob CC BY-ND 3.0: exige citar a fonte. -->
+      <p class="news__source">{{ 'home.news.source' | translate }}</p>
+    </div>
+  </section>
+}

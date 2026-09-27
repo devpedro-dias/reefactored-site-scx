@@ -56,6 +56,23 @@
     "services": {
       "eyebrow": "O que fazemos"
     },
+    "news": {
+      "eyebrow": "Comércio exterior em pauta",
+      "title": "Últimas notícias do MDIC",
+      "more": "Ver mais no gov.br",
+      "read": "Ler no gov.br",
+      "source": "Fonte: Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) – gov.br. Conteúdo em português.",
+      "tabs": {
+        "geral": "Geral",
+        "comex": "Comércio Exterior",
+        "exportacao": "Exportação",
+        "industria": "Indústria"
+      },
+      "prev": "Notícias anteriores",
+      "next": "Próximas notícias",
+      "page": "Página {{n}}",
+      "error": "Não foi possível carregar as notícias deste tema agora."
+    },
     "serviceBlurb": {
       "freteMaritimo": "FCL, LCL, Break Bulk, Ro-Ro e cargas de projeto, com tarifas competitivas e tempos de trânsito rápidos.",
       "freteAereo": "Consolidação programada, porta a porta e fretamento para cargas urgentes, perecíveis e farmacêuticas.",

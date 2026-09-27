@@ -7,6 +7,7 @@ import { HeaderComponent } from '../../components/header/header.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { CotacaoComponent } from '../../components/cotacao/cotacao.component';
 import { GlobeComponent } from '../../components/globe/globe.component';
+import { NoticiasComponent } from '../../components/noticias/noticias.component';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { TICKER_PORTS } from '../../data/ports';
 
@@ -28,6 +29,7 @@ interface Service {
     FooterComponent,
     CotacaoComponent,
     GlobeComponent,
+    NoticiasComponent,
     RevealDirective,
   ],
   templateUrl: './home.component.html',

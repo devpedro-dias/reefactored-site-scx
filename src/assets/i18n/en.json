@@ -56,6 +56,23 @@
     "services": {
       "eyebrow": "What we do"
     },
+    "news": {
+      "eyebrow": "Foreign trade news",
+      "title": "Latest from Brazil’s MDIC",
+      "more": "See more on gov.br",
+      "read": "Read on gov.br",
+      "source": "Source: Brazilian Ministry of Development, Industry, Trade and Services (MDIC) – gov.br. Content in Portuguese.",
+      "tabs": {
+        "geral": "General",
+        "comex": "Foreign Trade",
+        "exportacao": "Exports",
+        "industria": "Industry"
+      },
+      "prev": "Previous news",
+      "next": "Next news",
+      "page": "Page {{n}}",
+      "error": "We couldn’t load the news for this topic right now."
+    },
     "serviceBlurb": {
       "freteMaritimo": "FCL, LCL, Break Bulk, Ro-Ro and project cargo, with competitive rates and fast transit times.",
       "freteAereo": "Scheduled consolidation, door-to-door and charter for urgent, perishable and pharmaceutical cargo.",
