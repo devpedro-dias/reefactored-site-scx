@@ -28,9 +28,10 @@
     aspect-ratio: 4 / 3;
     max-height: 62svh;
     object-fit: cover;
-    // O mastro começa a ~8% do topo da foto. A 42% o recorte comia 15%
-    // e decepava o mastro e a ponte; a 12% sobra menos de 3%.
-    object-position: center 12%;
+    // O mastro começa a ~8% do topo da foto e a espuma da proa vai até
+    // ~85%. A 12% o recorte caía todo embaixo e cortava o mar sendo
+    // aberto; a 30% ele se divide, sem chegar ao mastro.
+    object-position: center 30%;
     // Mesmo tratamento das fotos nas páginas de serviço.
     filter: var(--duotone);
     // O filtro cria um contexto de empilhamento e promove a imagem para
@@ -41,7 +42,7 @@
 
     @include respond-to(tablet) {
       aspect-ratio: 16 / 9;
-      max-height: 76svh;
+      max-height: 84svh;
     }
   }
 
