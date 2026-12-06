@@ -30,9 +30,16 @@
     "contato": "Contato"
   },
   "cotacao": {
-    "title": "Cotação do dia",
-    "subtitle": "Câmbio de referência",
-    "note": "Valores de referência, atualizados no último dia útil."
+    "title": "PTAX de",
+    "subtitle": "Câmbio oficial · Banco Central",
+    "sell": "venda",
+    "buy": "compra",
+    "currency": {
+      "USD": "Dólar americano",
+      "EUR": "Euro"
+    },
+    "note": "PTAX de fechamento do Banco Central, publicada por volta das 13h de cada dia útil. A variação é sobre o fechamento anterior.",
+    "error": "A cotação está indisponível no momento. Consulte em"
   },
   "home": {
     "title": "Serviços Logísticos",

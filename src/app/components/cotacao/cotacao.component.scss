@@ -69,6 +69,15 @@
 .rate__name {
   font-size: var(--t-xs);
   color: var(--on-surface-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+// Dólar subindo não é "bom" nem "ruim" para quem lê — depende de quem
+// importa ou exporta. Por isso só a seta indica a direção, sem verde/vermelho.
+.rate__change {
+  white-space: nowrap;
+  margin-left: var(--space-1);
+  color: var(--on-surface);
 }
 
 // Nota de rodapé do painel: presente, mas discreta — é ressalva, não dado.
@@ -124,5 +133,15 @@
   .rate--loading .rate__code,
   .rate--loading .rate__value {
     animation: none;
+  }
+}
+
+// Sem cotação, a nota vira a mensagem: precisa ser lida, então sem esmaecer.
+.rate-panel__note--error {
+  font-size: var(--t-sm);
+  opacity: 1;
+
+  a {
+    color: var(--c-teal);
   }
 }
