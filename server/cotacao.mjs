@@ -10,8 +10,8 @@
 // Fim de semana e feriado não têm boletim, então a janela de busca recua
 // alguns dias para sempre achar o último dia útil.
 //
-// A função busca no BCB e devolve um JSON enxuto, com cache na CDN: cada
-// visitante não gera uma consulta ao Olinda, que costuma ser lento.
+// A função busca no BCB e devolve um JSON enxuto, com cache na CDN que se
+// renova a cada visita (ver os cabeçalhos em `cotacaoResponse`).
 
 export const MOEDAS = ['USD', 'EUR'];
 
@@ -92,11 +92,17 @@ export async function cotacaoResponse() {
   return new Response(JSON.stringify({ fonte: 'BCB — PTAX', moedas }), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'public, max-age=300',
-      // A PTAX muda uma vez por dia útil. 30 min na CDN deixa o fechamento
-      // novo no ar logo depois das 13h; se o BCB cair, o último bom segue
-      // sendo servido por até um dia.
-      'CDN-Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400, stale-if-error=86400',
+      // Cada visita atualiza a cotação para a próxima: a CDN responde na
+      // hora com a versão guardada (a do visitante anterior) e, em segundo
+      // plano, busca de novo no BCB e guarda o resultado. Ninguém espera o
+      // Olinda, e o número nunca fica mais velho que a visita anterior.
+      // Se o BCB cair, o último valor bom segue no ar por até um dia.
+      // O navegador não guarda nada: toda entrada na página pergunta à CDN.
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+      'CDN-Cache-Control': 'public, s-maxage=1, stale-while-revalidate=86400, stale-if-error=86400',
+      // Na Netlify, `durable` divide o cache entre os nós da borda — sem
+      // ele cada região teria a própria cópia e a própria "visita anterior".
+      'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=1, stale-while-revalidate=86400',
     },
   });
 }
