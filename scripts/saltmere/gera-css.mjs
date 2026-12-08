@@ -12,7 +12,7 @@ const fonte = ordem.map((n) => readFileSync(resolve(aqui, 'estilo', `${n}.css`),
 
 // classes que os módulos ligam no <html>: o seletor que começa por uma delas se prende ao próprio html.sm
 const ESTADO = ['js', 'abrindo', 'reduzido', 'toque', 'grao-mascara', 'filtros-on', 'mar-vivo', 'mar-coberto',
-  'cta-sumido', 'servicos-vivo', 'servicos-texto', 'rodape-vivo', 'tela-viva'];
+  'cta-sumido', 'topo-vivo', 'servicos-vivo', 'servicos-texto', 'rodape-vivo', 'tela-viva'];
 const RAIZ = 'html.sm';
 
 const prefixa = (sel) => {

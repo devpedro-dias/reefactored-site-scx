@@ -4,6 +4,7 @@ import {
   DestroyRef,
   DOCUMENT,
   ElementRef,
+  HostListener,
   Input,
   computed,
   inject,
@@ -76,6 +77,19 @@ export class ServiceLayoutComponent implements AfterViewInit {
     // a página abre já coberta pelo mar se veio de uma travessia
     chegar();
     this.destroyRef.onDestroy(() => this.html.classList.remove('sm'));
+  }
+
+  /** a página já desceu além da abertura (o botão de voltar ao topo aparece) */
+  readonly rolou = signal(false);
+
+  @HostListener('window:scroll')
+  aoRolar(): void {
+    this.rolou.set(window.scrollY > window.innerHeight * 0.6);
+  }
+
+  voltaAoTopo(): void {
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
   }
 
   ngAfterViewInit(): void {

@@ -20,15 +20,15 @@
     <div class="rodape__col rodape__col--redes"><p class="rodape__titulo"><span class="corte"><span>%texto:RODAPE.titulos.redes%</span></span></p><ul class="rodape__redes"><!-- @lista rodape-redes --></ul></div>
     <div class="rodape__col rodape__col--contato"><p class="rodape__titulo"><span class="corte"><span>%texto:RODAPE.titulos.contato%</span></span></p><ul class="rodape__contatos"><!-- @lista rodape-contato --></ul></div>
   </nav>
-  <div class="rodape__palavra" aria-hidden="true">
-    <canvas class="rodape__gl"></canvas>
-    <p class="rodape__palavra-txt grao-g">%letras:MARCA.palavra%</p>
-  </div>
+  <!-- a linha do pé fica antes da palavra gigante; o "voltar ao topo" é o botão redondo fixo (topo.html) -->
   <div class="rodape__pe grao-p">
     <p><span class="corte"><span>%marca:razao%</span></span></p>
     <p><span class="corte"><span>%marca:cidades%</span></span></p>
     <p><span class="corte"><span>© %texto:RODAPE.desde%–%marca:ano% %marca:nome%</span></span></p>
     <p class="rodape__credito"><span class="corte"><span>%marca:creditoTexto% <a href="%marca:creditoUrl%" target="_blank" rel="noopener">%marca:creditoNome% <span aria-hidden="true">↗</span></a></span></span></p>
-    <a href="#inicio"><span class="corte"><span>%texto:RODAPE.voltar%</span></span></a>
+  </div>
+  <div class="rodape__palavra" aria-hidden="true">
+    <canvas class="rodape__gl"></canvas>
+    <p class="rodape__palavra-txt grao-g">%letras:MARCA.palavra%</p>
   </div>
 </footer>

@@ -27,10 +27,23 @@ export function iniciaRodape() {
     txt.appendChild(medida);
     const tam = cabe(medida, util, { min: 40 });
     medida.remove();
-    if (tam) raiz.style.setProperty('--palavra-pe', `${tam.toFixed(2)}px`);
+    if (!tam) return;
+    raiz.style.setProperty('--palavra-pe', `${tam.toFixed(2)}px`);
+    // a medida acima é de um texto corrido; as letras da palavra são caixas separadas (sem o kerning entre elas) e saíam
+    // ~1,5% mais largas, cortando o X na borda: corrige pela largura de verdade das letras
+    const ls = [...txt.querySelectorAll('.l')].map((l) => l.getBoundingClientRect());
+    const real = ls.length ? Math.max(...ls.map((r) => r.right)) - Math.min(...ls.map((r) => r.left)) : 0;
+    if (real > util) raiz.style.setProperty('--palavra-pe', `${(tam * util / real).toFixed(2)}px`);
   };
   document.fonts.ready.then(() => { ajusta(); ScrollTrigger.refresh(); });
   aoMudarLargura(() => { ajusta(); ScrollTrigger.refresh(); });
+
+  // o botão redondo de voltar ao topo aparece quando a abertura já saiu da tela
+  ScrollTrigger.create({
+    trigger: '.hero', start: 'bottom 40%',
+    onEnter: () => raiz.classList.add('topo-vivo'),
+    onLeaveBack: () => raiz.classList.remove('topo-vivo'),
+  });
 
   // o botão de cotação sai de cena quando o rodapé chega perto do topo
   ScrollTrigger.create({

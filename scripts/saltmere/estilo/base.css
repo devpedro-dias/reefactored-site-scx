@@ -107,6 +107,26 @@ main, .rodape { position: relative; z-index: 1; }
   .cta-fixo::after { display: none; }
 }
 
+/* voltar ao topo: o botão redondo fixo embaixo à direita, que aparece depois da abertura (no celular, acima do botão de
+   cotação, que fica no pé) */
+.topo-btn {
+  position: fixed; right: var(--margem); bottom: var(--margem); z-index: 80;
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--espuma); color: var(--abismo); box-shadow: 0 6px 22px rgba(0, 0, 0, .35);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.9);
+  transition: opacity .35s linear, transform .5s var(--expo), visibility 0s linear .35s, background .3s linear;
+}
+.topo-vivo .topo-btn { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.topo-btn svg { transition: transform .5s var(--expo); }
+@media (hover: hover) and (pointer: fine) {
+  .topo-btn:hover { background: var(--sinal); }
+  .topo-btn:hover svg { transform: translateY(-3px); }
+}
+@media (max-width: 899px) {
+  .topo-btn { width: 46px; height: 46px; bottom: calc(var(--margem) + 44px + 12px + env(safe-area-inset-bottom, 0px)); }
+  .cta-sumido .topo-btn { bottom: calc(var(--margem) + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* grão de filme por cima de tudo: o ladrilho troca de lugar uns 11 quadros por segundo */
 .grao {
   position: fixed; inset: -140px; z-index: 85; pointer-events: none;

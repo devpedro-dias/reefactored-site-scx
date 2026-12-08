@@ -192,6 +192,21 @@ a { color: inherit; text-decoration: none; }
 .svc-pe__credito a { color: var(--sinal); transition: color .3s linear; }
 @media (hover: hover) and (pointer: fine) { .svc-pe__credito a:hover { color: var(--espuma); } }
 
+// voltar ao topo: redondo, fixo embaixo à direita (o mesmo da home)
+.svc-topo-btn {
+  position: fixed; right: var(--margem); bottom: var(--margem); z-index: 80;
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--espuma); color: var(--abismo); box-shadow: 0 6px 22px rgba(0, 0, 0, .35);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.9);
+  transition: opacity .35s linear, transform .5s var(--expo), visibility 0s linear .35s, background .3s linear;
+  svg { transition: transform .5s var(--expo); }
+}
+.svc-topo-btn--vivo { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .svc-topo-btn:hover { background: var(--sinal); }
+  .svc-topo-btn:hover svg { transform: translateY(-3px); }
+}
+
 // ---------------------------------------------------------------- celular
 @media (max-width: 899px) {
   .svc-topo__marca, .svc-topo__nav { display: none; }
@@ -212,6 +227,7 @@ a { color: inherit; text-decoration: none; }
   .svc-lista__nota { margin-left: var(--margem); }
   .svc-outros__lista { font-size: calc(34 * var(--u)); }
   .svc-outros__lista a span:last-child { opacity: 1; transform: none; }
+  .svc-topo-btn { width: 46px; height: 46px; }
   .svc-pe { row-gap: .5em; p:nth-child(n), > a { grid-column: 1 / -1; justify-self: start; } }
 }
 
