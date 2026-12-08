@@ -107,14 +107,14 @@ main, .rodape { position: relative; z-index: 1; }
   .cta-fixo::after { display: none; }
 }
 
-/* o idioma na barra de cima: um botão redondo com o ícone de tradução (o mesmo jeito do de voltar ao topo), preso como o botão de cotação e à esquerda dele (--cta-w: a largura do botão, medida no
-   motion/rodape.js); a língua atual fica acesa e sublinhada */
+/* o idioma: um botão redondo com o ícone de tradução, fixo no canto de baixo à direita, logo acima do de voltar ao topo; ele
+   fica sempre visível (o de voltar ao topo só aparece depois da abertura); o clique leva para a outra língua */
 .idioma-fixo {
-  position: fixed; top: calc(var(--margem) + .56 * var(--rotulo) - 22px); right: calc(var(--margem) + var(--cta-w, 9em) + 22px); z-index: 80;
-  transition: opacity .35s linear;
+  position: fixed; right: var(--margem); bottom: calc(var(--margem) + 52px + 12px); z-index: 80;
+  transition: opacity .35s linear, bottom .5s var(--expo);
 }
 .idioma-btn {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; padding: 0; border: 0; cursor: pointer;
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; padding: 0; border: 0; cursor: pointer;
   background: var(--espuma); color: var(--abismo); box-shadow: 0 6px 22px rgba(0, 0, 0, .35); transition: background .3s linear;
 }
 .idioma-btn svg { transition: transform .5s var(--expo); }
@@ -124,7 +124,10 @@ main, .rodape { position: relative; z-index: 1; }
 }
 .abrindo .idioma-fixo { visibility: hidden; }
 @media (max-width: 899px) {
-  .idioma-fixo { top: var(--margem); right: var(--margem); }
+  /* no celular a pilha fica acima do botão de cotação, que mora no pé: idioma, voltar ao topo e cotação */
+  .idioma-btn { width: 46px; height: 46px; }
+  .idioma-fixo { bottom: calc(var(--margem) + 44px + 12px + 46px + 12px + env(safe-area-inset-bottom, 0px)); }
+  .cta-sumido .idioma-fixo { bottom: calc(var(--margem) + 46px + 12px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* voltar ao topo: o botão redondo fixo embaixo à direita, que aparece depois da abertura (no celular, acima do botão de
