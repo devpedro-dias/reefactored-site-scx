@@ -92,11 +92,6 @@ export const RODAPE = {
     ['Contact', '/contato'],
   ],
   titulos: { pagina: 'Navigation', oficiais: 'Additional information', redes: 'Social media', contato: 'Contact' },
-  redes: [
-    ['LinkedIn', 'https://www.linkedin.com/in/scxagenciamentos-5a060b109'],
-    ['Facebook', 'https://www.facebook.com/SCXAGENCIAMENTOS/'],
-    ['X', 'https://www.twitter.com/SCXAGENCIAMENTO'],
-  ],
   voltar: 'Back to top',
 };
 

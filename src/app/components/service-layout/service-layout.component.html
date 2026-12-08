@@ -156,7 +156,16 @@
       <p class="svc-mapa__titulo">{{ 'footer.socialMedia' | translate }}</p>
       <ul>
         @for (l of rodape.redes; track l[1]) {
-          <li><a [href]="l[1]" target="_blank" rel="noopener">{{ l[0] }}</a></li>
+          <li>
+            <a class="svc-mapa__rede" [href]="l[1]" target="_blank" rel="noopener">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor">
+                @for (d of l[2].split('|'); track $index) {
+                  <path [attr.d]="d" />
+                }
+              </svg>
+              {{ l[0] }}
+            </a>
+          </li>
         }
       </ul>
     </div>

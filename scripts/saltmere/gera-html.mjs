@@ -97,7 +97,8 @@ const listas = {
   </div>
 </li>`).join('\n'),
   'rodape-pagina': () => RODAPE.pagina.map(([t, h]) => `<li>${link(t, h)}</li>`).join(''),
-  'rodape-redes': () => RODAPE.redes.map(([t, h]) => `<li>${link(t, h)}</li>`).join('')
+  // as redes com o ícone (o mesmo do rodapé antigo) antes do nome
+  'rodape-redes': () => RODAPE.redes.map(([t, h, d]) => `<li><a class="rodape__rede" href="${esc(h)}"${fora(h)}><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor">${String(d ?? '').split('|').filter(Boolean).map((x) => `<path d="${x}"/>`).join('')}</svg>${corte(esc(t))}</a></li>`).join('')
     + `<li class="rodape__idiomas">${UI.idioma.map(([t, l]) => `<a href="#" data-idioma="${l}"${l === lingua ? ' aria-current="true"' : ''} lang="${l}">${corte(esc(t))}</a>`).join(' ')}</li>`,
   'rodape-oficiais': () => RODAPE.oficiais.map(([t, h]) => `<li>${link(t + ' ↗', h)}</li>`).join(''),
   'rodape-contato': () => RODAPE.contato.map(([t, h]) => `<li>${link(t, h)}</li>`).join(''),

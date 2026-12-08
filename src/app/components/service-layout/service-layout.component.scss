@@ -171,6 +171,8 @@ a { color: inherit; text-decoration: none; }
 .svc-mapa__col--redes { grid-column: 8 / span 2; }
 .svc-mapa__col--contato { grid-column: 10 / span 3; }
 .svc-mapa__titulo { color: var(--espuma-3); }
+.svc-mapa__rede { display: inline-flex; align-items: center; gap: .55em; }
+.svc-mapa__rede svg { width: 1.15em; height: 1.15em; flex: none; }
 @media (max-width: 899px) {
   .svc-mapa__col { grid-column: 1 / span 2; gap: .4em; }
   .svc-mapa__col--redes, .svc-mapa__col--contato { grid-column: 3 / span 2; }

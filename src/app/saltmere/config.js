@@ -185,10 +185,11 @@ export const RODAPE = {
   ],
   // o que o rodapé do site antigo tinha (src/app/components/footer): redes, órgãos oficiais e contato direto
   titulos: { pagina: 'Navegação', oficiais: 'Informações adicionais', redes: 'Redes sociais', contato: 'Contato' },
+  // [nome, endereço, ícone]: o ícone é o d dos paths do rodapé antigo (viewBox 0 0 32 32), separados por |
   redes: [
-    ['LinkedIn', MARCA.linkedin],
-    ['Facebook', 'https://www.facebook.com/SCXAGENCIAMENTOS/'],
-    ['X', 'https://www.twitter.com/SCXAGENCIAMENTO'],
+    ['LinkedIn', MARCA.linkedin, 'M12 12h5.535v2.837h0.079c0.77-1.381 2.655-2.837 5.464-2.837 5.842 0 6.922 3.637 6.922 8.367v9.633h-5.769v-8.54c0-2.037-0.042-4.657-3.001-4.657-3.005 0-3.463 2.218-3.463 4.509v8.688h-5.767v-18z|M2 12h6v18h-6v-18z|M8 7c0 1.657-1.343 3-3 3s-3-1.343-3-3c0-1.657 1.343-3 3-3s3 1.343 3 3z'],
+    ['Facebook', 'https://www.facebook.com/SCXAGENCIAMENTOS/', 'M19 6h5v-6h-5c-3.86 0-7 3.14-7 7v3h-4v6h4v16h6v-16h5l1-6h-6v-3c0-0.542 0.458-1 1-1z'],
+    ['X', 'https://www.twitter.com/SCXAGENCIAMENTO', 'M24.325 3h4.411l-9.636 11.013 11.336 14.987h-8.876l-6.952-9.089-7.955 9.089h-4.413l10.307-11.78-10.875-14.22h9.101l6.284 8.308zM22.777 26.36h2.444l-15.776-20.859h-2.623z'],
   ],
   oficiais: [
     ['Portal Siscomex', 'https://portalunico.siscomex.gov.br/portal/'],

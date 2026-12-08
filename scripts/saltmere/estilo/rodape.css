@@ -27,6 +27,10 @@
 .rodape__titulo { color: var(--espuma-3); }
 .rodape__pagina, .rodape__redes, .rodape__oficiais, .rodape__contatos { display: grid; gap: .22em; }
 .rodape__contatos a { overflow-wrap: anywhere; }
+/* as redes: o ícone antes do nome */
+.rodape__rede { display: inline-flex; align-items: center; gap: .55em; }
+.rodape__rede svg { width: 1.15em; height: 1.15em; flex: none; }
+.rodape__rede .corte { display: inline-block; }
 .rodape__col a { transition: color .3s linear; }
 @media (hover: hover) and (pointer: fine) { .rodape__col a:hover { color: var(--sinal); } }
 
