@@ -7,7 +7,7 @@ export const MARCA = {
   chamada: ['Global connectivity,', 'logistics agility.'],
   promessa: ['From the port of origin to your door,', 'with customs and insurance in one place.'],
   cta: 'Get a freight quote',
-  cidades: 'International trade since 2013',
+  cidades: 'Santos',
 };
 
 export const SOBRE = {
