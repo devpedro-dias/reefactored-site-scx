@@ -111,7 +111,10 @@ main, .rodape { position: relative; z-index: 1; }
 .grao {
   position: fixed; inset: -140px; z-index: 85; pointer-events: none;
   background: url('/img/grao.png') 0 0 / 210px 210px repeat;
-  animation: grao .9s steps(1) infinite; opacity: .3; mix-blend-mode: soft-light;
+  /* sem mix-blend-mode: a mistura por cima da página inteira obrigava o navegador a recompor a tela a cada quadro de
+     rolagem (quadros de 33 ms ou mais na tela, no método e nos serviços); o grão em opacidade baixa dá quase o mesmo
+     efeito e fica numa camada própria da placa de vídeo */
+  animation: grao .9s steps(1) infinite; opacity: .09; will-change: transform;
 }
 @keyframes grao {
   0% { transform: translate(0, 0); } 10% { transform: translate(-43px, 19px); } 20% { transform: translate(57px, -61px); }
