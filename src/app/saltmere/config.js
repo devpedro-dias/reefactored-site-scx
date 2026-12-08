@@ -15,7 +15,7 @@ export const MARCA = {
   cta: 'Cotar um frete',
   email: 'scx@scxagenciamentos.com.br',
   telefone: '+55 13 3321-5574',
-  cidades: 'Santos · [preencher]',
+  cidades: 'Santos',
   instagram: '#',
   linkedin: 'https://www.linkedin.com/in/scxagenciamentos-5a060b109',
   whatsapp: '#',
