@@ -1,6 +1,7 @@
 // O filme da operação: a tela do cockpit abre as fotos das operações em sequência, em tela cheia, cada uma com o nome do
 // destino e um zoom lento; a barra do pé mostra o tempo. Esc, "Voltar ao site" ou o fim fecham.
 import gsap from 'gsap';
+import { CASES } from '../config.js';
 import { lenis } from './rolagem.js';
 import { reduzido } from './util.js';
 
@@ -23,7 +24,8 @@ export function iniciaFilme() {
   // as cenas: a proa e as operações, na ordem da página
   const cenas = [
     { src: 'assets/saltmere/img/tela/proa.webp', nome: '' },
-    ...[...document.querySelectorAll('.case')].map((c) => ({ src: c.querySelector('.case__foto').getAttribute('src'), nome: c.querySelector('.case__nome').getAttribute('aria-label') })),
+    // as operações não estão mais na página: as fotos e os nomes vêm do config.js
+    ...CASES.map((c) => ({ src: `assets/saltmere/img/cases/${c.id}.webp`, nome: c.nome })),
   ];
   const duracao = cenas.length * CENA;
   total.textContent = relogio(duracao);

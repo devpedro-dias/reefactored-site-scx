@@ -194,7 +194,7 @@ export function iniciaHero() {
   addEventListener('scroll', () => { if (!lenis) aoRolar(); }, { passive: true });
 
   // quando a primeira operação cobre a tela, o mar para (e volta quando ela desce)
-  const primeira = document.querySelector('.case');
+  const primeira = document.querySelector('.case') ?? document.querySelector('.servicos');
   if (primeira) {
     ScrollTrigger.create({
       trigger: primeira, start: 'top 1px', end: 'max',

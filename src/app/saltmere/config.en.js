@@ -19,6 +19,8 @@ export const SOBRE = {
 export const TELA = {
   rotulo: ['Major ports', 'of global trade'],
   botao: 'See the operation',
+  dica: 'Click the tablet to see the operation',
+  dicaToque: 'Tap the tablet to see the operation',
   destinos: [
     'Shanghai', 'Singapore', 'Rotterdam', 'Hamburg', 'Antwerp', 'Houston', 'Los Angeles', 'New York',
     'Busan', 'Ningbo', 'Jebel Ali', 'Valencia', 'Buenos Aires', 'Montevideo', 'Callao', 'Cartagena',
@@ -93,7 +95,7 @@ export const RODAPE = {
 };
 
 export const UI = {
-  pular: 'Skip to operations',
+  pular: 'Skip to services',
   rodape: 'Footer',
   voltarSite: 'Back to the site',
   pausar: 'Pause',

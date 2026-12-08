@@ -103,7 +103,7 @@ const listas = {
 
 // a página: o <body> do index.html da template. A equipe só entra quando houver pessoas no config.js.
 const comEquipe = EQUIPE.pessoas.length > 0;
-const corpo = `<a class="pular" href="#operacoes">${esc(UI.pular)}</a>
+const corpo = `<a class="pular" href="#servicos">${esc(UI.pular)}</a>
 <!-- @secao filtros -->
 <div class="mar" aria-hidden="true">
   <img class="mar__foto" src="assets/saltmere/img/mar.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async" draggable="false">
@@ -115,7 +115,7 @@ const corpo = `<a class="pular" href="#operacoes">${esc(UI.pular)}</a>
   <!-- @secao agencia -->
   <!-- @secao tela -->
   <div class="capitulo capitulo--foco"><!-- @secao foco --></div>
-  <!-- @lista cases -->
+  <!-- as operações (os portos 01/05) saíram da página; as fotos delas seguem no filme do tablet (motion/filme.js) -->
   <div class="capitulo capitulo--servicos"><!-- @secao servicos --></div>
   ${comEquipe ? '<div class="capitulo capitulo--equipe"><!-- @secao equipe --></div>' : ''}
   <div class="capitulo capitulo--catalogo"><!-- @secao catalogo --></div>

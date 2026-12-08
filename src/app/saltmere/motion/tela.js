@@ -204,5 +204,6 @@ export function iniciaTela({ abreFilme }) {
     });
   }
   alvo.addEventListener('click', abre);
+  secao.querySelector('.tela__dica')?.addEventListener('click', abre);
   botao.addEventListener('click', (e) => { e.stopPropagation(); abre(); });
 }
