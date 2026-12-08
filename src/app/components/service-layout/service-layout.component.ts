@@ -13,7 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { ServicePageConfig } from './service-layout.model';
 import { chegar, ligaLinks } from '../../travessia/travessia';
-import { MARCA } from '../../saltmere/config.js';
+import { MARCA, RODAPE } from '../../saltmere/config.js';
 
 /** A foto de abertura de cada serviço: as mesmas das operações da home (assets/saltmere/img/cases/). */
 const FOTOS: Record<string, { src: string; foco: string }> = {
@@ -56,6 +56,9 @@ export class ServiceLayoutComponent implements AfterViewInit {
   private readonly configSignal = signal<ServicePageConfig | null>(null);
 
   readonly marca = MARCA;
+  /** as colunas do rodapé (as mesmas da home): órgãos oficiais, redes e contato direto */
+  readonly rodape = RODAPE;
+  readonly servicos = SERVICOS;
   readonly ano = new Date().getFullYear();
   readonly tel = 'tel:' + MARCA.telefone.replace(/[^+\d]/g, '');
 

@@ -76,6 +76,8 @@ const listas = {
 </li>`).join('\n'),
   'rodape-pagina': () => RODAPE.pagina.map(([t, h]) => `<li>${link(t, h)}</li>`).join(''),
   'rodape-redes': () => RODAPE.redes.map(([t, h]) => `<li>${link(t, h)}</li>`).join(''),
+  'rodape-oficiais': () => RODAPE.oficiais.map(([t, h]) => `<li>${link(t + ' ↗', h)}</li>`).join(''),
+  'rodape-contato': () => RODAPE.contato.map(([t, h]) => `<li>${link(t, h)}</li>`).join(''),
 };
 
 // a página: o <body> do index.html da template. A equipe só entra quando houver pessoas no config.js.

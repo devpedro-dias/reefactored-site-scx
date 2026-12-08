@@ -132,10 +132,47 @@
       <a class="svc-contato__email" [href]="'mailto:' + marca.email">{{ marca.email }}</a>
     </div>
   </section>
+  <!-- as colunas do rodapé, como na home (e no rodapé antigo do site) -->
+  <nav class="svc-mapa" aria-label="Rodapé">
+    <div class="svc-mapa__col">
+      <p class="svc-mapa__titulo">{{ 'footer.navigation' | translate }}</p>
+      <ul>
+        <li><a href="/">{{ 'navigation.home' | translate }}</a></li>
+        @for (s of servicos; track s.key) {
+          <li><a [href]="s.path">{{ s.navKey | translate }}</a></li>
+        }
+        <li><a href="/contato">{{ 'navigation.contato' | translate }}</a></li>
+      </ul>
+    </div>
+    <div class="svc-mapa__col svc-mapa__col--oficiais">
+      <p class="svc-mapa__titulo">{{ 'footer.additionalInfo' | translate }}</p>
+      <ul>
+        @for (l of rodape.oficiais; track l[1]) {
+          <li><a [href]="l[1]" target="_blank" rel="noopener">{{ l[0] }} <span aria-hidden="true">↗</span></a></li>
+        }
+      </ul>
+    </div>
+    <div class="svc-mapa__col svc-mapa__col--redes">
+      <p class="svc-mapa__titulo">{{ 'footer.socialMedia' | translate }}</p>
+      <ul>
+        @for (l of rodape.redes; track l[1]) {
+          <li><a [href]="l[1]" target="_blank" rel="noopener">{{ l[0] }}</a></li>
+        }
+      </ul>
+    </div>
+    <div class="svc-mapa__col svc-mapa__col--contato">
+      <p class="svc-mapa__titulo">{{ 'footer.contact' | translate }}</p>
+      <ul>
+        @for (l of rodape.contato; track l[1]) {
+          <li><a [href]="l[1]">{{ l[0] }}</a></li>
+        }
+      </ul>
+    </div>
+  </nav>
   <div class="svc-pe">
     <p>{{ marca.razao }}</p>
     <p><a [href]="tel">{{ marca.telefone }}</a></p>
-    <p>© {{ ano }} {{ marca.nome }}</p>
+    <p>© {{ rodape.desde }}–{{ ano }} {{ marca.nome }}</p>
     <p class="svc-pe__credito">
       {{ 'footer.developedBy' | translate }}
       <a [href]="marca.creditoUrl" target="_blank" rel="noopener">{{ marca.creditoNome }} <span aria-hidden="true">↗</span></a>

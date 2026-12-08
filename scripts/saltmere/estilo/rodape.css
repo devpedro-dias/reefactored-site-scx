@@ -18,10 +18,17 @@
 }
 .rodape__simbolo { grid-column: 1; width: calc(40 * var(--u)); }
 .rodape__simbolo svg { width: 100%; height: auto; display: block; }
-.rodape__pagina { grid-column: 5 / span 2; display: grid; gap: .22em; }
-.rodape__redes { grid-column: 7 / span 2; display: grid; gap: .22em; }
-.rodape__pagina a, .rodape__redes a { transition: color .3s linear; }
-@media (hover: hover) and (pointer: fine) { .rodape__pagina a:hover, .rodape__redes a:hover { color: var(--sinal); } }
+/* as colunas: navegação, órgãos oficiais, redes e contato (o que o rodapé antigo tinha), cada uma com o seu título */
+.rodape__col { display: grid; align-content: start; gap: .9em; }
+.rodape__col--pagina { grid-column: 3 / span 2; }
+.rodape__col--oficiais { grid-column: 5 / span 3; }
+.rodape__col--redes { grid-column: 8 / span 2; }
+.rodape__col--contato { grid-column: 10 / span 3; }
+.rodape__titulo { color: var(--espuma-3); }
+.rodape__pagina, .rodape__redes, .rodape__oficiais, .rodape__contatos { display: grid; gap: .22em; }
+.rodape__contatos a { overflow-wrap: anywhere; }
+.rodape__col a { transition: color .3s linear; }
+@media (hover: hover) and (pointer: fine) { .rodape__col a:hover { color: var(--sinal); } }
 
 .rodape__palavra { position: relative; margin-top: 12svh; height: calc(var(--palavra-pe, calc((100vw - 2 * var(--margem)) * .195)) * 1.04 + 4svh); }
 /* o mar sobe por trás do mapa (com espaço para o navio passar acima da palavra) e some no preto no alto */
@@ -58,10 +65,14 @@
   .contato__email { grid-template-columns: 1fr; }
   .contato__email a { grid-column: 1; }
   .rodape__simbolo { grid-column: 1 / -1; margin-bottom: calc(24 * var(--u)); }
-  .rodape__pagina { grid-column: 1 / span 2; gap: 0; }
-  .rodape__pagina a, .rodape__redes a { display: block; padding-block: calc((44px - 1.12em) / 2); }
-  .rodape__redes { gap: 0; }
-  .rodape__redes { grid-column: 3 / span 2; }
+  .rodape__mapa { row-gap: calc(36 * var(--u)); }
+  .rodape__col--pagina, .rodape__col--oficiais { grid-column: 1 / span 2; }
+  .rodape__col--redes, .rodape__col--contato { grid-column: 3 / span 2; }
+  .rodape__col--oficiais { grid-row: 3; }
+  .rodape__col--contato { grid-row: 3; }
+  .rodape__col { gap: .4em; }
+  .rodape__col ul { gap: 0; }
+  .rodape__col ul a { display: block; padding-block: calc((44px - 1.12em) / 2); }
   .rodape__pe { row-gap: .5em; }
   .rodape__pe p:nth-child(n), .rodape__pe a { grid-column: 1 / -1; justify-self: start; }
   .rodape__pe a { padding-block: calc((44px - 1.12em) / 2); margin-block: calc((1.12em - 44px) / 2); }

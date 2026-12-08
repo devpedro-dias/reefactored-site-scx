@@ -527,10 +527,17 @@ html.sm .rodape__mapa {
 }
 html.sm .rodape__simbolo { grid-column: 1; width: calc(40 * var(--u)); }
 html.sm .rodape__simbolo svg { width: 100%; height: auto; display: block; }
-html.sm .rodape__pagina { grid-column: 5 / span 2; display: grid; gap: .22em; }
-html.sm .rodape__redes { grid-column: 7 / span 2; display: grid; gap: .22em; }
-html.sm .rodape__pagina a, html.sm .rodape__redes a { transition: color .3s linear; }
-@media (hover: hover) and (pointer: fine) { html.sm .rodape__pagina a:hover, html.sm .rodape__redes a:hover { color: var(--sinal); } }
+/* as colunas: navegação, órgãos oficiais, redes e contato (o que o rodapé antigo tinha), cada uma com o seu título */
+html.sm .rodape__col { display: grid; align-content: start; gap: .9em; }
+html.sm .rodape__col--pagina { grid-column: 3 / span 2; }
+html.sm .rodape__col--oficiais { grid-column: 5 / span 3; }
+html.sm .rodape__col--redes { grid-column: 8 / span 2; }
+html.sm .rodape__col--contato { grid-column: 10 / span 3; }
+html.sm .rodape__titulo { color: var(--espuma-3); }
+html.sm .rodape__pagina, html.sm .rodape__redes, html.sm .rodape__oficiais, html.sm .rodape__contatos { display: grid; gap: .22em; }
+html.sm .rodape__contatos a { overflow-wrap: anywhere; }
+html.sm .rodape__col a { transition: color .3s linear; }
+@media (hover: hover) and (pointer: fine) { html.sm .rodape__col a:hover { color: var(--sinal); } }
 
 html.sm .rodape__palavra { position: relative; margin-top: 12svh; height: calc(var(--palavra-pe, calc((100vw - 2 * var(--margem)) * .195)) * 1.04 + 4svh); }
 /* o mar sobe por trás do mapa (com espaço para o navio passar acima da palavra) e some no preto no alto */
@@ -567,10 +574,14 @@ html.sm .rodape__pe a { grid-column: 11 / span 2; justify-self: end; color: var(
   html.sm .contato__email { grid-template-columns: 1fr; }
   html.sm .contato__email a { grid-column: 1; }
   html.sm .rodape__simbolo { grid-column: 1 / -1; margin-bottom: calc(24 * var(--u)); }
-  html.sm .rodape__pagina { grid-column: 1 / span 2; gap: 0; }
-  html.sm .rodape__pagina a, html.sm .rodape__redes a { display: block; padding-block: calc((44px - 1.12em) / 2); }
-  html.sm .rodape__redes { gap: 0; }
-  html.sm .rodape__redes { grid-column: 3 / span 2; }
+  html.sm .rodape__mapa { row-gap: calc(36 * var(--u)); }
+  html.sm .rodape__col--pagina, html.sm .rodape__col--oficiais { grid-column: 1 / span 2; }
+  html.sm .rodape__col--redes, html.sm .rodape__col--contato { grid-column: 3 / span 2; }
+  html.sm .rodape__col--oficiais { grid-row: 3; }
+  html.sm .rodape__col--contato { grid-row: 3; }
+  html.sm .rodape__col { gap: .4em; }
+  html.sm .rodape__col ul { gap: 0; }
+  html.sm .rodape__col ul a { display: block; padding-block: calc((44px - 1.12em) / 2); }
   html.sm .rodape__pe { row-gap: .5em; }
   html.sm .rodape__pe p:nth-child(n), html.sm .rodape__pe a { grid-column: 1 / -1; justify-self: start; }
   html.sm .rodape__pe a { padding-block: calc((44px - 1.12em) / 2); margin-block: calc((1.12em - 44px) / 2); }
