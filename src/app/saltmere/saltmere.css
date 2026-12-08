@@ -486,7 +486,7 @@ html.sm .pauta {
 html.sm .pauta__cotacao { margin: calc(70 * var(--u)) var(--margem) 0; }
 html.sm .pauta__noticias { margin-top: calc(50 * var(--u)); }
 /* a notícias traz o próprio cabeçalho e as próprias margens; o fundo dela some no da seção */
-html.sm .pauta__noticias .news { background: none; padding-block: 0; }
+html.sm .pauta__noticias .news { background: none; padding-block: calc(64 * var(--u)) 0; border-top-color: var(--linha); }
 html.sm .pauta :is(h2, h3) { color: var(--espuma); }
 
 /* o complemento do contato: o texto da home antiga e o botão para a página de contato */
@@ -551,9 +551,12 @@ html.sm .rodape__pe {
   position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--vao);
   padding: calc(18 * var(--u)) var(--margem) calc(var(--margem) + 2px); color: var(--espuma-2);
 }
-html.sm .rodape__pe p:nth-child(1) { grid-column: 1 / span 4; }
-html.sm .rodape__pe p:nth-child(2) { grid-column: 5 / span 3; }
-html.sm .rodape__pe p:nth-child(3) { grid-column: 8 / span 3; }
+html.sm .rodape__pe p:nth-child(1) { grid-column: 1 / span 3; }
+html.sm .rodape__pe p:nth-child(2) { grid-column: 4 / span 2; }
+html.sm .rodape__pe p:nth-child(3) { grid-column: 6 / span 2; }
+html.sm .rodape__pe p:nth-child(4) { grid-column: 8 / span 3; }
+html.sm .rodape__pe .rodape__credito a { color: var(--sinal); transition: color .3s linear; }
+@media (hover: hover) and (pointer: fine) { html.sm .rodape__pe .rodape__credito a:hover { color: var(--espuma); } }
 html.sm .rodape__pe a { grid-column: 11 / span 2; justify-self: end; color: var(--espuma); }
 
 @media (max-width: 899px) {

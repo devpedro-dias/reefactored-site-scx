@@ -21,6 +21,10 @@ export const MARCA = {
   whatsapp: '#',
   razao: 'SCX Agenciamentos Marítimos',
   ano: String(new Date().getFullYear()),
+  // o crédito do pé (o mesmo do rodapé do site antigo)
+  creditoTexto: 'Desenvolvido por',
+  creditoNome: 'pedrodiasdev',
+  creditoUrl: 'https://pedrodiasdev.com.br',
 };
 
 // /02 a agência: o rótulo do lado e o parágrafo grande
