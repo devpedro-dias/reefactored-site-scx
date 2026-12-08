@@ -33,10 +33,11 @@
   position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none;
   top: var(--sub-y, calc(50% + .3 * var(--palavra-tam, 18vw))); text-align: center; color: var(--espuma);
   font-size: var(--sub-tam, calc(var(--palavra-tam, 18vw) * .2)); line-height: 1; font-weight: 600; text-transform: uppercase;
-  letter-spacing: .06em; white-space: nowrap; text-shadow: 0 0 24px rgba(0, 0, 0, .35);
+  white-space: nowrap; text-shadow: 0 0 24px rgba(0, 0, 0, .35);
 }
 .hero__sub .corte { display: inline-block; }
-.hero__sub-txt { display: inline-block; margin-right: -.06em; }   /* o espaçamento do fim não conta na largura */
+/* o espaçamento fica no próprio texto: em em, ele acompanha o tamanho que o JS mede (no pai ele ficaria fixo em px) */
+.hero__sub-txt { display: inline-block; letter-spacing: .06em; margin-right: -.06em; }   /* o espaçamento do fim não conta na largura */
 .abrindo .hero__sub { visibility: hidden; }
 /* com "Agenciamentos" embaixo, a palavra sobe um pouco para o par caber acima do rótulo e da chamada do pé */
 .hero:has(.hero__sub) .hero__palavra { translate: 0 -68%; }
