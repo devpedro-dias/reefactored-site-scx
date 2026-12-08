@@ -28,30 +28,28 @@ export function iniciaHero() {
   const canvas = document.querySelector('.mar__gl');
 
   // a palavra ocupa a largura inteira (o nome pode mudar no config; a conta é feita na hora)
-  const sub = document.querySelector('.hero__sub');
-  const subTxt = sub?.querySelector('.hero__sub-txt');
+  // a largura das letras de uma linha (sem o espaço depois da última)
+  const larguraLetras = (linha) => {
+    const rs = [...linha.querySelectorAll('.l')].map((l) => l.getBoundingClientRect());
+    const espaco = parseFloat(getComputedStyle(linha).letterSpacing) || 0;
+    return rs.length ? Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left)) - espaco : 0;
+  };
   const ajusta = () => {
+    // a 2ª linha (AGENCIAMENTOS) na mesma largura de letras da 1ª (SCX): a proporção vale em qualquer tamanho
+    const [l1, l2] = txt.querySelectorAll('.hero__linha');
+    if (l1 && l2) {
+      const em = parseFloat(getComputedStyle(txt).getPropertyValue('--sub-em')) || 0.2;
+      const a = larguraLetras(l1);
+      const b = larguraLetras(l2);
+      if (a && b) txt.style.setProperty('--sub-em', (em * a / b).toFixed(5));
+    }
     const util = h1.getBoundingClientRect().width * LARGURA_PALAVRA;
     const tam = cabe(txt, util, { min: 40 });
     if (tam) h1.style.setProperty('--palavra-tam', `${tam.toFixed(2)}px`);
-    // "Agenciamentos" na largura das letras da palavra, logo abaixo da linha de base dela
-    if (sub && subTxt) {
-      const letras = [...txt.querySelectorAll('.l')].map((l) => l.getBoundingClientRect());
-      const base = txt.querySelector('.base')?.getBoundingClientRect();
-      const hero = h1.parentElement.getBoundingClientRect();
-      if (letras.length && base) {
-        const largura = Math.max(...letras.map((r) => r.right)) - Math.min(...letras.map((r) => r.left));
-        const t2 = cabe(subTxt, largura, { min: 10 });
-        if (t2) sub.style.setProperty('--sub-tam', `${t2.toFixed(2)}px`);
-        const tamPalavra = parseFloat(getComputedStyle(h1).fontSize) || 0;
-        sub.style.setProperty('--sub-y', `${(base.top - hero.top + tamPalavra * 0.07).toFixed(1)}px`);
-      }
-    }
   };
   ajusta();
 
   const linhasTopo = escondeLinhas('.hero__topo .corte > span');
-  const subLinha = escondeLinhas('.hero__sub .corte > span');
   const role = document.querySelector('.hero__role');
   const num = escondeLinhas('.hero__num .corte > span');
   const simbolo = document.querySelector('.hero__simbolo');
@@ -70,7 +68,12 @@ export function iniciaHero() {
   // (no celular baixo, 375 × 553, ele sobe o que precisar para passar acima da chamada)
   const pe = innerHeight - document.querySelector('.hero__chamada').getBoundingClientRect().top;
   const navioYEmPe = Math.max(0.31, (pe + 0.12 * innerWidth) / innerHeight);
-  const mar = criaMar(canvas, { foto: 'assets/saltmere/img/mar.webp', palavra: txt, fixo: true, movimento: !reduzido(), toque: toque(), cena: { aviaoPerto: true, aviaoAuto: false, navioY: 0.245, navioYEmPe } });
+  // na tela deitada, o navio passa no vão entre a 2ª linha da palavra (AGENCIAMENTOS) e os textos do pé (y para cima)
+  const ultima = [...txt.querySelectorAll('.hero__linha')].pop();
+  const linhaBase = ultima?.querySelector('.base')?.getBoundingClientRect().top;
+  const vao = linhaBase ? (linhaBase + (innerHeight - pe)) / 2 : innerHeight * 0.755;
+  const navioY = Math.min(0.3, Math.max(0.08, 1 - vao / innerHeight));
+  const mar = criaMar(canvas, { foto: 'assets/saltmere/img/mar.webp', palavra: txt, fixo: true, movimento: !reduzido(), toque: toque(), cena: { aviaoPerto: true, aviaoAuto: false, navioY, navioYEmPe } });
 
   // a rolagem leva a palavra junto e escurece o mar
   const aoRolar = () => {
@@ -93,7 +96,6 @@ export function iniciaHero() {
 
   const entraTopo = (tl, t0) => {
     tl.add(sobeLinhas(linhasTopo, { passo: 0.07 }), t0)
-      .add(sobeLinhas(subLinha, { dur: 1.1 }), t0 + 0.1)
       .to(simbolo, { autoAlpha: 1, yPercent: 0, duration: SIMBOLO_DUR, ease: 'expo.out' }, t0 + 0.05)
       .to(ctaEl, { autoAlpha: 1, duration: 0.25, clearProps: 'opacity,visibility' }, t0 + 0.2)
       .add(sobeLinhas(cta, { dur: CTA_DUR }), t0 + 0.2)
@@ -122,8 +124,6 @@ export function iniciaHero() {
     const chamada = document.querySelector('.hero__chamada');
     const pecas = [
       [simbolo, () => gsap.to(simbolo, { autoAlpha: 1, yPercent: 0, duration: SIMBOLO_DUR, ease: 'expo.out' })],
-      // "Agenciamentos" sobe quando o avião termina de passar por ele, como o resto
-      [sub, () => sobeLinhas(subLinha, { dur: 1.1 })],
       [rotulo, () => sobeLinhas(rotulo.querySelectorAll('.corte > span'), { passo: 0.07 })],
       [chamada, () => sobeLinhas(chamada.querySelectorAll('.corte > span'), { passo: 0.07 })],
       // o botão de cotação (no celular ele tem fundo): a caixa some junto até a cauda passar
