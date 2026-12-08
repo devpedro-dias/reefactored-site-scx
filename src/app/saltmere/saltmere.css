@@ -556,6 +556,10 @@ html.sm .rodape__col--contato { grid-column: 10 / span 3; }
 html.sm .rodape__titulo { color: var(--espuma-3); }
 html.sm .rodape__pagina, html.sm .rodape__redes, html.sm .rodape__oficiais, html.sm .rodape__contatos { display: grid; gap: .22em; }
 html.sm .rodape__contatos a { overflow-wrap: anywhere; }
+/* as redes: o ícone antes do nome */
+html.sm .rodape__rede { display: inline-flex; align-items: center; gap: .55em; }
+html.sm .rodape__rede svg { width: 1.15em; height: 1.15em; flex: none; }
+html.sm .rodape__rede .corte { display: inline-block; }
 html.sm .rodape__col a { transition: color .3s linear; }
 @media (hover: hover) and (pointer: fine) { html.sm .rodape__col a:hover { color: var(--sinal); } }
 
