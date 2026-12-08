@@ -276,6 +276,11 @@
     },
     "backToHome": "Back to home",
     "overview": "Overview",
-    "whatWeOffer": "What we offer"
+    "whatWeOffer": "What we offer",
+    "label": "Service",
+    "otherServices": "Other services",
+    "backHome": "Back to home",
+    "quote": "Get a freight quote",
+    "brand": "Maritime agency"
   }
 }

@@ -49,6 +49,27 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
+
+  <!-- A travessia (src/app/travessia): se a página abriu por um link da home ou
+       de um serviço, o mar já pinta a tela antes de o Angular subir, para a
+       troca de página não piscar o fundo vazio no meio do navio passando. -->
+  <script>
+    (function () {
+      try {
+        var v = sessionStorage.getItem('scx-travessia');
+        if (v !== 'navio' && v !== 'aviao') return;
+        // o veículo parado no meio, do mesmo tamanho que a travessia usa (src/app/travessia/travessia.ts)
+        var w = v === 'navio' ? 'min(78vw,1100px)' : 'min(40vw,520px)';
+        var ar = v === 'navio' ? '1538/380' : '689/546';
+        var s = document.createElement('style');
+        s.id = 'travessia-fundo';
+        s.textContent = 'html,body{background:linear-gradient(rgba(4,12,13,.38),rgba(4,12,13,.38)) fixed,#040c0d url(assets/saltmere/img/mar.webp) center/cover no-repeat fixed!important}'
+          + 'body::after{content:"";position:fixed;z-index:200;left:50%;top:50%;width:' + w + ';aspect-ratio:' + ar
+          + ';translate:-50% -50%;background:url(assets/saltmere/img/' + v + '.webp) center/contain no-repeat;filter:drop-shadow(0 28px 30px rgba(0,0,0,.55))}';
+        document.head.appendChild(s);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

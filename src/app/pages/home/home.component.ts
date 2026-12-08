@@ -15,6 +15,7 @@ import { PAGINA, TITULO, DESCRICAO } from '../../saltmere/pagina.js';
 import { marcaRaiz, iniciaSaltmere } from '../../saltmere/inicia.js';
 import { CotacaoComponent } from '../../components/cotacao/cotacao.component';
 import { NoticiasComponent } from '../../components/noticias/noticias.component';
+import { chegar, ligaLinks } from '../../travessia/travessia';
 
 /**
  * Home sobre a template Saltmere (ProfitizeBuild): o mar em WebGL com a palavra
@@ -33,6 +34,9 @@ import { NoticiasComponent } from '../../components/noticias/noticias.component'
  * Angular: nascem no fim do template e, antes do movimento ligar, vão para os
  * lugares marcados com data-angular no HTML gerado (seção /06 "Em pauta").
  * Mover o nó no DOM não desliga o componente: o Angular continua atualizando.
+ *
+ * Os links para as páginas de serviço fazem a travessia (src/app/travessia):
+ * o navio ou o avião da abertura cruza a tela na troca de página.
  */
 @Component({
   selector: 'app-home',
@@ -58,6 +62,7 @@ export class HomeComponent implements AfterViewInit {
     inject(Title).setTitle(TITULO);
     inject(Meta).updateTag({ name: 'description', content: DESCRICAO });
     marcaRaiz();
+    chegar();
 
     this.router.events
       .pipe(
@@ -76,5 +81,6 @@ export class HomeComponent implements AfterViewInit {
       if (lugar) lugar.append(...Array.from(el.childNodes));
     });
     iniciaSaltmere();
+    this.destroyRef.onDestroy(ligaLinks(raiz));
   }
 }
