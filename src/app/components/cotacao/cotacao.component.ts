@@ -1,84 +1,57 @@
-import { HttpClientModule } from '@angular/common/http';
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { MoedasService } from '../../services/moedas.service';
-import { CommonModule, DatePipe } from '@angular/common';
-import { Observable, concat, Subscription } from 'rxjs';
-import { Moeda } from '../../interfaces/moeda';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+import { MoedasService } from '../../services/moedas.service';
+import { Moeda } from '../../interfaces/moeda';
+
+type Estado = 'carregando' | 'pronto' | 'erro';
 
 @Component({
   selector: 'app-cotacao',
   standalone: true,
-  imports: [
-    HttpClientModule, CommonModule, TranslateModule
-  ],
+  imports: [CurrencyPipe, DatePipe, DecimalPipe, TranslateModule],
   templateUrl: './cotacao.component.html',
-  styleUrl: './cotacao.component.scss'
+  styleUrl: './cotacao.component.scss',
 })
-export class CotacaoComponent implements OnInit, OnDestroy {
-  moedas: Moeda[] = [];
-  myDate = Date.now();
-  currentLang: string = 'pt';
-  dateFormat: string = 'dd/MM/yyyy';
-  dateLocale: string = 'pt-BR';
-  private langChangeSubscription?: Subscription;
+export class CotacaoComponent implements OnInit {
+  private readonly moedasService = inject(MoedasService);
+  private readonly translate = inject(TranslateService);
+  private readonly destroyRef = inject(DestroyRef);
 
-  
-  constructor (
-    private moedasService: MoedasService,
-    private translate: TranslateService
-  ) {
-    this.currentLang = this.translate.currentLang || this.translate.defaultLang || 'pt';
-    this.updateDateFormat();
-    
-    // Observar mudanças no idioma
-    this.langChangeSubscription = this.translate.onLangChange.subscribe((event) => {
-      this.currentLang = event.lang;
-      this.updateDateFormat();
-    });
+  readonly estado = signal<Estado>('carregando');
+  readonly moedas = signal<Moeda[]>([]);
+  readonly locale = signal(this.localeDe(this.translate.currentLang || this.translate.defaultLang));
+
+  constructor() {
+    this.translate.onLangChange
+      .pipe(takeUntilDestroyed())
+      .subscribe(({ lang }) => this.locale.set(this.localeDe(lang)));
   }
 
-  ngOnDestroy(): void {
-    if (this.langChangeSubscription) {
-      this.langChangeSubscription.unsubscribe();
-    }
+  ngOnInit(): void {
+    this.moedasService
+      .getCotacao()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: ({ moedas }) => {
+          this.moedas.set(moedas);
+          this.estado.set(moedas.length ? 'pronto' : 'erro');
+        },
+        error: (erro) => {
+          console.error('Erro ao obter a cotação PTAX:', erro);
+          this.estado.set('erro');
+        },
+      });
   }
 
-  private updateDateFormat(): void {
-    if (this.currentLang === 'en') {
-      this.dateFormat = 'MM/dd/yyyy';
-      this.dateLocale = 'en-US';
-    } else {
-      this.dateFormat = 'dd/MM/yyyy';
-      this.dateLocale = 'pt-BR';
-    }
+  /** O dia do boletim, não o de hoje: no fim de semana vale o da sexta. */
+  dataDoBoletim(): string | null {
+    return this.moedas()[0]?.data ?? null;
   }
 
-  ngOnInit() {
-    this.getMoedasData().subscribe(
-      (data) => {
-        this.moedas = Object.values(data);
-      },
-      (error) => {
-        this.handleError(error);
-      }
-    );
-  }
-  
-  getMoedasData(): Observable<{ [key: string]: Moeda }> {
-    return this.moedasService.getMoedas();
-  }
-  
-  handleError(error: any) {
-    if (error.status === 404) {
-      console.error('Nenhuma moeda encontrada.');
-    } else {
-      console.error('Erro ao obter as moedas:', error);
-    }
-  } 
-  
-  parseToNumber(value: string): number {
-    return parseFloat(value);
+  private localeDe(lang: string | undefined): string {
+    return lang === 'en' ? 'en-US' : 'pt-BR';
   }
 }

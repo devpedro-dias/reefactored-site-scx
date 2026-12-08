@@ -3,33 +3,55 @@
     <p class="u-eyebrow">{{ 'cotacao.subtitle' | translate }}</p>
     <h2 class="rate-panel__title">
       {{ 'cotacao.title' | translate }}
-      <time class="rate-panel__date">{{ myDate | date: dateFormat : '' : dateLocale }}</time>
+      @if (dataDoBoletim(); as data) {
+        <time class="rate-panel__date" [attr.datetime]="data">{{ data | date: 'shortDate' : '' : locale() }}</time>
+      }
     </h2>
   </header>
 
-  @if (moedas.length > 0) {
-    <ul class="rate-panel__list" role="list">
-      @for (moeda of moedas; track moeda.code) {
-        <li class="rate">
-          <span class="rate__code">{{ moeda.code }}/BRL</span>
-          <span class="rate__value">
-            {{ parseToNumber(moeda.high) | currency: 'BRL' : 'symbol' : '1.4-4' : dateLocale }}
-          </span>
-          <span class="rate__name">{{ moeda.name }}</span>
-        </li>
-      }
-    </ul>
+  @switch (estado()) {
+    @case ('pronto') {
+      <ul class="rate-panel__list" role="list">
+        @for (m of moedas(); track m.moeda) {
+          <li class="rate">
+            <span class="rate__code">{{ m.moeda }}/BRL · {{ 'cotacao.sell' | translate }}</span>
+            <span class="rate__value">{{ m.venda | currency: 'BRL' : 'symbol' : '1.4-4' : locale() }}</span>
+            <span class="rate__name">
+              {{ 'cotacao.currency.' + m.moeda | translate }}
+              · {{ 'cotacao.buy' | translate }} {{ m.compra | currency: 'BRL' : 'symbol' : '1.4-4' : locale() }}
+              @if (m.variacao !== null) {
+                <span
+                  class="rate__change"
+                  [class.rate__change--up]="m.variacao > 0"
+                  [class.rate__change--down]="m.variacao < 0"
+                >
+                  {{ m.variacao > 0 ? '▲' : m.variacao < 0 ? '▼' : '' }}
+                  {{ m.variacao | number: '1.2-2' : locale() }}%
+                </span>
+              }
+            </span>
+          </li>
+        }
+      </ul>
 
-    <p class="rate-panel__note">{{ 'cotacao.note' | translate }}</p>
-  } @else {
-    <ul class="rate-panel__list" role="list" aria-hidden="true">
-      @for (skeleton of [0, 1]; track skeleton) {
-        <li class="rate rate--loading">
-          <span class="rate__code"></span>
-          <span class="rate__value"></span>
-        </li>
-      }
-    </ul>
-    <p class="u-sr-only">{{ 'common.loading' | translate }}</p>
+      <p class="rate-panel__note">{{ 'cotacao.note' | translate }}</p>
+    }
+    @case ('erro') {
+      <p class="rate-panel__note rate-panel__note--error">
+        {{ 'cotacao.error' | translate }}
+        <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener">bcb.gov.br</a>
+      </p>
+    }
+    @default {
+      <ul class="rate-panel__list" role="list" aria-hidden="true">
+        @for (skeleton of [0, 1]; track skeleton) {
+          <li class="rate rate--loading">
+            <span class="rate__code"></span>
+            <span class="rate__value"></span>
+          </li>
+        }
+      </ul>
+      <p class="u-sr-only">{{ 'common.loading' | translate }}</p>
+    }
   }
 </section>

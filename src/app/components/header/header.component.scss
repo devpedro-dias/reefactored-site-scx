@@ -69,11 +69,32 @@
   }
 }
 
+// A marca cresce com a tela: 40px no mobile, onde divide a linha com o
+// letreiro e o hambúrguer, e mais presença a partir do tablet. Condensado
+// o cabeçalho tem 62px, então ela volta a um tamanho que caiba nele.
 .brand__mark {
   width: 40px;
   height: 40px;
   object-fit: contain;
-  transition: transform var(--ease-dur) var(--ease-out);
+  transition:
+    transform var(--ease-dur) var(--ease-out),
+    width var(--ease-dur) var(--ease-out),
+    height var(--ease-dur) var(--ease-out);
+
+  @include respond-to(tablet) {
+    width: 50px;
+    height: 50px;
+  }
+
+  @include respond-to(desktop) {
+    width: 58px;
+    height: 58px;
+  }
+
+  .hdr.is-condensed & {
+    width: 46px;
+    height: 46px;
+  }
 }
 
 // A tipografia do letreiro vem de .u-wordmark, compartilhada com o
@@ -84,8 +105,13 @@
 // o cabeçalho é só marca e controles, e o letreiro pode acompanhar a
 // tela de forma gradual — ~13px em 390px, ~22px em 1024px e 28px no
 // teto, onde ele preenche a altura do cabeçalho sem sufocá-la.
+//
+// No celular a curva geral encostava o letreiro no hambúrguer (1px de
+// folga em 390px). O min() troca, abaixo de ~410px, por uma rampa mais
+// íngreme que acompanha a largura livre; as duas se cruzam ali, então
+// não há salto.
 .brand__text {
-  --wordmark-size: clamp(0.78rem, 0.46rem + 1.43vw, 1.75rem);
+  --wordmark-size: clamp(0.62rem, min(5vw - 0.45rem, 0.46rem + 1.43vw), 1.75rem);
 }
 
 // Só abaixo de 340px a sigla assume: aí nem o corpo fluido salva o

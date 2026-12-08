@@ -30,9 +30,16 @@
     "contato": "Contact"
   },
   "cotacao": {
-    "title": "Exchange rate for",
-    "subtitle": "Reference exchange rates",
-    "note": "Reference rates, updated on the last business day."
+    "title": "PTAX rate for",
+    "subtitle": "Official rate · Central Bank of Brazil",
+    "sell": "sell",
+    "buy": "buy",
+    "currency": {
+      "USD": "US Dollar",
+      "EUR": "Euro"
+    },
+    "note": "Central Bank of Brazil PTAX closing rate, published around 1 p.m. (Brasília time) every business day. Change is versus the previous close.",
+    "error": "The exchange rate is unavailable right now. Check it at"
   },
   "home": {
     "title": "Logistics Services",
@@ -55,6 +62,23 @@
     },
     "services": {
       "eyebrow": "What we do"
+    },
+    "news": {
+      "eyebrow": "Foreign trade news",
+      "title": "Latest News",
+      "more": "See more on gov.br",
+      "read": "Read on gov.br",
+      "source": "Source: Brazilian Ministry of Development, Industry, Trade and Services (MDIC) – gov.br. Content in Portuguese.",
+      "tabs": {
+        "geral": "General",
+        "comex": "Foreign Trade",
+        "exportacao": "Exports",
+        "industria": "Industry"
+      },
+      "prev": "Previous news",
+      "next": "Next news",
+      "page": "Page {{n}}",
+      "error": "We couldn’t load the news for this topic right now."
     },
     "serviceBlurb": {
       "freteMaritimo": "FCL, LCL, Break Bulk, Ro-Ro and project cargo, with competitive rates and fast transit times.",

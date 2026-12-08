@@ -1,80 +1,113 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  AfterViewInit,
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewEncapsulation,
+  inject,
+} from '@angular/core';
+import { DomSanitizer, Meta, Title } from '@angular/platform-browser';
+import { NavigationStart, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TranslateService } from '@ngx-translate/core';
+import { filter } from 'rxjs';
 
-import { HeaderComponent } from '../../components/header/header.component';
-import { FooterComponent } from '../../components/footer/footer.component';
 import { CotacaoComponent } from '../../components/cotacao/cotacao.component';
-import { GlobeComponent } from '../../components/globe/globe.component';
-import { RevealDirective } from '../../directives/reveal.directive';
-import { TICKER_PORTS } from '../../data/ports';
+import { NoticiasComponent } from '../../components/noticias/noticias.component';
+import { PAGINAS } from '../../saltmere/pagina.js';
+import { marcaRaiz, iniciaSaltmere } from '../../saltmere/inicia.js';
 
-interface Service {
-  path: string;
-  icon: string;
-  labelKey: string;
-  blurbKey: string;
-}
+type Lingua = 'pt' | 'en';
 
+/**
+ * Home sobre a template Saltmere (ProfitizeBuild): o mar em WebGL com a palavra
+ * SCX que o cursor desfaz em espuma, o cockpit com os portos, as operações em
+ * capítulos, os serviços, o catálogo da home antiga, a cotação e as notícias.
+ *
+ * O HTML é gerado por scripts/saltmere/gera-html.mjs a partir de
+ * src/app/saltmere/config.js (e config.en.js), e o movimento são os módulos da
+ * template, que mexem direto no DOM, no <html> e no scroll da janela. Por isso:
+ * - o HTML entra por innerHTML (conteúdo estático nosso, gerado no build);
+ * - o CSS (src/app/saltmere/saltmere.css, global) só vale com html.sm;
+ * - sair da home, ou trocar a língua, recarrega a página: os módulos não têm
+ *   "destroy", e o mar, o Lenis e os ScrollTriggers ficariam vivos.
+ *
+ * A cotação PTAX e as notícias do MDIC são componentes Angular: nascem no fim
+ * do template e, antes do movimento ligar, vão para os lugares marcados com
+ * data-angular (seção "Em pauta"). Mover o nó não desliga o componente.
+ */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    TranslateModule,
-    HeaderComponent,
-    FooterComponent,
-    CotacaoComponent,
-    GlobeComponent,
-    RevealDirective,
-  ],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
+  imports: [CotacaoComponent, NoticiasComponent],
+  template: `
+    <div class="sm-pagina" [innerHTML]="pagina" (click)="aoClicar($event)"></div>
+    <div hidden>
+      <div data-componente="cotacao"><app-cotacao /></div>
+      <div data-componente="noticias"><app-noticias /></div>
+    </div>
+  `,
+  encapsulation: ViewEncapsulation.None,
 })
-export class HomeComponent {
-  /**
-   * A lista sai duplicada de propósito: o ticker anda -50% e emenda no
-   * clone, o que faz o fluxo parecer infinito sem salto visível.
-   */
-  readonly tickerTrack = [...TICKER_PORTS, ...TICKER_PORTS];
+export class HomeComponent implements AfterViewInit {
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  readonly services: Service[] = [
-    {
-      path: '/frete-maritimo',
-      icon: 'ship',
-      labelKey: 'navigation.freteMaritimo',
-      blurbKey: 'home.serviceBlurb.freteMaritimo',
-    },
-    {
-      path: '/frete-aereo',
-      icon: 'airplane',
-      labelKey: 'navigation.freteAereo',
-      blurbKey: 'home.serviceBlurb.freteAereo',
-    },
-    {
-      path: '/transporte-rodoviario',
-      icon: 'truck',
-      labelKey: 'navigation.transporteRodoviario',
-      blurbKey: 'home.serviceBlurb.transporteRodoviario',
-    },
-    {
-      path: '/desembaraco-aduaneiro',
-      icon: 'display',
-      labelKey: 'navigation.desembaracoAduaneiro',
-      blurbKey: 'home.serviceBlurb.desembaracoAduaneiro',
-    },
-    {
-      path: '/seguro-carga',
-      icon: 'shield',
-      labelKey: 'navigation.seguroCarga',
-      blurbKey: 'home.serviceBlurb.seguroCarga',
-    },
-  ];
+  readonly lingua: Lingua = linguaSalva();
+  readonly pagina = inject(DomSanitizer).bypassSecurityTrustHtml(PAGINAS[this.lingua].html);
 
-  /** "01", "02", … — o índice vira parte da composição editorial. */
-  indexLabel(index: number): string {
-    return String(index + 1).padStart(2, '0');
+  constructor() {
+    const dados = PAGINAS[this.lingua];
+    inject(TranslateService).use(this.lingua);
+    inject(Title).setTitle(dados.titulo);
+    inject(Meta).updateTag({ name: 'description', content: dados.descricao });
+
+    const raiz = document.documentElement;
+    raiz.lang = this.lingua === 'en' ? 'en' : 'pt-BR';
+    // a cotação e as notícias usam o tema do site: na home, sempre o escuro, sem gravar a escolha
+    raiz.dataset['theme'] = 'dark';
+    marcaRaiz();
+
+    this.router.events
+      .pipe(
+        filter((e): e is NavigationStart => e instanceof NavigationStart),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((e) => {
+        if (e.url.split('#')[0] !== '/') window.location.assign(e.url);
+      });
+  }
+
+  ngAfterViewInit(): void {
+    const raiz = this.host.nativeElement;
+    raiz.querySelectorAll<HTMLElement>('[data-componente]').forEach((el) => {
+      const lugar = raiz.querySelector(`[data-angular="${el.dataset['componente']}"]`);
+      if (lugar) lugar.append(...Array.from(el.childNodes));
+    });
+    iniciaSaltmere();
+  }
+
+  /** Os links PT / EN do rodapé (HTML da template, fora do Angular). */
+  aoClicar(evento: MouseEvent): void {
+    const alvo = (evento.target as HTMLElement).closest<HTMLElement>('[data-idioma]');
+    if (!alvo) return;
+    evento.preventDefault();
+    const lingua = alvo.dataset['idioma'];
+    if (lingua === this.lingua) return;
+    try {
+      localStorage.setItem('language', lingua ?? 'pt');
+    } catch {
+      /* sem armazenamento: fica na língua atual */
+    }
+    window.location.reload();
+  }
+}
+
+function linguaSalva(): Lingua {
+  try {
+    return localStorage.getItem('language') === 'en' ? 'en' : 'pt';
+  } catch {
+    return 'pt';
   }
 }
