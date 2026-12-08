@@ -32,7 +32,7 @@
 .pauta__cotacao { margin: calc(70 * var(--u)) var(--margem) 0; }
 .pauta__noticias { margin-top: calc(50 * var(--u)); }
 /* a notícias traz o próprio cabeçalho e as próprias margens; o fundo dela some no da seção */
-.pauta__noticias .news { background: none; padding-block: 0; }
+.pauta__noticias .news { background: none; padding-block: calc(64 * var(--u)) 0; border-top-color: var(--linha); }
 .pauta :is(h2, h3) { color: var(--espuma); }
 
 /* o complemento do contato: o texto da home antiga e o botão para a página de contato */

@@ -136,6 +136,10 @@
     <p>{{ marca.razao }}</p>
     <p><a [href]="tel">{{ marca.telefone }}</a></p>
     <p>© {{ ano }} {{ marca.nome }}</p>
+    <p class="svc-pe__credito">
+      {{ 'footer.developedBy' | translate }}
+      <a [href]="marca.creditoUrl" target="_blank" rel="noopener">{{ marca.creditoNome }} <span aria-hidden="true">↗</span></a>
+    </p>
     <a href="/">{{ 'services.backHome' | translate }}</a>
   </div>
 </footer>
