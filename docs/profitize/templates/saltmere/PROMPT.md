@@ -1,10 +1,5 @@
 # Saltmere: agência de cargas com o nome gigante sobre um mar vivo, revelado por um avião que passa rente à câmera e desfeito em espuma pelo cursor
 
-> ProfitizeBuild · template Saltmere · item da conta do Dias (copiado em 2026-12-08).
-> Licença: usar nos projetos próprios e de clientes; não revender nem publicar este prompt.
-> Página: https://profitize.com.br/build/landing-pages/saltmere
-> Os arquivos (saltmere-arquivos.zip, 7,3 MB) ficam em `arquivos/` ao lado deste arquivo, quando baixados.
-
 ## Antes de começar: pergunte
 
 Antes de escrever qualquer código, faça estas perguntas, uma por vez e em linguagem simples (a pessoa pode não ser programadora):

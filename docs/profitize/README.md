@@ -9,8 +9,8 @@ seus clientes; não pode revender nem publicar os prompts. Mantenha este repo pr
 | Pasta | O quê | Status |
 |---|---|---|
 | `design-systems/` | 9 DESIGN.md (Apple, Wise, Cursor, Duna, Linear, Notion, Vercel, Duolingo, Anthropic) | salvos |
-| `skills/` | 9 skills (.zip com SKILL.md): direcao-de-arte, seo-google, trafego-pago, anuncios-concorrencia, banco-de-dados, backend, jogos, apresentacoes, documentos | pendente (download bloqueado na nuvem) |
-| `templates/saltmere/` | PROMPT.md + GUIA.md da Saltmere (1 cópia, 2026-12-08) | prompt e guia salvos; .zip pendente |
+| `/.claude/skills/` (raiz do repo) | 9 skills instaladas para o Claude Code neste repo: direcao-de-arte, seo-google, trafego-pago, anuncios-concorrencia, banco-de-dados, backend, jogos, apresentacoes, documentos | salvas |
+| `templates/saltmere/` | PROMPT.md, GUIA.md (o CLAUDE.md da template) e `arquivos/` (código, fotos, receitas) da Saltmere | salvos |
 
 ## Como usar um design system
 

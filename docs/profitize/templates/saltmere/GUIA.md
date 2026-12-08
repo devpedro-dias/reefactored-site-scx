@@ -1,7 +1,6 @@
 # Guia do projeto — Saltmere
 
-> ProfitizeBuild · guia da template Saltmere (salvar como `CLAUDE.md` ou `AGENTS.md` no projeto que usar a template; se já houver um, acrescentar como seção).
-> Licença: usar nos projetos próprios e de clientes; não revender nem publicar.
+(Salve como `CLAUDE.md` na raiz do projeto se você usa o Claude Code, ou como `AGENTS.md` se usa o Codex, o Cursor ou outro agente. O conteúdo é o mesmo.)
 
 Landing page da Saltmere, uma agência de cargas fictícia (frete marítimo, aéreo e rodoviário, desembaraço e armazenagem, para quem importa e exporta). Vite sem framework, GSAP, Lenis, WebGL2 escrito à mão e a Instrument Sans pelo Fontsource. **O site é a agência vista do alto: o mar vivo, com um navio atravessando, fica preso atrás da página; na abertura, um avião cargueiro passa rente à câmera e o nome gigante aparece por onde ele passou, e o cursor desfaz as letras como espuma. Depois, fotos de cinema de tela inteira: a ponte de comando com o filme na tela do tablet, as operações em capítulos que sobem uma por cima da outra, os serviços com o mesmo efeito do cursor, a equipe em preto e branco, e o rodapé com a palavra de novo num mar de noite.** O código já vem pronto em `arquivos/src/`, a página no `arquivos/index.html` e as imagens em `arquivos/public/`: o trabalho é montar, conferir e, depois, personalizar. A régua é site de premiação: se algo parece "ok", ainda não está pronto.
 
@@ -121,21 +120,3 @@ As fotos são imagens prontas: mostram uma operação fictícia e não se editam
 - O `alt` de cada foto descreve a foto nova.
 - O e-mail de exemplo (`.exemplo`) não recebe nada: troque antes de publicar e diga isso à pessoa.
 - Termine com a lista do que ainda é da demo: fotos, números, rotas, operações, equipe, cidades, razão social e contatos.
-
-## Checklist (para a pessoa)
-
-- Crie uma pasta vazia e coloque nela a pasta arquivos/ e o guia, salvo como CLAUDE.md (Claude Code) ou AGENTS.md (Codex e outros).
-- Abra a pasta no Claude Code ou no Codex, cole o prompt inteiro e responda às perguntas: montar a demo, fazer o site da sua empresa ou usar só algumas peças.
-- Deixe a IA trabalhar até o fim: ela instala tudo sozinha e monta a demo primeiro. Se ela parar no meio, escreva "continue".
-- Peça "abre o site para eu ver" e abra o link que ela mostrar (algo como localhost:5173).
-- Veja o avião passar rente à câmera e o nome aparecer atrás dele; depois passe o mouse pela palavra gigante: ela se desfaz em espuma e se fecha de novo, enquanto o navio cruza o mar.
-- Role devagar: o mar escurece, a câmera entra na ponte de comando e a tela do tablet liga com as rotas; clique nela para abrir o filme das operações.
-- Continue rolando: cada operação sobe por cima da anterior com o destino em letras gigantes; nos serviços, o mouse corta as palavras, e na equipe a ficha de cada sócio abre sobre a cabeça dele.
-- Abra o mesmo link no celular (ou peça à IA um print no tamanho de celular) e confira que nada fica cortado nem escorrega para o lado.
-- Peça para trocar nome, textos, rotas, operações, números, equipe e contatos pelos seus; a IA segue a seção "Personalizar" do guia e diz o que ainda é da demo.
-- As fotos (o mar, as operações, o cockpit, a equipe, o navio e o avião) são da demo: use fotos das suas operações ou gere novas com as receitas da pasta arquivos/receitas/, e a IA aplica no lugar certo.
-- Para publicar, peça "gera a versão final" e suba a pasta dist/ na sua hospedagem (Vercel, Netlify, Hostinger ou outra). Antes, troque o e-mail de exemplo pelo seu.
-
-## Arquivos
-
-- `saltmere-arquivos.zip` (7,3 MB): pedir o link novo com `abrir_meu_item` (slug `saltmere`, parte 2) no MCP do ProfitizeBuild enquanto a assinatura estiver ativa (o link vale 10 minutos). Descompactar em `docs/profitize/templates/saltmere/arquivos/`.
