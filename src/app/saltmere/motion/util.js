@@ -1,5 +1,6 @@
 // Peças de motion usadas pela página inteira.
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export const reduzido = () => document.documentElement.classList.contains('reduzido');
 export const toque = () => document.documentElement.classList.contains('toque');
@@ -73,6 +74,23 @@ export function cabe(el, largura, { min = 10, max = 2000 } = {}) {
   el.style.fontSize = antes;
   if (!w) return null;
   return Math.max(min, Math.min(max, (100 * largura) / w));
+}
+
+/**
+ * ScrollTrigger.refresh(), mas no toque só depois que a rolagem para (~1/4 s sem rolar). No iOS, recalcular no meio de
+ * uma rolagem com inércia corta a inércia e reposiciona a página (o "tranco"). Chamadas seguidas viram uma só.
+ */
+let ultimaRolagem = 0;
+let refreshPendente = 0;
+addEventListener('scroll', () => { ultimaRolagem = performance.now(); }, { passive: true });
+export function atualizaGatilhos() {
+  clearTimeout(refreshPendente);
+  const espera = () => {
+    const parado = performance.now() - ultimaRolagem;
+    if (toque() && parado < 260) { refreshPendente = setTimeout(espera, 260 - parado); return; }
+    ScrollTrigger.refresh();
+  };
+  refreshPendente = setTimeout(espera, 0);
 }
 
 /** Liga a cada redimensionamento de largura (a altura do celular mexe com a barra do navegador). */

@@ -643,7 +643,7 @@ html.sm .rodape__pe .rodape__credito a { color: var(--sinal); transition: color 
   html.sm .rodape__col--pagina, html.sm .rodape__col--oficiais { grid-column: 1 / span 2; }
   html.sm .rodape__col--redes, html.sm .rodape__col--contato { grid-column: 3 / span 2; }
   html.sm .rodape__col--oficiais { grid-row: 3; }
-  html.sm .rodape__col--contato { grid-row: 3; }
+  html.sm .rodape__col--contato { grid-row: 4; grid-column: 1 / -1; }
   html.sm .rodape__col { gap: .4em; }
   html.sm .rodape__col ul { gap: 0; }
   html.sm .rodape__col ul a { display: block; padding-block: calc((44px - 1.12em) / 2); }

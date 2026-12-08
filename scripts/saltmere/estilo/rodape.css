@@ -73,7 +73,7 @@
   .rodape__col--pagina, .rodape__col--oficiais { grid-column: 1 / span 2; }
   .rodape__col--redes, .rodape__col--contato { grid-column: 3 / span 2; }
   .rodape__col--oficiais { grid-row: 3; }
-  .rodape__col--contato { grid-row: 3; }
+  .rodape__col--contato { grid-row: 4; grid-column: 1 / -1; }
   .rodape__col { gap: .4em; }
   .rodape__col ul { gap: 0; }
   .rodape__col ul a { display: block; padding-block: calc((44px - 1.12em) / 2); }

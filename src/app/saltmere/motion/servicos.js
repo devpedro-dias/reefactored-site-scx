@@ -6,7 +6,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { criaMar } from '../gl/mar.js';
-import { reduzido, toque, cabe, aoMudarLargura } from './util.js';
+import { reduzido, toque, cabe, aoMudarLargura, atualizaGatilhos } from './util.js';
 
 const LARGURA = 0.88;
 const TETO = 0.148;        // a palavra nunca passa desta fração da altura da tela
@@ -31,7 +31,7 @@ export function iniciaServicos() {
     }
     if (menor < Infinity) lista.style.setProperty('--servico-tam', `${Math.min(menor, innerHeight * TETO).toFixed(1)}px`);
   };
-  document.fonts.ready.then(() => { ajusta(); ScrollTrigger.refresh(); });
+  document.fonts.ready.then(() => { ajusta(); atualizaGatilhos(); });
 
   // o efeito do cursor só no computador (no toque não há cursor)
   const canvas = secao?.querySelector('.servicos__gl');

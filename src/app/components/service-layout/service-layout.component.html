@@ -148,7 +148,7 @@
       <p class="svc-mapa__titulo">{{ 'footer.additionalInfo' | translate }}</p>
       <ul>
         @for (l of rodape.oficiais; track l[1]) {
-          <li><a [href]="l[1]" target="_blank" rel="noopener">{{ l[0] }} <span aria-hidden="true">↗</span></a></li>
+          <li><a [href]="l[1]" target="_blank" rel="noopener">{{ l[0] }} <span aria-hidden="true">↗︎</span></a></li>
         }
       </ul>
     </div>
@@ -184,7 +184,7 @@
     <p>© {{ rodape.desde }}–{{ ano }} {{ marca.nome }}</p>
     <p class="svc-pe__credito">
       {{ 'footer.developedBy' | translate }}
-      <a [href]="marca.creditoUrl" target="_blank" rel="noopener">{{ marca.creditoNome }} <span aria-hidden="true">↗</span></a>
+      <a [href]="marca.creditoUrl" target="_blank" rel="noopener">{{ marca.creditoNome }} <span aria-hidden="true">↗︎</span></a>
     </p>
     <a href="/">{{ 'services.backHome' | translate }}</a>
   </div>
