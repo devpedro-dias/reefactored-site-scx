@@ -26,6 +26,8 @@ export function iniciaHero() {
   const h1 = document.querySelector('.hero__palavra');
   const txt = h1.querySelector('.hero__palavra-txt');
   const canvas = document.querySelector('.mar__gl');
+  // no toque, a altura da abertura fica fixa em px (a da primeira tela, com a barra do Safari aparecendo)
+  if (toque()) raiz.style.setProperty('--hero-h', `${Math.max(480, innerHeight)}px`);
 
   // a palavra ocupa a largura inteira (o nome pode mudar no config; a conta é feita na hora)
   // a largura das letras de uma linha (sem o espaço depois da última)
@@ -109,7 +111,7 @@ export function iniciaHero() {
   const linhaBase = ultima?.querySelector('.base')?.getBoundingClientRect().top;
   const vao = linhaBase ? (linhaBase + (innerHeight - pe)) / 2 : innerHeight * 0.755;
   const navioY = Math.min(0.3, Math.max(0.08, 1 - vao / innerHeight));
-  const mar = criaMar(canvas, { foto: 'assets/saltmere/img/mar.webp', palavra: txt, fixo: true, movimento: !reduzido(), toque: toque(), cena: { aviaoPerto: true, aviaoAuto: false, navioY, navioYEmPe } });
+  const mar = criaMar(canvas, { foto: 'assets/saltmere/img/mar.webp', palavra: txt, fixo: !toque(), movimento: !reduzido(), toque: toque(), cena: { aviaoPerto: true, aviaoAuto: false, navioY, navioYEmPe } });
 
   // a rolagem leva a palavra junto e escurece o mar
   const aoRolar = () => {
