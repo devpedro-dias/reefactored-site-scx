@@ -47,3 +47,20 @@
   // o e-mail cabe numa linha na largura do celular
   .ct__linha-valor { font-size: min(20px, 5.2vw); overflow-wrap: normal; }
 }
+
+// o botão de enviar: cheio e alto, no canto reto da Saltmere (o reset de botão do saltmere.css deixava ele fino)
+.ct__form ::ng-deep .frm__submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: .7em;
+  min-height: 60px; min-width: 15rem; padding: 0 2em; border: 0; border-radius: 3px;
+  background: var(--espuma); color: var(--abismo); cursor: pointer;
+  font: 600 max(15px, calc(17 * var(--u))) / 1 var(--fonte); text-transform: uppercase; letter-spacing: .01em;
+  transition: background .3s linear;
+  svg { width: 16px; height: 16px; transition: transform .5s var(--expo); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ct__form ::ng-deep .frm__submit:not(:disabled):hover { background: var(--sinal); }
+  .ct__form ::ng-deep .frm__submit:not(:disabled):hover svg { transform: translateX(4px); }
+}
+@media (max-width: 899px) {
+  .ct__form ::ng-deep .frm__submit { width: 100%; }
+}
