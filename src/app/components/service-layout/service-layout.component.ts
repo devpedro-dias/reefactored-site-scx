@@ -23,6 +23,7 @@ const FOTOS: Record<string, { src: string; foco: string }> = {
   transporteRodoviario: { src: 'assets/saltmere/img/cases/santiago.webp', foco: '50% 50%' },
   desembaracoAduaneiro: { src: 'assets/saltmere/img/cases/xangai.webp', foco: '60% 50%' },
   seguroCarga: { src: 'assets/saltmere/img/cases/pecem.webp', foco: '50% 50%' },
+  contato: { src: 'assets/saltmere/img/tela/proa.webp', foco: '50% 45%' },
 };
 
 /** Os cinco serviços, na ordem da home, para a lista "Outros serviços". */
@@ -129,6 +130,10 @@ export class ServiceLayoutComponent implements AfterViewInit {
   readonly foto = computed(() => FOTOS[this.configSignal()?.key ?? ''] ?? FOTOS['freteMaritimo']);
   readonly outros = computed(() => SERVICOS.filter((s) => s.key !== this.configSignal()?.key));
 
+  /** O título grande e o rótulo do /01 (o contato traz os dele). */
+  readonly titulo = computed(() => this.configSignal()?.tituloKey ?? `${this.base()}.title`);
+  readonly rotulo = computed(() => this.configSignal()?.rotuloKey ?? 'services.label');
+
   /** Raiz das chaves i18n desta página. */
   readonly base = computed(() => `services.${this.configSignal()?.key}`);
 
@@ -147,6 +152,7 @@ export class ServiceLayoutComponent implements AfterViewInit {
     const c = this.configSignal();
     let n = 2;
     const prox = () => `/${String(++n).padStart(2, '0')}`;
+    if (c?.contato) return { suporte: '', lista: '', outros: prox(), contato: '' };
     return {
       suporte: c?.support ? prox() : '',
       lista: c?.items?.length ? prox() : '',

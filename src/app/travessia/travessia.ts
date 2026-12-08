@@ -32,6 +32,7 @@ export const ROTAS: Record<string, Veiculo> = {
   '/transporte-rodoviario': 'navio',
   '/desembaraco-aduaneiro': 'navio',
   '/seguro-carga': 'navio',
+  '/contato': 'navio',
 };
 
 const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
