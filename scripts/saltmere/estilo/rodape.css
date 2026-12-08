@@ -77,6 +77,10 @@
   .rodape__col { gap: .4em; }
   .rodape__col ul { gap: 0; }
   .rodape__col ul a { display: block; padding-block: calc((44px - 1.12em) / 2); }
+  .rodape__col ul a.rodape__rede { display: flex; align-items: center; gap: .55em; }
+  /* o e-mail grande não quebra no meio do domínio: reduz para caber numa linha */
+  .contato__email { font-size: min(calc(27 * var(--u)), 5.6vw); }
+  .contato__email a { overflow-wrap: normal; white-space: nowrap; }
   .rodape__pe { row-gap: .5em; }
   .rodape__pe p:nth-child(n) { grid-column: 1 / -1; justify-self: start; }
 }
