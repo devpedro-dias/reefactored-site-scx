@@ -6,6 +6,7 @@
 export const MARCA = {
   nome: 'SCX',
   palavra: 'SCX',                      // a palavra gigante da hero e do rodapé (caixa alta, como aparece)
+  subpalavra: 'Agenciamentos',         // embaixo da palavra da hero, na largura dela (como no logotipo)
   descritor: 'Agenciamentos marítimos',
   titulo: 'SCX Agenciamentos Marítimos · Frete marítimo, aéreo e rodoviário',
   descricao: 'SCX Agenciamentos Marítimos: frete marítimo, aéreo e rodoviário, desembaraço aduaneiro e seguro de carga para quem importa e exporta, desde 2013.',
