@@ -81,12 +81,28 @@ export class ServiceLayoutComponent implements AfterViewInit {
 
   /** PT / EN na barra de cima: a escolha fica no navegador e vale para o site todo (a home lê a mesma chave) */
   readonly lingua = (() => { try { return localStorage.getItem('language') === 'en' ? 'en' : 'pt'; } catch { return 'pt'; } })();
-  readonly outraLingua = this.lingua === 'en' ? 'pt' : 'en';
-  readonly rotuloIdioma = this.lingua === 'en' ? 'Mudar para português' : 'Switch to English';
+  readonly linguas: [string, string][] = [['pt', 'Português'], ['en', 'English']];
+  readonly rotuloIdioma = this.lingua === 'en' ? 'Language' : 'Idioma';
+  readonly idiomasAbertos = signal(false);
+
+  alternaIdiomas(): void {
+    this.idiomasAbertos.update((v) => !v);
+  }
+
+  /** fora do menu, um clique fecha; Esc também */
+  @HostListener('document:click', ['$event'])
+  aoClicarFora(evento: MouseEvent): void {
+    if (!(evento.target as HTMLElement).closest?.('.idioma-fixo')) this.idiomasAbertos.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  aoEsc(): void {
+    this.idiomasAbertos.set(false);
+  }
 
   trocaIdioma(evento: Event, lingua: string): void {
     evento.preventDefault();
-    if (lingua === this.lingua) return;
+    if (lingua === this.lingua) { this.idiomasAbertos.set(false); return; }
     try { localStorage.setItem('language', lingua); } catch { /* sem armazenamento */ }
     window.location.reload();
   }

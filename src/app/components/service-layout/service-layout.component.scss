@@ -39,16 +39,10 @@ a { color: inherit; text-decoration: none; }
 }
 .svc-topo__simbolo { grid-column: 1; width: calc(40 * var(--u)); min-width: 30px; svg { display: block; width: 100%; height: auto; } }
 .svc-topo__marca { grid-column: 4 / span 2; display: grid; span:last-child { color: var(--espuma-2); } }
-/* o idioma: botão redondo fixo embaixo à direita, acima do de voltar ao topo, sempre visível (o mesmo da home) */
-.svc-topo__idioma {
-  position: fixed; right: var(--margem); bottom: calc(var(--margem) + 52px + 12px); z-index: 81;
-  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; padding: 0; border: 0; cursor: pointer; pointer-events: auto;
-  background: var(--espuma); color: var(--abismo); box-shadow: 0 6px 22px rgba(0, 0, 0, .35); text-shadow: none; transition: background .3s linear;
-  svg { transition: transform .5s var(--expo); }
-}
-@media (hover: hover) and (pointer: fine) {
-  .svc-topo__idioma:hover { background: var(--sinal); }
-  .svc-topo__idioma:hover svg { transform: rotate(-8deg) scale(1.06); }
+/* o idioma usa o botão e o menu da home (.idioma-fixo, .idioma-btn, .idioma-menu, no saltmere.css); aqui não há botão
+   de cotação no pé do celular, então a pilha começa logo acima do voltar ao topo */
+@media (max-width: 899px) {
+  :host .idioma-fixo { bottom: calc(var(--margem) + 46px + 12px); }
 }
 .svc-topo__nav { grid-column: 7 / span 3; display: flex; gap: .5em; a { color: var(--espuma-2); transition: color .3s linear; } }
 .svc-topo__cta { grid-column: 11 / span 2; justify-self: end; position: relative; }
@@ -224,7 +218,6 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 899px) {
   .svc-topo__marca, .svc-topo__nav { display: none; }
   .svc-topo__simbolo { grid-column: 1; }
-  .svc-topo__idioma { width: 46px; height: 46px; bottom: calc(var(--margem) + 46px + 12px); }
   .svc-topo__cta { grid-column: 2 / -1; }
   .svc-hero__num, .svc-hero__rotulo { top: auto; bottom: calc(var(--margem) + 2em + 2 * clamp(48px, 10.4vw, 190px)); }
   .svc-hero__rotulo { left: auto; right: var(--margem); }

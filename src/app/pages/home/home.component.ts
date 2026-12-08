@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  HostListener,
   NgZone,
   ViewEncapsulation,
   inject,
@@ -99,13 +100,41 @@ export class HomeComponent implements AfterViewInit {
     this.destroyRef.onDestroy(ligaLinks(raiz));
   }
 
-  /** Os links PT / EN do rodapé (HTML da template, fora do Angular). */
+  /** O botão de idioma abre e fecha o menu das línguas (HTML da template, fora do Angular). */
+  private abreIdiomas(abrir: boolean, focaBotao = false): void {
+    const caixa = this.host.nativeElement.querySelector<HTMLElement>('.idioma-fixo');
+    const botao = caixa?.querySelector<HTMLElement>('.idioma-btn');
+    if (!caixa || !botao) return;
+    caixa.classList.toggle('aberto', abrir);
+    botao.setAttribute('aria-expanded', String(abrir));
+    if (abrir) caixa.querySelector<HTMLElement>('[data-idioma][aria-current]')?.focus();
+    else if (focaBotao) botao.focus();
+  }
+
+  /** fora do menu, um clique fecha; Esc fecha e devolve o foco ao botão */
+  @HostListener('document:click', ['$event'])
+  aoClicarFora(evento: MouseEvent): void {
+    if (!(evento.target as HTMLElement).closest?.('.idioma-fixo')) this.abreIdiomas(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  aoEsc(): void {
+    if (this.host.nativeElement.querySelector('.idioma-fixo.aberto')) this.abreIdiomas(false, true);
+  }
+
+  /** O botão e as línguas do menu de idioma (HTML da template, fora do Angular). */
   aoClicar(evento: MouseEvent): void {
-    const alvo = (evento.target as HTMLElement).closest<HTMLElement>('[data-idioma]');
+    const el = evento.target as HTMLElement;
+    if (el.closest('.idioma-btn')) {
+      const aberto = !!el.closest('.idioma-fixo')?.classList.contains('aberto');
+      this.abreIdiomas(!aberto);
+      return;
+    }
+    const alvo = el.closest<HTMLElement>('[data-idioma]');
     if (!alvo) return;
     evento.preventDefault();
     const lingua = alvo.dataset['idioma'];
-    if (lingua === this.lingua) return;
+    if (lingua === this.lingua) { this.abreIdiomas(false, true); return; }
     try {
       localStorage.setItem('language', lingua ?? 'pt');
     } catch {

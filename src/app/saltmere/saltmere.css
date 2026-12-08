@@ -129,6 +129,23 @@ html.sm .idioma-btn svg { transition: transform .5s var(--expo); }
   html.sm .idioma-btn:hover svg { transform: rotate(-8deg) scale(1.06); }
 }
 html.sm.abrindo .idioma-fixo { visibility: hidden; }
+/* o menu das línguas: abre à esquerda do botão, alinhado embaixo com ele */
+html.sm .idioma-menu {
+  position: absolute; right: calc(100% + 12px); bottom: 0; min-width: 168px; margin: 0; padding: 6px; list-style: none;
+  background: var(--espuma); color: var(--abismo); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  opacity: 0; visibility: hidden; transform: translateX(8px) scale(.97); transform-origin: right bottom;
+  transition: opacity .2s linear, transform .35s var(--expo), visibility 0s linear .2s;
+}
+html.sm .idioma-fixo.aberto .idioma-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+html.sm .idioma-menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 1em; width: 100%; min-height: 40px;
+  padding: .55em .8em; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer;
+  font: 600 15px/1.2 var(--fonte); text-align: left; transition: background .2s linear;
+}
+html.sm .idioma-menu button:hover, html.sm .idioma-menu button:focus-visible { background: rgba(4, 12, 13, .08); }
+html.sm .idioma-menu__ok { opacity: 0; flex: none; }
+html.sm .idioma-menu button[aria-current] .idioma-menu__ok { opacity: 1; }
+html.sm .idioma-fixo.aberto .idioma-btn { background: var(--sinal); }
 @media (max-width: 899px) {
   /* no celular a pilha fica acima do botão de cotação, que mora no pé: idioma, voltar ao topo e cotação */
   html.sm .idioma-btn { width: 46px; height: 46px; }
