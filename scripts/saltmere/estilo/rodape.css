@@ -49,13 +49,13 @@
   position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--vao);
   padding: calc(18 * var(--u)) var(--margem) calc(var(--margem) + 2px); color: var(--espuma-2);
 }
-.rodape__pe p:nth-child(1) { grid-column: 1 / span 3; }
-.rodape__pe p:nth-child(2) { grid-column: 4 / span 2; }
-.rodape__pe p:nth-child(3) { grid-column: 6 / span 2; }
-.rodape__pe p:nth-child(4) { grid-column: 8 / span 3; }
+.rodape__pe p:nth-child(1) { grid-column: 1 / span 4; }
+.rodape__pe p:nth-child(2) { grid-column: 5 / span 2; }
+.rodape__pe p:nth-child(3) { grid-column: 7 / span 2; }
+.rodape__pe p:nth-child(4) { grid-column: 9 / span 4; justify-self: end; }
 .rodape__pe .rodape__credito a { color: var(--sinal); transition: color .3s linear; }
 @media (hover: hover) and (pointer: fine) { .rodape__pe .rodape__credito a:hover { color: var(--espuma); } }
-.rodape__pe a { grid-column: 11 / span 2; justify-self: end; color: var(--espuma); }
+
 
 @media (max-width: 899px) {
   .rodape { padding-top: 14svh; }
@@ -74,7 +74,6 @@
   .rodape__col ul { gap: 0; }
   .rodape__col ul a { display: block; padding-block: calc((44px - 1.12em) / 2); }
   .rodape__pe { row-gap: .5em; }
-  .rodape__pe p:nth-child(n), .rodape__pe a { grid-column: 1 / -1; justify-self: start; }
-  .rodape__pe a { padding-block: calc((44px - 1.12em) / 2); margin-block: calc((1.12em - 44px) / 2); }
+  .rodape__pe p:nth-child(n) { grid-column: 1 / -1; justify-self: start; }
 }
 .rodape__idiomas { margin-top: 1.2em; display: flex; gap: .8em; }

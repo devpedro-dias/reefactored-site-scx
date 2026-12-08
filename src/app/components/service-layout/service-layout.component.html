@@ -181,4 +181,9 @@
   </div>
 </footer>
 
+<!-- voltar ao topo: o mesmo botão redondo da home, fixo embaixo à direita -->
+<button class="svc-topo-btn" type="button" [class.svc-topo-btn--vivo]="rolou()" (click)="voltaAoTopo()" [attr.aria-label]="'services.backTop' | translate">
+  <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15V3M3.5 8.5 9 3l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <div class="grao" aria-hidden="true"></div>
