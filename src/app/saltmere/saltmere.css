@@ -131,7 +131,7 @@ html.sm .idioma-btn svg { transition: transform .5s var(--expo); }
 html.sm.abrindo .idioma-fixo { visibility: hidden; }
 /* o menu das línguas: abre à esquerda do botão, alinhado embaixo com ele */
 html.sm .idioma-menu {
-  position: absolute; right: calc(100% + 12px); bottom: 0; min-width: 168px; margin: 0; padding: 6px; list-style: none;
+  position: absolute; right: calc(100% + 12px); bottom: 0; min-width: 132px; margin: 0; padding: 6px; list-style: none;
   background: var(--espuma); color: var(--abismo); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
   opacity: 0; visibility: hidden; transform: translateX(8px) scale(.97); transform-origin: right bottom;
   transition: opacity .2s linear, transform .35s var(--expo), visibility 0s linear .2s;

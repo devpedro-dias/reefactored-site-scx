@@ -72,7 +72,7 @@ export class HomeComponent implements AfterViewInit {
     inject(Meta).updateTag({ name: 'description', content: dados.descricao });
 
     const raiz = document.documentElement;
-    raiz.lang = this.lingua === 'en' ? 'en' : 'pt-BR';
+    raiz.lang = this.lingua === 'en' ? 'en-US' : 'pt-BR';
     // a cotação e as notícias usam o tema do site: na home, sempre o escuro, sem gravar a escolha
     raiz.dataset['theme'] = 'dark';
     marcaRaiz();
