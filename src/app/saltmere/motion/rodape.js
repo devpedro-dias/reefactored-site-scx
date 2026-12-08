@@ -38,6 +38,13 @@ export function iniciaRodape() {
   document.fonts.ready.then(() => { ajusta(); ScrollTrigger.refresh(); });
   aoMudarLargura(() => { ajusta(); ScrollTrigger.refresh(); });
 
+  // o PT / EN da barra de cima fica à esquerda do botão de cotação: a largura dele muda com a língua
+  const ctaFixo = document.querySelector('.cta-fixo');
+  const medeCta = () => { if (ctaFixo) raiz.style.setProperty('--cta-w', `${ctaFixo.offsetWidth}px`); };
+  medeCta();
+  document.fonts.ready.then(medeCta);
+  aoMudarLargura(medeCta);
+
   // o botão redondo de voltar ao topo aparece quando a abertura já saiu da tela
   ScrollTrigger.create({
     trigger: '.hero', start: 'bottom 40%',

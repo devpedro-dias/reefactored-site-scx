@@ -79,6 +79,17 @@ export class ServiceLayoutComponent implements AfterViewInit {
     this.destroyRef.onDestroy(() => this.html.classList.remove('sm'));
   }
 
+  /** PT / EN na barra de cima: a escolha fica no navegador e vale para o site todo (a home lê a mesma chave) */
+  readonly idiomas: [string, string][] = [['PT', 'pt'], ['EN', 'en']];
+  readonly lingua = (() => { try { return localStorage.getItem('language') === 'en' ? 'en' : 'pt'; } catch { return 'pt'; } })();
+
+  trocaIdioma(evento: Event, lingua: string): void {
+    evento.preventDefault();
+    if (lingua === this.lingua) return;
+    try { localStorage.setItem('language', lingua); } catch { /* sem armazenamento */ }
+    window.location.reload();
+  }
+
   /** a página já desceu além da abertura (o botão de voltar ao topo aparece) */
   readonly rolou = signal(false);
 

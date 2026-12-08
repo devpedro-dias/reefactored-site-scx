@@ -18,6 +18,12 @@
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ cfg.navKey | translate }}</span>
   </nav>
+  <nav class="svc-topo__idioma" aria-label="Idioma / Language">
+    @for (l of idiomas; track l[1]; let ultimo = $last) {
+      <button type="button" [attr.lang]="l[1]" [attr.aria-current]="l[1] === lingua ? 'true' : null" (click)="trocaIdioma($event, l[1])">{{ l[0] }}</button>
+      @if (!ultimo) { <span aria-hidden="true">/</span> }
+    }
+  </nav>
   <a class="svc-topo__cta" href="/contato">{{ 'services.quote' | translate }}</a>
 </header>
 

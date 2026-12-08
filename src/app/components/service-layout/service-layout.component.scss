@@ -39,6 +39,13 @@ a { color: inherit; text-decoration: none; }
 }
 .svc-topo__simbolo { grid-column: 1; width: calc(40 * var(--u)); min-width: 30px; svg { display: block; width: 100%; height: auto; } }
 .svc-topo__marca { grid-column: 4 / span 2; display: grid; span:last-child { color: var(--espuma-2); } }
+.svc-topo__idioma {
+  grid-column: 10; justify-self: end; display: flex; gap: .45em; color: var(--espuma-2);
+  button { position: relative; font: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; transition: color .3s linear; }
+  button[aria-current] { color: var(--espuma); }
+  button[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .32em; }
+}
+@media (hover: hover) and (pointer: fine) { .svc-topo__idioma button:hover { color: var(--espuma); } }
 .svc-topo__nav { grid-column: 7 / span 3; display: flex; gap: .5em; a { color: var(--espuma-2); transition: color .3s linear; } }
 .svc-topo__cta { grid-column: 11 / span 2; justify-self: end; position: relative; }
 .svc-topo__cta::after, .svc-topo__nav a::after {
@@ -213,7 +220,8 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 899px) {
   .svc-topo__marca, .svc-topo__nav { display: none; }
   .svc-topo__simbolo { grid-column: 1; }
-  .svc-topo__cta { grid-column: 2 / -1; }
+  .svc-topo__idioma { grid-column: 2; justify-self: start; }
+  .svc-topo__cta { grid-column: 3 / -1; }
   .svc-hero__num, .svc-hero__rotulo { top: auto; bottom: calc(var(--margem) + 2em + 2 * clamp(48px, 10.4vw, 190px)); }
   .svc-hero__rotulo { left: auto; right: var(--margem); }
   .svc-hero__titulo { font-size: clamp(40px, 13vw, 80px); }

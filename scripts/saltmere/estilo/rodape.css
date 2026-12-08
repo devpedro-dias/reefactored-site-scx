@@ -80,4 +80,4 @@
   .rodape__pe { row-gap: .5em; }
   .rodape__pe p:nth-child(n) { grid-column: 1 / -1; justify-self: start; }
 }
-.rodape__idiomas { margin-top: 1.2em; display: flex; gap: .8em; }
+

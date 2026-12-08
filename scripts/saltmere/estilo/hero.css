@@ -40,7 +40,8 @@
 .hero__role .l { display: inline-block; }
 .hero__num {
   position: absolute; top: var(--margem); z-index: 2;
-  right: calc(var(--margem) + (100% - 2 * var(--margem) - 11 * var(--vao)) / 12 * 2 + 2 * var(--vao));
+  /* três colunas antes da margem: o PT / EN e o botão de cotação, fixos, ocupam esse fim de linha */
+  right: calc(var(--margem) + (100% - 2 * var(--margem) - 11 * var(--vao)) / 12 * 3 + 3 * var(--vao));
 }
 
 @media (max-width: 899px) {

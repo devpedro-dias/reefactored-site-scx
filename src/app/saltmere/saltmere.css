@@ -113,6 +113,24 @@ html.sm.cta-sumido .cta-fixo { opacity: 0; visibility: hidden; pointer-events: n
   html.sm .cta-fixo::after { display: none; }
 }
 
+/* PT / EN na barra de cima, preso como o botão de cotação e à esquerda dele (--cta-w: a largura do botão, medida no
+   motion/rodape.js); a língua atual fica acesa e sublinhada */
+html.sm .idioma-fixo {
+  position: fixed; top: var(--margem); right: calc(var(--margem) + var(--cta-w, 9em) + 2.2em); z-index: 80;
+  display: flex; align-items: center; gap: .45em;
+  font-size: var(--rotulo); line-height: 1.12; font-weight: 600; text-transform: uppercase;
+  color: var(--espuma-2); text-shadow: 0 0 14px rgba(0, 0, 0, .45); transition: opacity .35s linear;
+}
+html.sm .idioma-fixo button { font: inherit; text-transform: inherit; color: inherit; background: none; border: 0; cursor: pointer; position: relative; padding: .5em .1em; margin: -.5em -.1em; transition: color .3s linear; }
+html.sm .idioma-fixo button[aria-current] { color: var(--espuma); }
+html.sm .idioma-fixo button[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .32em; }
+@media (hover: hover) and (pointer: fine) { html.sm .idioma-fixo button:hover { color: var(--espuma); } }
+html.sm.abrindo .idioma-fixo { visibility: hidden; }
+@media (max-width: 899px) {
+  html.sm .idioma-fixo { right: var(--margem); }
+  html.sm .idioma-fixo button { padding: .9em .3em; margin: -.9em -.3em; }
+}
+
 /* voltar ao topo: o botão redondo fixo embaixo à direita, que aparece depois da abertura (no celular, acima do botão de
    cotação, que fica no pé) */
 html.sm .topo-btn {
@@ -202,7 +220,8 @@ html.sm .hero__role { position: absolute; left: var(--margem); top: var(--margem
 html.sm .hero__role .l { display: inline-block; }
 html.sm .hero__num {
   position: absolute; top: var(--margem); z-index: 2;
-  right: calc(var(--margem) + (100% - 2 * var(--margem) - 11 * var(--vao)) / 12 * 2 + 2 * var(--vao));
+  /* três colunas antes da margem: o PT / EN e o botão de cotação, fixos, ocupam esse fim de linha */
+  right: calc(var(--margem) + (100% - 2 * var(--margem) - 11 * var(--vao)) / 12 * 3 + 3 * var(--vao));
 }
 
 @media (max-width: 899px) {
@@ -609,7 +628,7 @@ html.sm .rodape__pe .rodape__credito a { color: var(--sinal); transition: color 
   html.sm .rodape__pe { row-gap: .5em; }
   html.sm .rodape__pe p:nth-child(n) { grid-column: 1 / -1; justify-self: start; }
 }
-html.sm .rodape__idiomas { margin-top: 1.2em; display: flex; gap: .8em; }
+
 
 /* o filme da operação: as fotos das operações em sequência, em tela cheia, com a barra de controle no pé */
 html.sm .filme { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #020607; color: var(--espuma); z-index: 90; overflow: hidden; }

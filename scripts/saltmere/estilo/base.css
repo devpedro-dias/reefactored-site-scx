@@ -107,6 +107,24 @@ main, .rodape { position: relative; z-index: 1; }
   .cta-fixo::after { display: none; }
 }
 
+/* PT / EN na barra de cima, preso como o botão de cotação e à esquerda dele (--cta-w: a largura do botão, medida no
+   motion/rodape.js); a língua atual fica acesa e sublinhada */
+.idioma-fixo {
+  position: fixed; top: var(--margem); right: calc(var(--margem) + var(--cta-w, 9em) + 2.2em); z-index: 80;
+  display: flex; align-items: center; gap: .45em;
+  font-size: var(--rotulo); line-height: 1.12; font-weight: 600; text-transform: uppercase;
+  color: var(--espuma-2); text-shadow: 0 0 14px rgba(0, 0, 0, .45); transition: opacity .35s linear;
+}
+.idioma-fixo button { font: inherit; text-transform: inherit; color: inherit; background: none; border: 0; cursor: pointer; position: relative; padding: .5em .1em; margin: -.5em -.1em; transition: color .3s linear; }
+.idioma-fixo button[aria-current] { color: var(--espuma); }
+.idioma-fixo button[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .32em; }
+@media (hover: hover) and (pointer: fine) { .idioma-fixo button:hover { color: var(--espuma); } }
+.abrindo .idioma-fixo { visibility: hidden; }
+@media (max-width: 899px) {
+  .idioma-fixo { right: var(--margem); }
+  .idioma-fixo button { padding: .9em .3em; margin: -.9em -.3em; }
+}
+
 /* voltar ao topo: o botão redondo fixo embaixo à direita, que aparece depois da abertura (no celular, acima do botão de
    cotação, que fica no pé) */
 .topo-btn {
