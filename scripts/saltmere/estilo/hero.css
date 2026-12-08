@@ -28,6 +28,19 @@
 .mar-vivo .hero__palavra-txt { opacity: 0; }
 .abrindo .hero__palavra-txt { opacity: 0; }
 
+/* "Agenciamentos" embaixo da palavra, na largura das letras dela (o JS mede; sem ele, uma conta aproximada) */
+.hero__sub {
+  position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none;
+  top: var(--sub-y, calc(50% + .3 * var(--palavra-tam, 18vw))); text-align: center; color: var(--espuma);
+  font-size: var(--sub-tam, calc(var(--palavra-tam, 18vw) * .2)); line-height: 1; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .06em; white-space: nowrap; text-shadow: 0 0 24px rgba(0, 0, 0, .35);
+}
+.hero__sub .corte { display: inline-block; }
+.hero__sub-txt { display: inline-block; margin-right: -.06em; }   /* o espaçamento do fim não conta na largura */
+.abrindo .hero__sub { visibility: hidden; }
+/* com "Agenciamentos" embaixo, a palavra sobe um pouco para o par caber acima do rótulo e da chamada do pé */
+.hero:has(.hero__sub) .hero__palavra { translate: 0 -68%; }
+
 /* as cidades no alto, à esquerda; o /01 no alto, à direita, duas colunas antes da margem (o botão de cotação, fixo no
    canto, fica nesse fim de linha) */
 .hero__role { position: absolute; left: var(--margem); top: var(--margem); z-index: 2; }
