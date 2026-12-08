@@ -9,7 +9,7 @@
   --espuma-2: rgba(238, 241, 236, .64);
   --espuma-3: rgba(238, 241, 236, .4);
   --linha: rgba(238, 241, 236, .17);
-  --sinal: #ff5a26;          /* o laranja de sinalização dos contêineres: só foco, cursor e um ou outro detalhe */
+  --sinal: #7cc4b4;          /* o verde-água do logo da SCX ($seafoam em src/app/variables.scss; o teal #31859b some no fundo escuro): foco, cursor e detalhes */
   --fonte: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --u: min(100vw / 1440, 1.45px);
   --su: min(1px, 100vw / 1280);
