@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  NgZone,
   ViewEncapsulation,
   inject,
 } from '@angular/core';
@@ -58,6 +59,7 @@ export class HomeComponent implements AfterViewInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly zone = inject(NgZone);
 
   readonly lingua: Lingua = linguaSalva();
   readonly pagina = inject(DomSanitizer).bypassSecurityTrustHtml(PAGINAS[this.lingua].html);
@@ -91,7 +93,9 @@ export class HomeComponent implements AfterViewInit {
       const lugar = raiz.querySelector(`[data-angular="${el.dataset['componente']}"]`);
       if (lugar) lugar.append(...Array.from(el.childNodes));
     });
-    iniciaSaltmere();
+    // fora da zona do Angular: o GSAP e o Lenis pedem um quadro (rAF) o tempo todo, e dentro da zona cada quadro
+    // dispararia a detecção de mudanças da aplicação inteira
+    this.zone.runOutsideAngular(() => iniciaSaltmere());
     this.destroyRef.onDestroy(ligaLinks(raiz));
   }
 
