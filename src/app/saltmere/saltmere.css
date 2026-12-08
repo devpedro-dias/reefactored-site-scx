@@ -248,6 +248,34 @@ html.sm.reduzido .tela__fita { animation: none; }
 html.sm.toque .tela__botao { translate: calc(var(--tela-x, 50vw) - 50%) calc(var(--tela-y, 70svh) + 4.2svh); clip-path: none; pointer-events: auto; min-height: 44px; display: flex; align-items: center; }
 html.sm.toque .tela__tela { cursor: auto; }
 
+/* a dica de que o tablet é clicável: o rótulo fixo embaixo de "Principais portos" e um anel pulsando no meio da tela
+   da foto (--tela-cx/--tela-cy, do motion/tela.js); o anel some quando o cursor está em cima da tela */
+html.sm .tela__dica {
+  position: absolute; left: var(--margem); top: calc(var(--margem) + 2px + 3.2 * var(--rotulo)); z-index: 3;
+  display: inline-flex; align-items: center; gap: .6em; min-height: 44px; padding: 0;
+  font-size: var(--rotulo); line-height: 1.12; font-weight: 600; text-transform: uppercase; color: var(--espuma);
+}
+html.sm .tela__dica-ponto { position: relative; width: .62em; height: .62em; border-radius: 50%; background: var(--sinal); flex: none; }
+html.sm .tela__dica-ponto::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--sinal); animation: dica-ponto 1.8s var(--expo) infinite; }
+@keyframes dica-ponto { from { transform: scale(1); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
+html.sm .tela__dica-toque { display: none; }
+html.sm.toque .tela__dica-mouse { display: none; }
+html.sm.toque .tela__dica-toque { display: inline; }
+html.sm .tela__dica span:not(.tela__dica-ponto) { position: relative; }
+html.sm .tela__dica span:not(.tela__dica-ponto)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.28em; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--expo); }
+@media (hover: hover) and (pointer: fine) { html.sm .tela__dica:hover span:not(.tela__dica-ponto)::after { transform: scaleX(1); transform-origin: left; } }
+html.sm .tela__pulso {
+  position: absolute; left: var(--tela-cx, 50%); top: var(--tela-cy, 50%); z-index: 3; pointer-events: none;
+  width: calc(84 * var(--u)); height: calc(84 * var(--u)); min-width: 56px; min-height: 56px; translate: -50% -50%;
+  transition: opacity .35s linear;
+}
+/* o anel cresce e some; o ponto do meio fica sempre aceso */
+html.sm .tela__pulso::before { content: ''; position: absolute; inset: 0; border: 1.5px solid var(--espuma); border-radius: 50%; animation: tela-pulso 2.2s var(--expo) infinite; }
+html.sm .tela__pulso::after { content: ''; position: absolute; inset: 40%; border-radius: 50%; background: var(--espuma); box-shadow: 0 0 0 6px rgba(238, 241, 236, .22), 0 0 18px rgba(0, 0, 0, .5); }
+@keyframes tela-pulso { 0% { transform: scale(.55); opacity: 0; } 25% { opacity: .95; } 100% { transform: scale(1.35); opacity: 0; } }
+html.sm .tela__palco.segue .tela__pulso { opacity: 0; }
+html.sm.reduzido .tela__pulso::before, html.sm.reduzido .tela__dica-ponto::after { animation: none; }
+
 /* /03 o método */
 html.sm .foco {
   display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--vao);

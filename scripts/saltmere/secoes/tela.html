@@ -8,6 +8,9 @@
       <canvas class="tela__gl" aria-hidden="true"></canvas>
     </div>
     <p class="tela__rotulo grao-p">%linhas:TELA.rotulo%</p>
+    <!-- a dica de que o tablet abre o filme (o motion/tela.js liga o clique) e o anel pulsando em cima da tela da foto -->
+    <button class="tela__dica grao-p" type="button" aria-haspopup="dialog"><span class="tela__dica-ponto" aria-hidden="true"></span><span class="tela__dica-mouse">%texto:TELA.dica%</span><span class="tela__dica-toque">%texto:TELA.dicaToque%</span></button>
+    <span class="tela__pulso" aria-hidden="true"></span>
     <div class="tela__tela">
       <img class="tela__proa" src="./img/tela/proa.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" draggable="false">
       <div class="tela__lista grao-p"><ul aria-label="Destinos atendidos"><!-- @lista destinos --></ul></div>

@@ -62,6 +62,9 @@ const COCKPITS = {
 export const TELA = {
   rotulo: ['Principais portos', 'do comércio global'],
   botao: 'Ver a operação',
+  // a dica fixa de que o tablet é clicável (no celular, "toque")
+  dica: 'Clique no tablet para ver a operação',
+  dicaToque: 'Toque no tablet para ver a operação',
   cockpit: COCKPITS.tablet,      // a foto da página (o monitor fica guardado: ?cockpit=monitor no endereço)
   cockpits: COCKPITS,
   // os mesmos portos do globo do site antigo (src/app/data/ports.ts); trocar pelos destinos que a SCX atende
