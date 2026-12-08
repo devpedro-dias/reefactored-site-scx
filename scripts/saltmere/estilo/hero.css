@@ -16,7 +16,7 @@
 
 .hero__palavra {
   position: absolute; left: var(--margem); right: var(--margem); top: 50%; z-index: 1;
-  translate: 0 -56%;
+  translate: 0 calc(-56% + var(--palavra-dy, 0px));   /* --palavra-dy: o JS centra a palavra no vão livre da tela */
   /* sem o JS, um tamanho que faz SALTMERE caber na largura útil (o JS mede a palavra de verdade) */
   font-size: var(--palavra-tam, calc((100vw - 2 * var(--margem)) * .189)); font-weight: 700; line-height: 1;
   white-space: nowrap; text-align: center; color: var(--espuma);
@@ -27,6 +27,8 @@
 /* a palavra em duas linhas (SCX e AGENCIAMENTOS), cada uma com o seu .base: o tamanho da 2ª é uma fração da 1ª
    (--sub-em, que o motion/hero.js mede para as duas terem a mesma largura de letras) */
 .hero__linha { display: block; }
+/* a 1ª linha (SCX) com a altura de linha justa: AGENCIAMENTOS encosta logo abaixo da base dela */
+.hero__linha:first-child { line-height: .84; }
 .hero__linha--sub { font-size: calc(var(--sub-em, .2) * 1em); letter-spacing: .05em; margin-top: -.05em; }
 /* com o mar ligado, quem desenha a palavra é o canvas */
 .mar-vivo .hero__palavra-txt { opacity: 0; }
@@ -49,5 +51,5 @@
   .hero__rotulo { display: none; }
   .hero__chamada { grid-column: 1 / span 4; padding-right: 18%; }
   .hero__role, .hero__num { display: none; }
-  .hero__palavra { translate: 0 -46%; }
+  .hero__palavra { translate: 0 calc(-46% + var(--palavra-dy, 0px)); }
 }

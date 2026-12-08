@@ -44,8 +44,44 @@ export function iniciaHero() {
       if (a && b) txt.style.setProperty('--sub-em', (em * a / b).toFixed(5));
     }
     const util = h1.getBoundingClientRect().width * LARGURA_PALAVRA;
-    const tam = cabe(txt, util, { min: 40 });
-    if (tam) h1.style.setProperty('--palavra-tam', `${tam.toFixed(2)}px`);
+    let tam = cabe(txt, util, { min: 40 });
+    if (!tam) return;
+    h1.style.setProperty('--palavra-tam', `${tam.toFixed(2)}px`);
+    cabeNaAltura(tam);
+  };
+
+  // a palavra (as duas linhas) também tem que caber na altura: entre o símbolo no alto e a chamada no pé, com folga.
+  // Numa tela larga e baixa, a largura sozinha deixava o SCX cortado em cima e AGENCIAMENTOS em cima dos textos do pé.
+  // Depois de caber, o par fica centrado nesse vão (--palavra-dy).
+  const ALTURA_MAIUSCULA = 0.72;   // a altura das maiúsculas da Instrument Sans, em em
+  const cabeNaAltura = (tam) => {
+    const bases = txt.querySelectorAll('.base');
+    const simbolo = document.querySelector('.hero__simbolo');
+    const chamada = document.querySelector('.hero__chamada');
+    if (!bases.length || !simbolo || !chamada) return;
+    const hero = h1.parentElement.getBoundingClientRect();
+    const margem = parseFloat(getComputedStyle(h1).left) || 16;
+    const folga = Math.max(16, innerHeight * 0.035);
+    const cima = hero.top + margem + simbolo.offsetHeight + folga;
+    // embaixo, na tela deitada, sobra o vão por onde o navio passa (entre AGENCIAMENTOS e a chamada)
+    const deitada = innerWidth > innerHeight;
+    const baixo = chamada.getBoundingClientRect().top - (deitada ? Math.max(folga, innerWidth * 0.07) : folga);
+    const mede = (t) => {
+      const b0 = bases[0].getBoundingClientRect().top;
+      const b1 = bases[bases.length - 1].getBoundingClientRect().top;
+      return { topo: b0 - ALTURA_MAIUSCULA * t, pe: b1 };
+    };
+    let m = mede(tam);
+    const altura = m.pe - m.topo;
+    const vao = baixo - cima;
+    if (altura > vao && vao > 0) {
+      tam = Math.max(40, tam * (vao / altura));
+      h1.style.setProperty('--palavra-tam', `${tam.toFixed(2)}px`);
+      m = mede(tam);
+    }
+    const dy = parseFloat(h1.style.getPropertyValue('--palavra-dy')) || 0;
+    const centro = (m.topo + m.pe) / 2;
+    h1.style.setProperty('--palavra-dy', `${(dy + (cima + baixo) / 2 - centro).toFixed(1)}px`);
   };
   ajusta();
 
