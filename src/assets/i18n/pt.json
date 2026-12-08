@@ -30,9 +30,16 @@
     "contato": "Contato"
   },
   "cotacao": {
-    "title": "Cotação do dia",
-    "subtitle": "Câmbio de referência",
-    "note": "Valores de referência, atualizados no último dia útil."
+    "title": "PTAX de",
+    "subtitle": "Câmbio oficial · Banco Central",
+    "sell": "venda",
+    "buy": "compra",
+    "currency": {
+      "USD": "Dólar americano",
+      "EUR": "Euro"
+    },
+    "note": "PTAX de fechamento do Banco Central, publicada por volta das 13h de cada dia útil. A variação é sobre o fechamento anterior.",
+    "error": "A cotação está indisponível no momento. Consulte em"
   },
   "home": {
     "title": "Serviços Logísticos",
@@ -55,6 +62,23 @@
     },
     "services": {
       "eyebrow": "O que fazemos"
+    },
+    "news": {
+      "eyebrow": "Comércio exterior em pauta",
+      "title": "Últimas Notícias",
+      "more": "Ver mais no gov.br",
+      "read": "Ler no gov.br",
+      "source": "Fonte: Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) – gov.br. Conteúdo em português.",
+      "tabs": {
+        "geral": "Geral",
+        "comex": "Comércio Exterior",
+        "exportacao": "Exportação",
+        "industria": "Indústria"
+      },
+      "prev": "Notícias anteriores",
+      "next": "Próximas notícias",
+      "page": "Página {{n}}",
+      "error": "Não foi possível carregar as notícias deste tema agora."
     },
     "serviceBlurb": {
       "freteMaritimo": "FCL, LCL, Break Bulk, Ro-Ro e cargas de projeto, com tarifas competitivas e tempos de trânsito rápidos.",
@@ -252,6 +276,12 @@
     },
     "backToHome": "Voltar para a home",
     "overview": "Visão geral",
-    "whatWeOffer": "O que oferecemos"
+    "whatWeOffer": "O que oferecemos",
+    "label": "Serviço",
+    "otherServices": "Outros serviços",
+    "backHome": "Voltar ao início",
+    "quote": "Cotar um frete",
+    "brand": "Agenciamentos marítimos",
+    "backTop": "Voltar ao topo"
   }
 }

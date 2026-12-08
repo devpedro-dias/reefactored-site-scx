@@ -1,0 +1,352 @@
+@use "../../variables.scss" as *;
+
+// Fica entre Serviços (--surface) e Sobre (--surface-sunken). Mesmo fundo
+// dos serviços, separado por um fio: um terceiro tom no meio picotaria
+// a página em faixas.
+.news {
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+  @include section-rhythm;
+}
+
+.news__inner {
+  @include shell(1320px);
+}
+
+.news__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-12);
+
+  h2 {
+    margin-top: var(--space-4);
+    max-width: 18ch;
+  }
+}
+
+.news__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--c-teal);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: gap var(--ease-fast) var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    gap: var(--space-3);
+  }
+}
+
+// Abas à esquerda, setas à direita. No celular as abas rolam de lado em
+// vez de quebrar linha, e as setas somem: ali o gesto é arrastar.
+.news__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  // Espaço para o anel de foco não ser cortado pelo overflow.
+  padding: 3px;
+  margin: -3px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tabs__tab {
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-full);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--on-surface-muted);
+  white-space: nowrap;
+  transition:
+    background var(--ease-fast) var(--ease-out),
+    border-color var(--ease-fast) var(--ease-out),
+    color var(--ease-fast) var(--ease-out);
+
+  &:hover {
+    border-color: var(--c-teal);
+    color: var(--c-teal);
+  }
+
+  // A cor de ação do tema, como os botões: contraste garantido nos dois.
+  &.is-active {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--on-signal);
+  }
+}
+
+.arrows {
+  display: none;
+  gap: var(--space-2);
+
+  @include respond-to(tablet) {
+    display: flex;
+  }
+}
+
+.arrows__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--c-teal);
+  border-radius: var(--r-full);
+  color: var(--c-teal);
+  transition:
+    background var(--ease-fast) var(--ease-out),
+    color var(--ease-fast) var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--on-signal);
+  }
+}
+
+// -------------------------------------------------------------------
+//  Trilha do carrossel
+// -------------------------------------------------------------------
+
+// Rolagem nativa com snap: o arrastar no celular vem de graça e as setas
+// só chamam scrollTo. Quantos cards cabem é decidido aqui, pela largura
+// do slide; o componente lê o layout em vez de repetir os breakpoints.
+.track {
+  --por-pagina: 1;
+  --gap: var(--space-5);
+
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  // Folga para a sombra e o translateY do hover não serem cortados.
+  padding-block: var(--space-2) var(--space-3);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include respond-to(tablet) {
+    --por-pagina: 2;
+  }
+
+  @include respond-to(desktop) {
+    --por-pagina: 3;
+  }
+}
+
+.track__slide {
+  flex: none;
+  scroll-snap-align: start;
+  // No celular 86%: o próximo card aparece cortado e convida a arrastar.
+  width: 86%;
+
+  @include respond-to(tablet) {
+    width: calc((100% - (var(--por-pagina) - 1) * var(--gap)) / var(--por-pagina));
+  }
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+// Área de toque de 24px com a bolinha desenhada menor dentro.
+.dots__dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--r-full);
+    background: var(--hairline);
+    transform: translate(-50%, -50%);
+    transition:
+      width var(--ease-dur) var(--ease-out),
+      background var(--ease-dur) var(--ease-out);
+  }
+
+  &.is-active::after {
+    width: 22px;
+    background: var(--c-teal);
+  }
+}
+
+.news__error {
+  padding: var(--space-8);
+  border: 1px dashed var(--hairline);
+  border-radius: var(--r-lg);
+  font-size: var(--t-sm);
+  color: var(--on-surface-muted);
+
+  a {
+    color: var(--c-teal);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+// Mesma linguagem do card de serviço, mais calado: aqui o conteúdo é de
+// terceiros, então sem selo de ícone e sem a lâmina de cor.
+.item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-7);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  background: var(--surface-raised);
+  transition:
+    transform var(--ease-dur) var(--ease-out),
+    border-color var(--ease-dur) var(--ease-out),
+    box-shadow var(--ease-dur) var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--c-teal);
+    box-shadow: var(--sh-md);
+
+    .item__go svg {
+      transform: translateX(3px);
+    }
+  }
+}
+
+.item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface-muted);
+}
+
+.item__tag {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-full);
+  color: var(--c-teal);
+}
+
+.item__title {
+  font-size: var(--t-md);
+  line-height: 1.3;
+  // Os títulos do gov.br passam fácil de três linhas.
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.item__summary {
+  font-size: var(--t-sm);
+  color: var(--on-surface-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.item__go {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--c-teal);
+
+  svg {
+    transition: transform var(--ease-dur) var(--ease-out);
+  }
+}
+
+.news__source {
+  margin-top: var(--space-6);
+  font-size: var(--t-xs);
+  color: var(--on-surface-muted);
+}
+
+// -------------------------------------------------------------------
+//  Esqueleto enquanto o feed carrega
+// -------------------------------------------------------------------
+
+.item--loading {
+  min-height: 15rem;
+
+  .item__meta,
+  .item__title,
+  .item__summary {
+    display: block;
+    border-radius: var(--r-sm);
+    background: linear-gradient(
+      90deg,
+      var(--surface-sunken) 25%,
+      var(--hairline) 50%,
+      var(--surface-sunken) 75%
+    );
+    background-size: 200% 100%;
+    animation: news-shimmer 1.4s linear infinite;
+  }
+
+  .item__meta {
+    width: 7rem;
+    height: 0.7rem;
+  }
+
+  .item__title {
+    height: 3.2rem;
+  }
+
+  .item__summary {
+    width: 80%;
+    height: 2.4rem;
+  }
+}
+
+@keyframes news-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item--loading .item__meta,
+  .item--loading .item__title,
+  .item--loading .item__summary {
+    animation: none;
+  }
+}

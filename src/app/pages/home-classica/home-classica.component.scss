@@ -28,9 +28,10 @@
     aspect-ratio: 4 / 3;
     max-height: 62svh;
     object-fit: cover;
-    // O mastro começa a ~8% do topo da foto. A 42% o recorte comia 15%
-    // e decepava o mastro e a ponte; a 12% sobra menos de 3%.
-    object-position: center 12%;
+    // O mastro começa a ~8% do topo da foto e a espuma da proa vai até
+    // ~85%. A 12% o recorte caía todo embaixo e cortava o mar sendo
+    // aberto; a 30% ele se divide, sem chegar ao mastro.
+    object-position: center 30%;
     // Mesmo tratamento das fotos nas páginas de serviço.
     filter: var(--duotone);
     // O filtro cria um contexto de empilhamento e promove a imagem para
@@ -41,7 +42,7 @@
 
     @include respond-to(tablet) {
       aspect-ratio: 16 / 9;
-      max-height: 76svh;
+      max-height: 84svh;
     }
   }
 
@@ -321,7 +322,9 @@
     transition: transform var(--ease-dur) var(--ease-out);
   }
 
-  &:hover {
+  // Teclado recebe o mesmo retorno visual do mouse.
+  &:hover,
+  &:focus-visible {
     transform: translateY(-4px);
     border-color: var(--c-teal);
     box-shadow: var(--sh-md);
@@ -331,8 +334,10 @@
     }
 
     .card__go {
-      opacity: 1;
-      transform: translate(0, 0);
+      background: var(--signal);
+      border-color: var(--signal);
+      color: var(--on-signal);
+      transform: rotate(-45deg);
     }
 
     .card__icon img {
@@ -379,6 +384,8 @@
   max-width: 42ch;
 }
 
+// Sempre visível, para o card se anunciar como link também no toque.
+// Em repouso é um contorno; no hover/foco vira o botão cheio.
 .card__go {
   position: absolute;
   top: var(--space-7);
@@ -387,13 +394,13 @@
   place-items: center;
   width: 34px;
   height: 34px;
+  border: 1px solid var(--c-teal);
   border-radius: var(--r-full);
-  background: var(--signal);
-  color: var(--on-signal);
-  opacity: 0;
-  transform: translate(-6px, 6px);
+  color: var(--c-teal);
   transition:
-    opacity var(--ease-dur) var(--ease-out),
+    background var(--ease-dur) var(--ease-out),
+    border-color var(--ease-dur) var(--ease-out),
+    color var(--ease-dur) var(--ease-out),
     transform var(--ease-dur) var(--ease-out);
 }
 

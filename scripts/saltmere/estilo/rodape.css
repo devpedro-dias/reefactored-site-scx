@@ -1,0 +1,83 @@
+/* /07 contato e o rodapé: preto, a pergunta e o e-mail grandes, o mapa da página e a palavra gigante no mar de
+   noite (o mesmo efeito de espuma da hero). */
+.rodape { background: #030809; color: var(--espuma); padding-top: 20svh; overflow: clip; }
+.contato { scroll-margin-top: var(--margem); display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--vao); padding: 0 var(--margem); row-gap: calc(40 * var(--u)); }
+.contato .cabeca { grid-column: 1 / -1; padding: 0; }
+.contato .cabeca__rotulo { grid-column: 5 / span 2; }
+.contato .cabeca__lema { grid-column: 12; text-align: right; }
+.contato__pergunta { grid-column: 5 / span 7; font-size: calc(52 * var(--u)); line-height: 1.02; font-weight: 600; letter-spacing: -.024em; margin-top: calc(26 * var(--u)); }
+.contato__email { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; font-size: calc(52 * var(--u)); line-height: 1.02; font-weight: 600; letter-spacing: -.024em; }
+/* o endereço longo quebra em vez de passar da borda (no celular cabem uns 24 caracteres) */
+.contato__email a { grid-column: 5 / span 8; position: relative; justify-self: start; overflow-wrap: anywhere; }
+.contato__email a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.06em; height: max(2px, .05em); background: var(--sinal); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--expo); }
+@media (hover: hover) and (pointer: fine) { .contato__email a:hover::after { transform: scaleX(1); transform-origin: left; } }
+
+.rodape__mapa {
+  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--vao);
+  margin-top: 22svh; padding: calc(22 * var(--u)) var(--margem) 0; border-top: 1px solid var(--linha);
+}
+.rodape__simbolo { grid-column: 1; width: calc(40 * var(--u)); }
+.rodape__simbolo svg { width: 100%; height: auto; display: block; }
+/* as colunas: navegação, órgãos oficiais, redes e contato (o que o rodapé antigo tinha), cada uma com o seu título */
+.rodape__col { display: grid; align-content: start; gap: .9em; }
+.rodape__col--pagina { grid-column: 3 / span 2; }
+.rodape__col--oficiais { grid-column: 5 / span 3; }
+.rodape__col--redes { grid-column: 8 / span 2; }
+.rodape__col--contato { grid-column: 10 / span 3; }
+.rodape__titulo { color: var(--espuma-3); }
+.rodape__pagina, .rodape__redes, .rodape__oficiais, .rodape__contatos { display: grid; gap: .22em; }
+.rodape__contatos a { overflow-wrap: anywhere; }
+/* as redes: o ícone antes do nome */
+.rodape__rede { display: inline-flex; align-items: center; gap: .55em; }
+.rodape__rede svg { width: 1.15em; height: 1.15em; flex: none; }
+.rodape__rede .corte { display: inline-block; }
+.rodape__col a { transition: color .3s linear; }
+@media (hover: hover) and (pointer: fine) { .rodape__col a:hover { color: var(--sinal); } }
+
+.rodape__palavra { position: relative; margin-top: 12svh; height: calc(var(--palavra-pe, calc((100vw - 2 * var(--margem)) * .195)) * 1.04 + 4svh); }
+/* o mar sobe por trás do mapa (com espaço para o navio passar acima da palavra) e some no preto no alto */
+.rodape__gl {
+  position: absolute; left: 0; right: 0; bottom: 0; top: -34svh; width: 100%; height: calc(100% + 34svh);
+  opacity: 0; transition: opacity .5s linear; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%); mask-image: linear-gradient(to bottom, transparent, #000 24%);
+}
+.rodape-vivo .rodape__gl { opacity: 1; }
+.rodape__palavra-txt {
+  position: absolute; left: var(--margem); right: var(--margem); bottom: 0; text-align: center; white-space: nowrap;
+  font-size: var(--palavra-pe, calc((100vw - 2 * var(--margem)) * .195)); line-height: .9; font-weight: 700; letter-spacing: -.034em;
+}
+.rodape__palavra-txt .l { display: inline-block; }
+.rodape__palavra-txt .base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.rodape-vivo .rodape__palavra-txt { opacity: 0; }
+.rodape__pe {
+  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--vao);
+  padding: calc(18 * var(--u)) var(--margem) calc(var(--margem) + 2px); color: var(--espuma-2);
+}
+.rodape__pe p:nth-child(1) { grid-column: 1 / span 4; }
+.rodape__pe p:nth-child(2) { grid-column: 5 / span 2; }
+.rodape__pe p:nth-child(3) { grid-column: 7 / span 2; }
+.rodape__pe p:nth-child(4) { grid-column: 9 / span 4; justify-self: end; }
+.rodape__pe .rodape__credito a { color: var(--sinal); transition: color .3s linear; }
+@media (hover: hover) and (pointer: fine) { .rodape__pe .rodape__credito a:hover { color: var(--espuma); } }
+
+
+@media (max-width: 899px) {
+  .rodape { padding-top: 14svh; }
+  .contato .cabeca__rotulo { grid-column: 1 / span 3; }
+  .contato__pergunta, .contato__email { font-size: calc(27 * var(--u)); }
+  .contato__pergunta { grid-column: 1 / -1; }
+  .contato__email { grid-template-columns: 1fr; }
+  .contato__email a { grid-column: 1; }
+  .rodape__simbolo { grid-column: 1 / -1; margin-bottom: calc(24 * var(--u)); }
+  .rodape__mapa { row-gap: calc(36 * var(--u)); }
+  .rodape__col--pagina, .rodape__col--oficiais { grid-column: 1 / span 2; }
+  .rodape__col--redes, .rodape__col--contato { grid-column: 3 / span 2; }
+  .rodape__col--oficiais { grid-row: 3; }
+  .rodape__col--contato { grid-row: 3; }
+  .rodape__col { gap: .4em; }
+  .rodape__col ul { gap: 0; }
+  .rodape__col ul a { display: block; padding-block: calc((44px - 1.12em) / 2); }
+  .rodape__pe { row-gap: .5em; }
+  .rodape__pe p:nth-child(n) { grid-column: 1 / -1; justify-self: start; }
+}
+

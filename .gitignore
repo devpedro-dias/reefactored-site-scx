@@ -43,7 +43,7 @@ Thumbs.db
 
 # Agent skills (instalados localmente via `npx skills add`)
 /.agents/
-/.claude/
+/.claude/*
 /skills-lock.json
 
 /vendor/
