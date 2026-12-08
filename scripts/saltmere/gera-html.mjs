@@ -33,7 +33,7 @@ const svg = () => {
   return `<svg aria-hidden="true" focusable="false" viewBox="0 0 ${SW} ${SH}" width="${SW}" height="${SH}"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${SW}" height="${SH}" style="mask-type:alpha"><image href="assets/saltmere/img/simbolo-scx.png" width="${SW}" height="${SH}"/></mask></defs><rect width="${SW}" height="${SH}" fill="currentColor" mask="url(#${id})"/></svg>`;
 };
 
-const { MARCA, TELA, FOCO, CASES, CASES_ROTULO, CASES_LINK, SERVICOS, EQUIPE, RODAPE } = DADOS;
+const { MARCA, TELA, FOCO, CASES, CASES_ROTULO, CASES_LINK, SERVICOS, CATALOGO, EQUIPE, RODAPE } = DADOS;
 const mailto = (email) => `mailto:${email}`;
 const link = (texto, href) => (!href || href === '#'
   ? corte(esc(texto))
@@ -59,6 +59,14 @@ const listas = {
       conta: `${dois(i + 1)} / ${dois(CASES.length)}`,
     })[k] ?? '')).join('\n'),
   servicos: () => SERVICOS.itens.map((s, i) => `<li class="servico" style="--i:${i}"><span class="servico__palavra" aria-hidden="true">${[...s.toUpperCase()].map((l) => `<span class="l">${esc(l)}</span>`).join('')}<i class="base"></i></span><span class="sr">${esc(s)}</span></li>`).join(''),
+  catalogo: () => CATALOGO.itens.map(([nome, resumo, href], i) => `<li class="item-cat">
+  <a class="item-cat__link" href="${esc(href)}">
+    <span class="item-cat__num" aria-hidden="true">${dois(i + 1)}</span>
+    <span class="item-cat__nome">${esc(nome)}</span>
+    <span class="item-cat__resumo">${esc(resumo)}</span>
+    <span class="item-cat__ir" aria-hidden="true">${esc(CATALOGO.link)} →</span>
+  </a>
+</li>`).join('\n'),
   pessoas: () => EQUIPE.pessoas.map((p) => `<li class="pessoa" style="--x0:${p.x[0]};--x1:${p.x[1]}">
   <span class="pessoa__alvo" aria-hidden="true"></span>
   <div class="pessoa__ficha grao-p" role="note">
@@ -86,6 +94,8 @@ const corpo = `<a class="pular" href="#operacoes">Pular para as operações</a>
   <!-- @lista cases -->
   <div class="capitulo capitulo--servicos"><!-- @secao servicos --></div>
   ${comEquipe ? '<div class="capitulo capitulo--equipe"><!-- @secao equipe --></div>' : ''}
+  <div class="capitulo capitulo--catalogo"><!-- @secao catalogo --></div>
+  <div class="capitulo capitulo--pauta"><!-- @secao pauta --></div>
 </main>
 <!-- @secao rodape -->
 <!-- @secao filme -->

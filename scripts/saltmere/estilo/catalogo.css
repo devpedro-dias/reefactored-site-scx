@@ -1,0 +1,54 @@
+/* /05 o que fazemos, /06 em pauta e o complemento do contato: o conteúdo da home antiga (os serviços com resumo, a
+   cotação PTAX, as notícias do MDIC e o "Fale Conosco") com a voz da Saltmere: fundo de mar de noite, rótulos em
+   caixa alta e réguas finas. */
+.catalogo, .pauta { position: relative; color: var(--espuma); background: #061314; padding: 20svh 0 18svh; }
+.pauta { background: #040c0d; border-top: 1px solid var(--linha); }
+
+/* os serviços: uma linha por serviço, o nome grande e o resumo ao lado */
+.catalogo__lista { margin-top: calc(70 * var(--u)); padding: 0 var(--margem); border-top: 1px solid var(--linha); }
+.item-cat { border-bottom: 1px solid var(--linha); }
+.item-cat__link {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--vao); align-items: baseline;
+  padding: calc(30 * var(--u)) 0 calc(28 * var(--u)); transition: color .3s linear;
+}
+.item-cat__num { grid-column: 1; font-size: var(--rotulo); font-weight: 600; color: var(--espuma-3); font-variant-numeric: tabular-nums; }
+.item-cat__nome { grid-column: 2 / span 5; font-size: calc(50 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -.024em; }
+.item-cat__resumo { grid-column: 7 / span 4; font-size: max(15px, calc(17.5 * var(--u))); line-height: 1.3; font-weight: 500; color: var(--espuma-2); }
+.item-cat__ir { grid-column: 11 / span 2; justify-self: end; font-size: var(--rotulo); font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+.item-cat__nome, .item-cat__ir { transition: color .3s linear, transform .5s var(--expo); }
+@media (hover: hover) and (pointer: fine) {
+  .item-cat__link:hover .item-cat__nome { color: var(--sinal); transform: translateX(calc(10 * var(--u))); }
+  .item-cat__link:hover .item-cat__ir { color: var(--sinal); }
+}
+
+/* em pauta: a cotação e as notícias são os componentes do site; aqui eles recebem as cores da home (os tokens do
+   tema do site, trocados só dentro desta seção) */
+.pauta {
+  --surface: #071618; --surface-raised: #0a1f21; --surface-sunken: #040c0d;
+  --on-surface: var(--espuma); --on-surface-muted: var(--espuma-2); --hairline: var(--linha);
+  --c-teal: #7cc4b4; --signal: var(--espuma); --on-signal: var(--abismo); --sh-sm: none; --sh-md: none;
+  color-scheme: dark;
+}
+.pauta__cotacao { margin: calc(70 * var(--u)) var(--margem) 0; }
+.pauta__noticias { margin-top: calc(50 * var(--u)); }
+/* a notícias traz o próprio cabeçalho e as próprias margens; o fundo dela some no da seção */
+.pauta__noticias .news { background: none; padding-block: 0; }
+.pauta :is(h2, h3) { color: var(--espuma); }
+
+/* o complemento do contato: o texto da home antiga e o botão para a página de contato */
+.contato__mais { grid-column: 5 / span 5; display: grid; gap: 1.4em; justify-items: start; text-transform: none; font-size: max(15px, calc(17.5 * var(--u))); line-height: 1.3; font-weight: 500; color: var(--espuma-2); }
+.contato__botao {
+  display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: .9em 1.2em; border-radius: 3px;
+  background: var(--espuma); color: var(--abismo); font-size: var(--rotulo); font-weight: 600; text-transform: uppercase; transition: background .3s linear;
+}
+@media (hover: hover) and (pointer: fine) { .contato__botao:hover { background: var(--sinal); } }
+
+@media (max-width: 899px) {
+  .catalogo, .pauta { padding: 14svh 0 12svh; }
+  .item-cat__link { row-gap: calc(10 * var(--u)); padding: calc(22 * var(--u)) 0; }
+  .item-cat__num { grid-column: 1; grid-row: 1; }
+  .item-cat__nome { grid-column: 2 / -1; grid-row: 1; font-size: calc(30 * var(--u)); }
+  .item-cat__resumo { grid-column: 2 / -1; grid-row: 2; }
+  .item-cat__ir { grid-column: 2 / -1; grid-row: 3; justify-self: start; }
+  .contato__mais { grid-column: 1 / -1; }
+}

@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Component,
   DestroyRef,
+  ElementRef,
   ViewEncapsulation,
   inject,
 } from '@angular/core';
@@ -12,6 +13,8 @@ import { filter } from 'rxjs';
 
 import { PAGINA, TITULO, DESCRICAO } from '../../saltmere/pagina.js';
 import { marcaRaiz, iniciaSaltmere } from '../../saltmere/inicia.js';
+import { CotacaoComponent } from '../../components/cotacao/cotacao.component';
+import { NoticiasComponent } from '../../components/noticias/noticias.component';
 
 /**
  * Home sobre a template Saltmere (ProfitizeBuild): o mar em WebGL com a palavra
@@ -25,16 +28,29 @@ import { marcaRaiz, iniciaSaltmere } from '../../saltmere/inicia.js';
  * - o CSS (src/app/saltmere/saltmere.css, global) só vale com html.sm;
  * - sair da home recarrega a página: os módulos não têm "destroy", e uma
  *   navegação do router deixaria o mar, o Lenis e os ScrollTriggers vivos.
+ *
+ * A cotação PTAX e as notícias do MDIC (da home antiga) são componentes
+ * Angular: nascem no fim do template e, antes do movimento ligar, vão para os
+ * lugares marcados com data-angular no HTML gerado (seção /06 "Em pauta").
+ * Mover o nó no DOM não desliga o componente: o Angular continua atualizando.
  */
 @Component({
   selector: 'app-home',
   standalone: true,
-  template: `<div class="sm-pagina" [innerHTML]="pagina"></div>`,
+  imports: [CotacaoComponent, NoticiasComponent],
+  template: `
+    <div class="sm-pagina" [innerHTML]="pagina"></div>
+    <div hidden>
+      <div data-componente="cotacao"><app-cotacao /></div>
+      <div data-componente="noticias"><app-noticias /></div>
+    </div>
+  `,
   encapsulation: ViewEncapsulation.None,
 })
 export class HomeComponent implements AfterViewInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly pagina = inject(DomSanitizer).bypassSecurityTrustHtml(PAGINA);
 
@@ -54,6 +70,11 @@ export class HomeComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    const raiz = this.host.nativeElement;
+    raiz.querySelectorAll<HTMLElement>('[data-componente]').forEach((el) => {
+      const lugar = raiz.querySelector(`[data-angular="${el.dataset['componente']}"]`);
+      if (lugar) lugar.append(...Array.from(el.childNodes));
+    });
     iniciaSaltmere();
   }
 }

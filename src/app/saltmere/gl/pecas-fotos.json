@@ -1,7 +1,7 @@
 {
   "feitoPor": "arquivos/fonte/pecas/prepara-pecas.mjs",
   "navio": {
-    "arquivo": "./img/navio.webp",
+    "arquivo": "assets/saltmere/img/navio.webp",
     "foto": "navio-b:baixo",
     "w": 1538,
     "h": 380,
@@ -12,7 +12,7 @@
     }
   },
   "aviao": {
-    "arquivo": "./img/aviao.webp",
+    "arquivo": "assets/saltmere/img/aviao.webp",
     "foto": "aviao-b",
     "w": 689,
     "h": 546,

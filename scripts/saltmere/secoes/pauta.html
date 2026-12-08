@@ -1,0 +1,11 @@
+<!-- /06 em pauta: a cotação PTAX e as notícias do MDIC da home antiga. Os dois são componentes Angular, que o
+     HomeComponent põe nestes lugares (data-angular) antes de ligar o movimento da página. -->
+<section class="pauta" id="em-pauta" aria-labelledby="pauta-titulo">
+  <div class="cabeca grao-p">
+    <p class="cabeca__num" aria-hidden="true"><span class="corte"><span>/06</span></span></p>
+    <h2 class="cabeca__rotulo" id="pauta-titulo"><span class="corte"><span>%texto:PAUTA.rotulo%</span></span></h2>
+    <p class="cabeca__lema">%linhas:PAUTA.lema%</p>
+  </div>
+  <div class="pauta__cotacao" data-angular="cotacao"></div>
+  <div class="pauta__noticias" data-angular="noticias"></div>
+</section>

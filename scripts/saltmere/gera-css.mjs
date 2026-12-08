@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 import postcss from 'postcss';
 
 const aqui = import.meta.dirname;
-const ordem = ['base', 'hero', 'agencia', 'cases', 'servicos', 'equipe', 'rodape', 'filme'];
+const ordem = ['base', 'hero', 'agencia', 'cases', 'servicos', 'equipe', 'catalogo', 'rodape', 'filme'];
 const fonte = ordem.map((n) => readFileSync(resolve(aqui, 'estilo', `${n}.css`), 'utf8')).join('\n');
 
 // classes que os módulos ligam no <html>: o seletor que começa por uma delas se prende ao próprio html.sm

@@ -9,7 +9,7 @@ export const MARCA = {
   descritor: 'Agenciamentos marítimos',
   titulo: 'SCX Agenciamentos Marítimos · Frete marítimo, aéreo e rodoviário',
   descricao: 'SCX Agenciamentos Marítimos: frete marítimo, aéreo e rodoviário, desembaraço aduaneiro e seguro de carga para quem importa e exporta, desde 2013.',
-  chamada: ['Frete marítimo, aéreo e rodoviário', 'para quem importa e exporta.'],
+  chamada: ['Conectividade global,', 'agilidade em logística.'],   // o título da home antiga
   promessa: ['Do porto de origem à porta do cliente,', 'com desembaraço e seguro no mesmo lugar.'],
   cta: 'Cotar um frete',
   email: 'scx@scxagenciamentos.com.br',
@@ -24,9 +24,10 @@ export const MARCA = {
 
 // /02 a agência: o rótulo do lado e o parágrafo grande
 export const SOBRE = {
-  rotulo: 'A agência',
-  lema: ['Cotação em 24 horas,', 'do embarque à entrega.'],
-  texto: 'A SCX Agenciamentos Marítimos leva importações e exportações por mar, ar e estrada desde 2013. Reservamos o espaço no navio, no avião ou na carreta, cuidamos do desembaraço aduaneiro e do seguro e acompanhamos a carga até o destino, com prazo, custo e papelada sob controle.',
+  rotulo: 'Sobre a SCX',
+  lema: ['Uma operação integrada,', 'do embarque à entrega.'],
+  // o texto de abertura da home antiga
+  texto: 'Comércio exterior desde 2013. A SCX Agenciamentos Marítimos se posiciona como um parceiro estratégico no comércio exterior, focando em conectividade global e agilidade em logística.',
 };
 
 // a tela das rotas: a ponte de comando de um navio ao anoitecer (a foto do cockpit) e, na tela do tablet da foto, o
@@ -74,9 +75,12 @@ export const TELA = {
 // /03 o foco: dois parágrafos e a tabela de números
 export const FOCO = {
   rotulo: 'O método',
+  // os textos da home antiga (o "Sobre a SCX" e o "Entre em contato com nosso time")
   textos: [
-    'O frete da SCX é dividido por modal. O marítimo cuida de FCL, LCL, break bulk e carga de projeto; o aéreo, de consolidação, porta a porta e fretamento; o rodoviário, da coleta e da distribuição em todo o país.',
-    'No desembaraço, a equipe faz a classificação NCM, os regimes especiais, o LPCO e o registro da DUIMP e da DU-E. A carga sai com o seguro averbado e chega no prazo combinado.',
+    'O departamento de frete da SCX Agenciamentos é dividido em várias subdivisões e garante que ele ofereça um serviço de qualidade aos clientes. A divisão de Frete Marítimo está envolvida nas atividades FCL e LCL, além do transporte Break Bulk.',
+    'A SCX Agenciamentos oferece uma gama diversificada de serviços, tanto no movimento internacional quanto na distribuição doméstica de mercadorias, garantindo a satisfação de nossos clientes, com soluções econômicas, confiáveis e pontuais de entrega.',
+    'Nossos profissionais experientes garantem a liberação das mercadorias de forma rápida e eficiente por meio de nossa rede de desembaraço aduaneiro eletrônico. Temos o compromisso de fornecer serviços consistentes e confiáveis de maneira oportuna e profissional.',
+    'A SCX Agenciamentos cobre todos os principais aeroportos globais, fornecendo serviços de qualidade e valores competitivos. Mantemos parcerias com várias companhias qualificadas e comprometidas em fornecer serviços seguros, eficientes e pontuais em todo mundo.',
   ],
   numerosRotulo: 'Em números',
   numeros: [
@@ -125,7 +129,28 @@ export const SERVICOS = {
   itens: ['Marítimo', 'Aéreo', 'Rodoviário', 'Desembaraço', 'Seguro'],
 };
 
-// /06 equipe: o parágrafo por cima da foto e cada sócio, com a faixa da foto onde ele está (x de 0 a 1)
+// /05 o que fazemos: os cards de serviço da home antiga (nome, resumo e a página do serviço)
+export const CATALOGO = {
+  rotulo: 'O que fazemos',
+  lema: 'Explore nossos serviços',
+  link: 'Ver o serviço',
+  itens: [
+    ['Frete Marítimo', 'FCL, LCL, Break Bulk, Ro-Ro e cargas de projeto, com tarifas competitivas e tempos de trânsito rápidos.', '/frete-maritimo'],
+    ['Frete Aéreo', 'Consolidação programada, porta a porta e fretamento para cargas urgentes, perecíveis e farmacêuticas.', '/frete-aereo'],
+    ['Transporte Rodoviário', 'Coleta, transporte e distribuição em todo o território nacional, com rastreamento via satélite.', '/transporte-rodoviario'],
+    ['Desembaraço Aduaneiro', 'Classificação tarifária NCM, regimes especiais, LPCO e registro de DUIMP e DU-E.', '/desembaraco-aduaneiro'],
+    ['Seguro de Carga', 'Cobertura de perdas e danos no transporte marítimo, aéreo, terrestre e aquaviário.', '/seguro-carga'],
+  ],
+};
+
+// /06 em pauta: a cotação PTAX do dia e as notícias do MDIC da home antiga. São os componentes Angular app-cotacao e
+// app-noticias: o HomeComponent os põe nos lugares marcados com data-angular (scripts/saltmere/secoes/pauta.html).
+export const PAUTA = {
+  rotulo: 'Em pauta',
+  lema: ['Câmbio oficial e notícias', 'do comércio exterior.'],
+};
+
+// equipe: o parágrafo por cima da foto e cada sócio, com a faixa da foto onde ele está (x de 0 a 1)
 // a seção da equipe está fora da página até chegarem os nomes e a foto dos sócios (ver src/app/saltmere/pagina.js)
 export const EQUIPE = {
   rotulo: 'A equipe',
@@ -136,7 +161,11 @@ export const EQUIPE = {
 // /07 contato
 export const CONTATO = {
   rotulo: 'Contato',
-  pergunta: ['Mande origem, destino e o que vai na carga.', 'A cotação volta em até 24 horas.'],
+  // o "Entre em contato com nosso time" da home antiga
+  pergunta: ['Entre em contato com nosso time.', 'Responderemos em 24 horas.'],
+  texto: 'Se você está interessado em nossa tarifa, solicite uma cotação. Esteja ciente de que também oferecemos soluções para sua melhor logística.',
+  botao: 'Fale Conosco',
+  pagina: '/contato',
 };
 
 // o rodapé: links da página e redes
