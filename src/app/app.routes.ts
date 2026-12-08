@@ -1,8 +1,14 @@
 import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
-        path: '', 'title': 'SCX | Home',
+        // sem 'title': a home põe o título e a descrição dela (src/app/saltmere/config.js)
+        path: '',
         loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
+    },
+    {
+        // a home anterior (globo, cotação do dia e notícias), fora do menu, para comparar enquanto a nova é revisada
+        path: 'inicio-classico', 'title': 'SCX | Home',
+        loadComponent: () => import('./pages/home-classica/home-classica.component').then((m) => m.HomeClassicaComponent),
     },
     {
         path: 'home',

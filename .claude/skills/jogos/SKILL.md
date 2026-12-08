@@ -22,26 +22,26 @@ Você está trabalhando num projeto de desenvolvimento de jogos. Esta skill ensi
 
 | Se o jogo for para... | Use a sub-skill |
 |------------------------|---------------|
-| Navegadores (HTML5, WebGL) | `jogos/web-games` |
-| Celular (iOS, Android) | `jogos/mobile-games` |
-| PC (Steam, desktop) | `jogos/pc-games` |
-| Óculos de VR/AR | `jogos/vr-ar` |
+| Navegadores (HTML5, WebGL) | `web-games/GUIA.md` |
+| Celular (iOS, Android) | `mobile-games/GUIA.md` |
+| PC (Steam, desktop) | `pc-games/GUIA.md` |
+| Óculos de VR/AR | `vr-ar/GUIA.md` |
 
 ### Escolha da dimensão
 
 | Se o jogo for... | Use a sub-skill |
 |-------------------|---------------|
-| 2D (sprites, tilemaps) | `jogos/2d-games` |
-| 3D (meshes, shaders) | `jogos/3d-games` |
+| 2D (sprites, tilemaps) | `2d-games/GUIA.md` |
+| 3D (meshes, shaders) | `3d-games/GUIA.md` |
 
 ### Áreas especializadas
 
 | Se você precisa de... | Use a sub-skill |
 |----------------|---------------|
-| GDD, balanceamento, psicologia do jogador | `jogos/game-design` |
-| Multiplayer, rede | `jogos/multiplayer` |
-| Estilo visual, pipeline de assets, animação | `jogos/game-art` |
-| Sound design, música, áudio adaptativo | `jogos/game-audio` |
+| GDD, balanceamento, psicologia do jogador | `game-design/GUIA.md` |
+| Multiplayer, rede | `multiplayer/GUIA.md` |
+| Estilo visual, pipeline de assets, animação | `game-art/GUIA.md` |
+| Sound design, música, áudio adaptativo | `game-audio/GUIA.md` |
 
 ---
 
@@ -149,18 +149,18 @@ Abstraia o input em AÇÕES, não em teclas cruas:
 ## Exemplos de roteamento
 
 ### Exemplo 1: "Quero fazer um jogo de plataforma 2D que rode no navegador"
-→ Comece com `jogos/web-games` para escolher o framework
-→ Depois `jogos/2d-games` para os padrões de sprite/tilemap
-→ Consulte `jogos/game-design` para o level design
+→ Comece com `web-games/GUIA.md` para escolher o framework
+→ Depois `2d-games/GUIA.md` para os padrões de sprite/tilemap
+→ Consulte `game-design/GUIA.md` para o level design
 
 ### Exemplo 2: "Jogo de quebra-cabeça para celular, iOS e Android"
-→ Comece com `jogos/mobile-games` para o input por toque e as lojas
-→ Use `jogos/game-design` para o balanceamento dos quebra-cabeças
+→ Comece com `mobile-games/GUIA.md` para o input por toque e as lojas
+→ Use `game-design/GUIA.md` para o balanceamento dos quebra-cabeças
 
 ### Exemplo 3: "Jogo de tiro em VR multiplayer"
-→ `jogos/vr-ar` para conforto e imersão
-→ `jogos/3d-games` para a renderização
-→ `jogos/multiplayer` para a rede
+→ `vr-ar/GUIA.md` para conforto e imersão
+→ `3d-games/GUIA.md` para a renderização
+→ `multiplayer/GUIA.md` para a rede
 
 ---
 

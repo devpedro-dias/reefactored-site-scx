@@ -1,82 +1,59 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  AfterViewInit,
+  Component,
+  DestroyRef,
+  ViewEncapsulation,
+  inject,
+} from '@angular/core';
+import { DomSanitizer, Meta, Title } from '@angular/platform-browser';
+import { NavigationStart, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs';
 
-import { HeaderComponent } from '../../components/header/header.component';
-import { FooterComponent } from '../../components/footer/footer.component';
-import { CotacaoComponent } from '../../components/cotacao/cotacao.component';
-import { GlobeComponent } from '../../components/globe/globe.component';
-import { NoticiasComponent } from '../../components/noticias/noticias.component';
-import { RevealDirective } from '../../directives/reveal.directive';
-import { TICKER_PORTS } from '../../data/ports';
+import { PAGINA, TITULO, DESCRICAO } from '../../saltmere/pagina.js';
+import { marcaRaiz, iniciaSaltmere } from '../../saltmere/inicia.js';
 
-interface Service {
-  path: string;
-  icon: string;
-  labelKey: string;
-  blurbKey: string;
-}
-
+/**
+ * Home sobre a template Saltmere (ProfitizeBuild): o mar em WebGL com a palavra
+ * SCX que o cursor desfaz em espuma, o cockpit com os portos, as operações em
+ * capítulos, os serviços e o rodapé com o mar de noite.
+ *
+ * O HTML é gerado por scripts/saltmere/gera-html.mjs a partir de
+ * src/app/saltmere/config.js, e o movimento são os módulos da template, que
+ * mexem direto no DOM, no <html> e no scroll da janela. Por isso:
+ * - o HTML entra por innerHTML (é conteúdo estático nosso, gerado no build);
+ * - o CSS (src/app/saltmere/saltmere.css, global) só vale com html.sm;
+ * - sair da home recarrega a página: os módulos não têm "destroy", e uma
+ *   navegação do router deixaria o mar, o Lenis e os ScrollTriggers vivos.
+ */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    TranslateModule,
-    HeaderComponent,
-    FooterComponent,
-    CotacaoComponent,
-    GlobeComponent,
-    NoticiasComponent,
-    RevealDirective,
-  ],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
+  template: `<div class="sm-pagina" [innerHTML]="pagina"></div>`,
+  encapsulation: ViewEncapsulation.None,
 })
-export class HomeComponent {
-  /**
-   * A lista sai duplicada de propósito: o ticker anda -50% e emenda no
-   * clone, o que faz o fluxo parecer infinito sem salto visível.
-   */
-  readonly tickerTrack = [...TICKER_PORTS, ...TICKER_PORTS];
+export class HomeComponent implements AfterViewInit {
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
-  readonly services: Service[] = [
-    {
-      path: '/frete-maritimo',
-      icon: 'ship',
-      labelKey: 'navigation.freteMaritimo',
-      blurbKey: 'home.serviceBlurb.freteMaritimo',
-    },
-    {
-      path: '/frete-aereo',
-      icon: 'airplane',
-      labelKey: 'navigation.freteAereo',
-      blurbKey: 'home.serviceBlurb.freteAereo',
-    },
-    {
-      path: '/transporte-rodoviario',
-      icon: 'truck',
-      labelKey: 'navigation.transporteRodoviario',
-      blurbKey: 'home.serviceBlurb.transporteRodoviario',
-    },
-    {
-      path: '/desembaraco-aduaneiro',
-      icon: 'display',
-      labelKey: 'navigation.desembaracoAduaneiro',
-      blurbKey: 'home.serviceBlurb.desembaracoAduaneiro',
-    },
-    {
-      path: '/seguro-carga',
-      icon: 'shield',
-      labelKey: 'navigation.seguroCarga',
-      blurbKey: 'home.serviceBlurb.seguroCarga',
-    },
-  ];
+  readonly pagina = inject(DomSanitizer).bypassSecurityTrustHtml(PAGINA);
 
-  /** "01", "02", … — o índice vira parte da composição editorial. */
-  indexLabel(index: number): string {
-    return String(index + 1).padStart(2, '0');
+  constructor() {
+    inject(Title).setTitle(TITULO);
+    inject(Meta).updateTag({ name: 'description', content: DESCRICAO });
+    marcaRaiz();
+
+    this.router.events
+      .pipe(
+        filter((e): e is NavigationStart => e instanceof NavigationStart),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((e) => {
+        if (e.url.split('#')[0] !== '/') window.location.assign(e.url);
+      });
+  }
+
+  ngAfterViewInit(): void {
+    iniciaSaltmere();
   }
 }
