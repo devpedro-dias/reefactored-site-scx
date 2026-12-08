@@ -100,7 +100,12 @@ const listas = {
   // as redes com o ícone (o mesmo do rodapé antigo) antes do nome
   'rodape-redes': () => RODAPE.redes.map(([t, h, d]) => `<li><a class="rodape__rede" href="${esc(h)}"${fora(h)}><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor">${String(d ?? '').split('|').filter(Boolean).map((x) => `<path d="${x}"/>`).join('')}</svg>${corte(esc(t))}</a></li>`).join(''),
   // PT | EN na barra de cima (topo.html); o HomeComponent troca a língua no clique (data-idioma)
-  idiomas: () => (UI.idioma ?? [['PT', 'pt'], ['EN', 'en']]).map(([t, l]) => `<button type="button" data-idioma="${l}"${l === lingua ? ' aria-current="true"' : ''} lang="${l}">${esc(t)}</button>`).join('<span aria-hidden="true">/</span>'),
+  // o botão de idioma da barra de cima: redondo, com o ícone de tradução; leva para a outra língua
+  idiomas: () => {
+    const outra = lingua === 'en' ? 'pt' : 'en';
+    const rotulo = lingua === 'en' ? 'Mudar para português' : 'Switch to English';
+    return `<button type="button" class="idioma-btn" data-idioma="${outra}" lang="${outra}" aria-label="${rotulo}" title="${rotulo}"><svg aria-hidden=\"true\" focusable=\"false\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z\"/></svg></button>`;
+  },
   'rodape-oficiais': () => RODAPE.oficiais.map(([t, h]) => `<li>${link(t + ' ↗', h)}</li>`).join(''),
   'rodape-contato': () => RODAPE.contato.map(([t, h]) => `<li>${link(t, h)}</li>`).join(''),
 };

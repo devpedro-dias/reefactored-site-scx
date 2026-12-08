@@ -80,8 +80,9 @@ export class ServiceLayoutComponent implements AfterViewInit {
   }
 
   /** PT / EN na barra de cima: a escolha fica no navegador e vale para o site todo (a home lê a mesma chave) */
-  readonly idiomas: [string, string][] = [['PT', 'pt'], ['EN', 'en']];
   readonly lingua = (() => { try { return localStorage.getItem('language') === 'en' ? 'en' : 'pt'; } catch { return 'pt'; } })();
+  readonly outraLingua = this.lingua === 'en' ? 'pt' : 'en';
+  readonly rotuloIdioma = this.lingua === 'en' ? 'Mudar para português' : 'Switch to English';
 
   trocaIdioma(evento: Event, lingua: string): void {
     evento.preventDefault();
