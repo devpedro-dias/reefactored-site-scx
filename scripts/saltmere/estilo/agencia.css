@@ -56,7 +56,8 @@
 @keyframes fita { to { transform: translateX(-50%); } }
 .reduzido .tela__fita { animation: none; }
 /* no toque o rótulo fica parado logo abaixo da tela da foto */
-.toque .tela__botao { translate: calc(var(--tela-x, 50vw) - 50%) calc(var(--tela-y, 70svh) + 4.2svh); clip-path: none; pointer-events: auto; min-height: 44px; display: flex; align-items: center; }
+/* no toque não há cursor: o rótulo que segue o cursor sai (a dica e o anel no tablet bastam) */
+.toque .tela__botao { display: none; }
 .toque .tela__tela { cursor: auto; }
 
 /* a dica de que o tablet é clicável: o rótulo fixo embaixo de "Principais portos" e um anel pulsando no meio da tela

@@ -3,7 +3,7 @@
 // enquanto a seguinte sobe.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { reduzido, atualizaGatilhos } from './util.js';
+import { reduzido, toque, atualizaGatilhos } from './util.js';
 
 const RECUA = 0.935;    // a escala da seção coberta quando a seguinte chega
 const ESCURO = 0.7;     // a sombra por cima dela no fim
@@ -32,7 +32,7 @@ export function iniciaCapitulos() {
   });
   caps.forEach((c) => c.firstElementChild && ro.observe(c.firstElementChild));
 
-  if (reduzido()) return;
+  if (reduzido() || toque()) return;
   caps.forEach((c, i) => {
     const prox = caps[i + 1] ?? document.querySelector('.rodape');
     const s = c.firstElementChild;

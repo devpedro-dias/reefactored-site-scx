@@ -97,6 +97,16 @@ html.sm .mar__gl { opacity: 0; transition: opacity .6s linear; }
 html.sm.mar-vivo .mar__gl { opacity: 1; }
 html.sm.mar-vivo .mar__foto { visibility: hidden; transition: visibility 0s linear .6s; }
 html.sm.mar-coberto .mar { visibility: hidden; }
+/* no toque o mar rola com a página (não fica preso): cobre a abertura e um pouco da agência, sumindo no escuro embaixo */
+html.sm.toque .mar {
+  position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: calc(var(--hero-h, 100svh) * 1.55);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent);
+}
+
+/* no toque os capítulos não seguram nem sobem por cima uns dos outros: a rolagem é linear */
+html.sm.toque .capitulo { margin-bottom: 0; }
+html.sm.toque .capitulo::after { display: none; }
+html.sm.toque .capitulo > section { position: relative; top: auto; }
 html.sm main, html.sm .rodape { position: relative; z-index: 1; }
 
 /* o botão de cotação preso no canto */
@@ -204,6 +214,8 @@ html.sm [data-linhas] .linha > span { display: block; }
    texto fica invisível no lugar dela, para leitor de tela e para medir onde cada letra cai). Em volta: o símbolo no
    alto, no meio; as cidades e o /01 no alto; o rótulo e a chamada embaixo. */
 html.sm .hero { position: relative; height: 100svh; min-height: 480px; color: var(--espuma); }
+/* no toque, a altura medida uma vez (motion/hero.js): a barra do Safari aparecendo e sumindo não mexe nela */
+html.sm.toque .hero { height: var(--hero-h, 100svh); }
 /* o topo ocupa a hero inteira em duas linhas: o símbolo no alto e o rótulo e a chamada no pé */
 html.sm .hero__topo {
   position: absolute; top: var(--margem); bottom: var(--margem); left: 0; right: 0; z-index: 2; pointer-events: none;
@@ -315,7 +327,8 @@ html.sm .tela__fita > span { padding-right: .35em; white-space: nowrap; }
 @keyframes fita { to { transform: translateX(-50%); } }
 html.sm.reduzido .tela__fita { animation: none; }
 /* no toque o rótulo fica parado logo abaixo da tela da foto */
-html.sm.toque .tela__botao { translate: calc(var(--tela-x, 50vw) - 50%) calc(var(--tela-y, 70svh) + 4.2svh); clip-path: none; pointer-events: auto; min-height: 44px; display: flex; align-items: center; }
+/* no toque não há cursor: o rótulo que segue o cursor sai (a dica e o anel no tablet bastam) */
+html.sm.toque .tela__botao { display: none; }
 html.sm.toque .tela__tela { cursor: auto; }
 
 /* a dica de que o tablet é clicável: o rótulo fixo embaixo de "Principais portos" e um anel pulsando no meio da tela

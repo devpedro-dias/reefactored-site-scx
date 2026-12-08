@@ -2,6 +2,8 @@
    texto fica invisível no lugar dela, para leitor de tela e para medir onde cada letra cai). Em volta: o símbolo no
    alto, no meio; as cidades e o /01 no alto; o rótulo e a chamada embaixo. */
 .hero { position: relative; height: 100svh; min-height: 480px; color: var(--espuma); }
+/* no toque, a altura medida uma vez (motion/hero.js): a barra do Safari aparecendo e sumindo não mexe nela */
+.toque .hero { height: var(--hero-h, 100svh); }
 /* o topo ocupa a hero inteira em duas linhas: o símbolo no alto e o rótulo e a chamada no pé */
 .hero__topo {
   position: absolute; top: var(--margem); bottom: var(--margem); left: 0; right: 0; z-index: 2; pointer-events: none;

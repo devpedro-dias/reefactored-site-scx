@@ -63,6 +63,16 @@ export function iniciaServicos() {
 
   // a cena fica presa: as linhas entram em sequência quando ela chega, não quando cada palavra cruza a tela
   const r = reduzido();
+  if (toque() && !r) {
+    // no toque: cada palavra sobe inteira, uma depois da outra (as letras soltas girando pareciam se desmontar na rolagem)
+    gsap.set(palavras, { yPercent: 40, autoAlpha: 0 });
+    ScrollTrigger.create({
+      trigger: '.servicos', start: 'top 75%', once: true,
+      onEnter: () => gsap.to(palavras, { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: 'expo.out', stagger: 0.08 }),
+    });
+    window.__marServicos = mar;
+    return;
+  }
   const porLinha = palavras.map((p) => p.querySelectorAll('.l'));
   porLinha.forEach((letras) => gsap.set(letras, { yPercent: r ? 0 : 108, rotationX: r ? 0 : GIRO }));
   ScrollTrigger.create({
