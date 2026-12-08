@@ -641,11 +641,17 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
     // cada letra na linha de base da sua linha (o .base irmão dela; numa palavra só, o único) e o espaço entre letras do
     // pai dela; no verde vai o meio da letra na largura e no azul, na altura (y para cima), para a proximidade do cursor
     const espacos = new Map();
+    const fontes = new Map();
     for (const l of palavra.querySelectorAll('.l')) {
       const linha = l.parentElement;
       const base = (linha.querySelector(':scope > .base') ?? bases[0]).getBoundingClientRect();
-      if (!espacos.has(linha)) espacos.set(linha, parseFloat(getComputedStyle(linha).letterSpacing) || 0);
+      if (!espacos.has(linha)) {
+        const e = getComputedStyle(linha);
+        espacos.set(linha, parseFloat(e.letterSpacing) || 0);
+        fontes.set(linha, `${e.fontWeight} ${parseFloat(e.fontSize) * sy}px ${e.fontFamily}`);
+      }
       const espaco = espacos.get(linha);
+      ctx2d.font = fontes.get(linha);
       const r = l.getBoundingClientRect();
       const ch = l.textContent;
       const meio = Math.round(255 * Math.min(1, Math.max(0, (r.left + r.width / 2 - caixa.left) / caixa.width)));
