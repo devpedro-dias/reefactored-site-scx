@@ -35,4 +35,16 @@ export interface ServicePageConfig {
 
   /** Parágrafo solto ao final da lista — hoje só o VMI usa. */
   footnoteKey?: string;
+
+  /**
+   * Página de contato: no lugar da visão geral, do suporte e da lista entra o
+   * conteúdo projetado (<ng-content>), e sai a faixa de contato do rodapé.
+   */
+  contato?: boolean;
+
+  /** Chave completa do título grande (o padrão é services.<key>.title). */
+  tituloKey?: string;
+
+  /** Chave completa do rótulo ao lado do /01 (o padrão é services.label). */
+  rotuloKey?: string;
 }

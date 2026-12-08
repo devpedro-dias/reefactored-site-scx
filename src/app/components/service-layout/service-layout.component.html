@@ -1,4 +1,4 @@
-<a class="pular" href="#conteudo">{{ fullKey('title') | translate }}</a>
+<a class="pular" href="#conteudo">{{ titulo() | translate }}</a>
 
 <!-- o topo: o símbolo volta para a home (com a travessia) e a cotação fica no canto, como na home -->
 <header class="svc-topo">
@@ -18,7 +18,9 @@
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ cfg.navKey | translate }}</span>
   </nav>
-  <a class="svc-topo__cta" href="/contato">{{ 'services.quote' | translate }}</a>
+  @if (!cfg.contato) {
+    <a class="svc-topo__cta" href="/contato">{{ 'services.quote' | translate }}</a>
+  }
 </header>
 
 <main id="conteudo">
@@ -34,9 +36,14 @@
       draggable="false"
     />
     <p class="svc-hero__num" aria-hidden="true">/01</p>
-    <p class="svc-hero__rotulo">{{ 'services.label' | translate }}</p>
-    <h1 class="svc-hero__titulo" id="svc-titulo">{{ fullKey('title') | translate }}</h1>
+    <p class="svc-hero__rotulo">{{ rotulo() | translate }}</p>
+    <h1 class="svc-hero__titulo" id="svc-titulo">{{ titulo() | translate }}</h1>
   </section>
+
+  <!-- a página de contato põe aqui o miolo dela (o formulário e o contato direto) -->
+  @if (cfg.contato) {
+    <ng-content />
+  } @else {
 
   <!-- /02 visão geral: o primeiro parágrafo grande, os outros na coluna ao lado -->
   <section class="svc-sobre" aria-labelledby="svc-sobre-titulo">
@@ -103,12 +110,13 @@
       }
     </section>
   }
+  }
 
   <!-- os outros serviços: os links fazem a travessia -->
   <section class="svc-outros" aria-labelledby="svc-outros-titulo">
     <div class="cabeca">
       <p class="cabeca__num" aria-hidden="true">{{ numeros().outros }}</p>
-      <h2 class="cabeca__rotulo" id="svc-outros-titulo">{{ 'services.otherServices' | translate }}</h2>
+      <h2 class="cabeca__rotulo" id="svc-outros-titulo">{{ (cfg.contato ? 'common.services' : 'services.otherServices') | translate }}</h2>
     </div>
     <ul class="svc-outros__lista">
       @for (s of outros(); track s.key) {
@@ -119,7 +127,8 @@
 </main>
 
 <!-- o contato e o pé, como o rodapé da home -->
-<footer class="svc-rodape">
+<footer class="svc-rodape" [class.svc-rodape--so-mapa]="cfg.contato">
+  @if (!cfg.contato) {
   <section class="svc-contato" aria-labelledby="svc-contato-titulo">
     <div class="cabeca">
       <p class="cabeca__num" aria-hidden="true">{{ numeros().contato }}</p>
@@ -132,6 +141,7 @@
       <a class="svc-contato__email" [href]="'mailto:' + marca.email">{{ marca.email }}</a>
     </div>
   </section>
+  }
   <!-- as colunas do rodapé, como na home (e no rodapé antigo do site) -->
   <nav class="svc-mapa" aria-label="Rodapé">
     <div class="svc-mapa__col">
