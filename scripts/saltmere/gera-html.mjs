@@ -42,7 +42,8 @@ const link = (texto, href) => (!href || href === '#'
 const listas = {
   destinos: () => [...TELA.destinos, ...TELA.destinos].map((d, i) => `<li${i >= TELA.destinos.length ? ' aria-hidden="true"' : ''}>${esc(d)}</li>`).join(''),
   'foco-textos': () => FOCO.textos.map((t) => `<p class="foco__texto" data-linhas>${esc(t)}</p>`).join(''),
-  'foco-numeros': () => FOCO.numeros.map(([rotulo, valor]) => `<li class="foco__numero"><span class="foco__rotulo-num">${esc(rotulo)}</span><span class="foco__valor">${esc(valor)}</span></li>`).join(''),
+  // número ainda sem valor real ([preencher]) não aparece: a linha entra sozinha quando o valor chegar no config.js
+  'foco-numeros': () => FOCO.numeros.filter(([, valor]) => !String(valor).includes('[preencher]')).map(([rotulo, valor]) => `<li class="foco__numero"><span class="foco__rotulo-num">${esc(rotulo)}</span><span class="foco__valor">${esc(valor)}</span></li>`).join(''),
   cases: () => CASES.map((c, i) => ler('secoes/operacao.html')
     .replace(/%op:(\w+)%/g, (_, k) => ({
       id: c.id,
