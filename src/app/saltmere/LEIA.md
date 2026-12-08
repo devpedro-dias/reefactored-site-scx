@@ -1,7 +1,7 @@
 # Home SCX sobre a template Saltmere
 
 Template Saltmere (ProfitizeBuild, licença para projetos próprios e de clientes; não publicar o prompt).
-Original completo em `docs/profitize/templates/saltmere/`.
+Original completo no repositório devpedro-dias/profitize-lib (prompts/landing-pages/saltmere).
 
 - `config.js`: todos os textos e dados da home (marca, portos do cockpit, método, operações, serviços, rodapé).
   O que ainda falta confirmar está como `[preencher]`.
