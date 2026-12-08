@@ -2,7 +2,7 @@
 // sobe uma vez, quando chega a ~84% da tela.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { partirLinhas, escondeLinhas, sobeLinhas, FORA, aoMudarLargura, reduzido } from './util.js';
+import { partirLinhas, escondeLinhas, sobeLinhas, FORA, aoMudarLargura, reduzido, atualizaGatilhos } from './util.js';
 
 const ENTRA = 'top 84%';
 const PARAGRAFO = { passo: 0.066, dur: 1.02 };
@@ -20,9 +20,9 @@ export function iniciaRevela() {
     trigger: b.el, start: ENTRA, once: true,
     onEnter: () => { b.visto = true; sobeLinhas(b.linhas, PARAGRAFO); },
   }));
-  aoMudarLargura(() => { blocos.forEach(parte); ScrollTrigger.refresh(); });
+  aoMudarLargura(() => { blocos.forEach(parte); atualizaGatilhos(); });
   // a fonte de verdade quebra as linhas em outro lugar que a reserva: refaz quando ela chega
-  document.fonts.ready.then(() => { blocos.forEach(parte); ScrollTrigger.refresh(); });
+  document.fonts.ready.then(() => { blocos.forEach(parte); atualizaGatilhos(); });
 
   // rótulos e listas: os spans dentro de .corte, agrupados por bloco
   const grupos = ['.agencia .cabeca', '.tela__rotulo', '.foco .cabeca', '.foco__titulo-num', '.servicos .cabeca', '.equipe .cabeca', '.catalogo .cabeca', '.pauta .cabeca', '.contato .cabeca', '.contato__pergunta', '.contato__email', '.rodape__mapa'];

@@ -24,7 +24,8 @@ export function marcaRaiz() {
   const webkit = ios || (/AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua));
   // o grão nas letras: no WebKit a máscara de ruído; nos outros, os filtros SVG (feTurbulence) ficaram desligados, porque
   // refazer o filtro nas letras que sobem, encolhem e escurecem com a rolagem derrubava quadros (motion/capitulos.js)
-  if (webkit) r.classList.add('grao-mascara');
+  // (no WebKit era a máscara de ruído: também saiu, pesava na rolagem do iPhone)
+  void webkit;
   try { history.scrollRestoration = 'manual'; } catch (e) { /* sem suporte */ }
   setTimeout(() => { if (!window.__vivo) r.classList.remove('abrindo'); }, 6000);
 }

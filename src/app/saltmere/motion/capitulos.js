@@ -3,24 +3,32 @@
 // enquanto a seguinte sobe.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { reduzido } from './util.js';
+import { reduzido, atualizaGatilhos } from './util.js';
 
 const RECUA = 0.935;    // a escala da seção coberta quando a seguinte chega
 const ESCURO = 0.7;     // a sombra por cima dela no fim
 
 export function iniciaCapitulos() {
   const caps = [...document.querySelectorAll('main > .capitulo')];
+  const altos = new Map();
   const mede = () => {
+    let mudou = false;
     for (const c of caps) {
       const s = c.firstElementChild;
-      if (s) s.style.setProperty('--alto', `${s.offsetHeight}px`);
+      if (!s) continue;
+      const h = s.offsetHeight;
+      if (Math.abs((altos.get(s) ?? -9) - h) < 2) continue;
+      altos.set(s, h);
+      s.style.setProperty('--alto', `${h}px`);
+      mudou = true;
     }
+    return mudou;
   };
   mede();
   let espera = 0;
   const ro = new ResizeObserver(() => {
     clearTimeout(espera);
-    espera = setTimeout(() => { mede(); ScrollTrigger.refresh(); }, 120);
+    espera = setTimeout(() => { if (mede()) atualizaGatilhos(); }, 120);
   });
   caps.forEach((c) => c.firstElementChild && ro.observe(c.firstElementChild));
 

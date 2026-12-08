@@ -3,7 +3,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { criaMar } from '../gl/mar.js';
-import { reduzido, toque, cabe, aoMudarLargura } from './util.js';
+import { reduzido, toque, cabe, aoMudarLargura, atualizaGatilhos } from './util.js';
 
 const LARGURA = 0.985;
 const NOITE = 0.5;
@@ -35,8 +35,8 @@ export function iniciaRodape() {
     const real = ls.length ? Math.max(...ls.map((r) => r.right)) - Math.min(...ls.map((r) => r.left)) : 0;
     if (real > util) raiz.style.setProperty('--palavra-pe', `${(tam * util / real).toFixed(2)}px`);
   };
-  document.fonts.ready.then(() => { ajusta(); ScrollTrigger.refresh(); });
-  aoMudarLargura(() => { ajusta(); ScrollTrigger.refresh(); });
+  document.fonts.ready.then(() => { ajusta(); atualizaGatilhos(); });
+  aoMudarLargura(() => { ajusta(); atualizaGatilhos(); });
 
   // o botão redondo de voltar ao topo aparece quando a abertura já saiu da tela
   ScrollTrigger.create({

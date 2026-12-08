@@ -6,7 +6,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { criaMar } from '../gl/mar.js';
-import { escondeLinhas, sobeLinhas, reduzido, toque, cabe, aoMudarLargura } from './util.js';
+import { escondeLinhas, sobeLinhas, reduzido, toque, cabe, aoMudarLargura, atualizaGatilhos } from './util.js';
 import { lenis } from './rolagem.js';
 
 const LARGURA_PALAVRA = 0.985;  // quanto da largura útil a palavra ocupa
@@ -183,7 +183,7 @@ export function iniciaHero() {
   const solta = () => {
     raiz.classList.remove('abrindo');
     lenis?.start();
-    ScrollTrigger.refresh();
+    atualizaGatilhos();
   };
 
   const semMar = () => {

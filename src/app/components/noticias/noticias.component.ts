@@ -38,7 +38,8 @@ const INTERVALO_MS = 5000;
   templateUrl: './noticias.component.html',
   styleUrl: './noticias.component.scss',
   // Girar o celular ou redimensionar muda quantos cards cabem por página.
-  host: { '(window:resize)': 'medir()' },
+  // só a largura conta: no iPhone a barra do Safari muda a altura a cada rolagem
+  host: { '(window:resize)': 'aoRedimensionar()' },
 })
 export class NoticiasComponent {
   private readonly service = inject(NoticiasService);
@@ -210,6 +211,13 @@ export class NoticiasComponent {
     this.pagina.set(
       fim ? this.totalPaginas() - 1 : Math.round(trilha.scrollLeft / this.passo(trilha)),
     );
+  }
+
+  private larguraAntes = 0;
+  aoRedimensionar(): void {
+    if (window.innerWidth === this.larguraAntes) return;
+    this.larguraAntes = window.innerWidth;
+    this.medir();
   }
 
   medir(): void {
