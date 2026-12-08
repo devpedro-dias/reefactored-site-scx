@@ -8,6 +8,7 @@ export const MARCA = {
   promessa: ['From the port of origin to your door,', 'with customs and insurance in one place.'],
   cta: 'Get a freight quote',
   cidades: 'Santos',
+  creditoTexto: 'Developed by',
 };
 
 export const SOBRE = {
@@ -90,7 +91,12 @@ export const RODAPE = {
     ['Road transport', '/transporte-rodoviario'], ['Customs clearance', '/desembaraco-aduaneiro'], ['Cargo insurance', '/seguro-carga'],
     ['Contact', '/contato'],
   ],
-  redes: [['LinkedIn', 'https://www.linkedin.com/in/scxagenciamentos-5a060b109'], ['Phone', 'tel:+551333215574']],
+  titulos: { pagina: 'Navigation', oficiais: 'Additional information', redes: 'Social media', contato: 'Contact' },
+  redes: [
+    ['LinkedIn', 'https://www.linkedin.com/in/scxagenciamentos-5a060b109'],
+    ['Facebook', 'https://www.facebook.com/SCXAGENCIAMENTOS/'],
+    ['X', 'https://www.twitter.com/SCXAGENCIAMENTO'],
+  ],
   voltar: 'Back to top',
 };
 

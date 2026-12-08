@@ -183,7 +183,24 @@ export const RODAPE = {
     ['Rodoviário', '/transporte-rodoviario'], ['Desembaraço', '/desembaraco-aduaneiro'], ['Seguro de carga', '/seguro-carga'],
     ['Contato', '/contato'],
   ],
-  redes: [['LinkedIn', MARCA.linkedin], ['Telefone', 'tel:+551333215574']],
+  // o que o rodapé do site antigo tinha (src/app/components/footer): redes, órgãos oficiais e contato direto
+  titulos: { pagina: 'Navegação', oficiais: 'Informações adicionais', redes: 'Redes sociais', contato: 'Contato' },
+  redes: [
+    ['LinkedIn', MARCA.linkedin],
+    ['Facebook', 'https://www.facebook.com/SCXAGENCIAMENTOS/'],
+    ['X', 'https://www.twitter.com/SCXAGENCIAMENTO'],
+  ],
+  oficiais: [
+    ['Portal Siscomex', 'https://portalunico.siscomex.gov.br/portal/'],
+    ['Banco Central', 'https://www.bcb.gov.br/'],
+    ['Mdic', 'https://www.gov.br/mdic/pt-br'],
+    ['Receita Federal', 'https://www.gov.br/receitafederal/pt-br'],
+    ['Anvisa', 'https://www.gov.br/anvisa/pt-br'],
+    ['Vigiagro', 'https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria'],
+    ['Inmetro', 'https://www.gov.br/pt-br/orgaos/instituto-nacional-de-metrologia-qualidade-e-tecnologia'],
+  ],
+  contato: [['(13) 3321-5574', 'tel:+551333215574'], [MARCA.email, `mailto:${MARCA.email}`]],
+  desde: '2013',
   voltar: 'Voltar ao topo',
 };
 
