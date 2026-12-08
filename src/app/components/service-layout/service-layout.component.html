@@ -1,100 +1,143 @@
-<app-header />
+<a class="pular" href="#conteudo">{{ fullKey('title') | translate }}</a>
+
+<!-- o topo: o símbolo volta para a home (com a travessia) e a cotação fica no canto, como na home -->
+<header class="svc-topo">
+  <a class="svc-topo__simbolo" href="/" [attr.aria-label]="'services.backHome' | translate">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 480 457">
+      <defs>
+        <mask id="svc-simbolo" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="457" style="mask-type: alpha">
+          <image href="assets/saltmere/img/simbolo-scx.png" width="480" height="457" />
+        </mask>
+      </defs>
+      <rect width="480" height="457" fill="currentColor" mask="url(#svc-simbolo)" />
+    </svg>
+  </a>
+  <p class="svc-topo__marca"><span>{{ marca.nome }}</span><span>{{ 'services.brand' | translate }}</span></p>
+  <nav class="svc-topo__nav" aria-label="breadcrumb">
+    <a href="/">{{ 'navigation.home' | translate }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ cfg.navKey | translate }}</span>
+  </nav>
+  <a class="svc-topo__cta" href="/contato">{{ 'services.quote' | translate }}</a>
+</header>
 
 <main id="conteudo">
-  <!-- Hero da página -->
-  <section class="phero u-feature">
-    <div class="phero__grain" aria-hidden="true"></div>
-
-    <div class="phero__inner">
-      <div class="phero__copy">
-        <nav class="phero__crumbs" aria-label="breadcrumb">
-          <a routerLink="/">{{ 'navigation.home' | translate }}</a>
-          <span aria-hidden="true">/</span>
-          <span>{{ cfg.navKey | translate }}</span>
-        </nav>
-
-        <h1 class="phero__title">{{ fullKey('title') | translate }}</h1>
-      </div>
-
-      <figure class="phero__media">
-        <span class="phero__ring" aria-hidden="true"></span>
-        <img
-          [src]="'assets/' + cfg.image"
-          [alt]="cfg.imageAlt"
-          width="640"
-          height="640"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </figure>
-    </div>
+  <!-- /01 a abertura: a foto do serviço em tela cheia e o nome gigante -->
+  <section class="svc-hero" aria-labelledby="svc-titulo">
+    <img
+      class="svc-hero__foto"
+      [src]="foto().src"
+      [style.object-position]="foto().foco"
+      [alt]="cfg.imageAlt"
+      fetchpriority="high"
+      decoding="async"
+      draggable="false"
+    />
+    <p class="svc-hero__num" aria-hidden="true">/01</p>
+    <p class="svc-hero__rotulo">{{ 'services.label' | translate }}</p>
+    <h1 class="svc-hero__titulo" id="svc-titulo">{{ fullKey('title') | translate }}</h1>
   </section>
 
-  <!-- Texto de abertura -->
-  <section class="intro">
-    <div class="intro__inner">
-      <p class="u-eyebrow" appReveal>{{ 'services.overview' | translate }}</p>
-
-      <div class="intro__body">
+  <!-- /02 visão geral: o primeiro parágrafo grande, os outros na coluna ao lado -->
+  <section class="svc-sobre" aria-labelledby="svc-sobre-titulo">
+    <div class="cabeca">
+      <p class="cabeca__num" aria-hidden="true">/02</p>
+      <h2 class="cabeca__rotulo" id="svc-sobre-titulo">{{ 'services.overview' | translate }}</h2>
+      <p class="cabeca__lema">{{ cfg.navKey | translate }}</p>
+    </div>
+    @for (key of descriptionKeys(); track key; let i = $index) {
+      @if (i === 0) {
+        <p class="svc-sobre__lede">{{ key | translate }}</p>
+      }
+    }
+    @if (descriptionKeys().length > 1) {
+      <div class="svc-sobre__mais">
         @for (key of descriptionKeys(); track key; let i = $index) {
-          <p [appReveal]="i * 80" [class.intro__lede]="i === 0">{{ key | translate }}</p>
+          @if (i > 0) {
+            <p>{{ key | translate }}</p>
+          }
         }
       </div>
-    </div>
+    }
   </section>
 
-  <!-- Suporte ao cliente — vem antes da lista porque, nas páginas de
-       desembaraço e rodoviário, é esse texto que a introduz. -->
+  <!-- suporte ao cliente: vem antes da lista porque, no desembaraço e no rodoviário, é ele que a introduz -->
   @if (cfg.support) {
-    <section class="support">
-      <div class="support__inner" appReveal>
-        <h2 class="support__title">{{ fullKey(cfg.support.titleKey) | translate }}</h2>
-        <div class="support__body">
-          @for (key of cfg.support.descriptionKeys; track key) {
-            <p>{{ fullKey(key) | translate }}</p>
-          }
-        </div>
+    <section class="svc-bloco" aria-labelledby="svc-suporte-titulo">
+      <div class="cabeca">
+        <p class="cabeca__num" aria-hidden="true">{{ numeros().suporte }}</p>
+        <h2 class="cabeca__rotulo" id="svc-suporte-titulo">{{ fullKey(cfg.support.titleKey) | translate }}</h2>
+      </div>
+      <div class="svc-bloco__texto">
+        @for (key of cfg.support.descriptionKeys; track key) {
+          <p>{{ fullKey(key) | translate }}</p>
+        }
       </div>
     </section>
   }
 
-  <!-- Lista de sub-serviços -->
+  <!-- o que oferecemos: uma régua por item, que abre a explicação -->
   @if (cfg.items?.length) {
-    <section class="offer">
-      <div class="offer__inner">
-        @if (cfg.listTitleKey) {
-          <h2 class="offer__title" appReveal>{{ fullKey(cfg.listTitleKey) | translate }}</h2>
-        } @else {
-          <h2 class="offer__title" appReveal>{{ 'services.whatWeOffer' | translate }}</h2>
-        }
-
-        <div class="offer__list">
-          @for (item of cfg.items; track item; let i = $index) {
-            <details class="acc" name="offer-panel" [appReveal]="i * 50">
-              <summary class="acc__summary">
-                <span class="acc__index u-mono">{{ indexLabel(i) }}</span>
-                <span class="acc__label">{{ itemKey(item, 'title') | translate }}</span>
-                <span class="acc__icon" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                  </svg>
-                </span>
-              </summary>
-              <div class="acc__body">
-                <p>{{ itemKey(item, 'description') | translate }}</p>
-              </div>
-            </details>
-          }
-        </div>
-
-        @if (cfg.footnoteKey) {
-          <p class="offer__footnote" appReveal>{{ fullKey(cfg.footnoteKey) | translate }}</p>
+    <section class="svc-lista" aria-labelledby="svc-lista-titulo">
+      <div class="cabeca">
+        <p class="cabeca__num" aria-hidden="true">{{ numeros().lista }}</p>
+        <h2 class="cabeca__rotulo" id="svc-lista-titulo">{{ 'services.whatWeOffer' | translate }}</h2>
+      </div>
+      @if (cfg.listTitleKey) {
+        <p class="svc-lista__intro">{{ fullKey(cfg.listTitleKey) | translate }}</p>
+      }
+      <div class="svc-lista__itens">
+        @for (item of cfg.items; track item; let i = $index) {
+          <details class="svc-item" name="svc-oferta">
+            <summary class="svc-item__linha">
+              <span class="svc-item__num" aria-hidden="true">{{ indexLabel(i) }}</span>
+              <span class="svc-item__nome">{{ itemKey(item, 'title') | translate }}</span>
+              <span class="svc-item__mais" aria-hidden="true"></span>
+            </summary>
+            <p class="svc-item__texto">{{ itemKey(item, 'description') | translate }}</p>
+          </details>
         }
       </div>
+      @if (cfg.footnoteKey) {
+        <p class="svc-lista__nota">{{ fullKey(cfg.footnoteKey) | translate }}</p>
+      }
     </section>
   }
 
-  <app-contato-content />
+  <!-- os outros serviços: os links fazem a travessia -->
+  <section class="svc-outros" aria-labelledby="svc-outros-titulo">
+    <div class="cabeca">
+      <p class="cabeca__num" aria-hidden="true">{{ numeros().outros }}</p>
+      <h2 class="cabeca__rotulo" id="svc-outros-titulo">{{ 'services.otherServices' | translate }}</h2>
+    </div>
+    <ul class="svc-outros__lista">
+      @for (s of outros(); track s.key) {
+        <li><a [href]="s.path"><span>{{ s.navKey | translate }}</span> <span aria-hidden="true">→</span></a></li>
+      }
+    </ul>
+  </section>
 </main>
 
-<app-footer />
+<!-- o contato e o pé, como o rodapé da home -->
+<footer class="svc-rodape">
+  <section class="svc-contato" aria-labelledby="svc-contato-titulo">
+    <div class="cabeca">
+      <p class="cabeca__num" aria-hidden="true">{{ numeros().contato }}</p>
+      <h2 class="cabeca__rotulo" id="svc-contato-titulo">{{ 'contatoContent.title' | translate }}</h2>
+      <p class="cabeca__lema" aria-hidden="true">{{ marca.nome }}</p>
+    </div>
+    <p class="svc-contato__texto">{{ 'contatoContent.description' | translate }}</p>
+    <div class="svc-contato__acoes">
+      <a class="svc-contato__botao" href="/contato">{{ 'contatoContent.cta' | translate }} <span aria-hidden="true">→</span></a>
+      <a class="svc-contato__email" [href]="'mailto:' + marca.email">{{ marca.email }}</a>
+    </div>
+  </section>
+  <div class="svc-pe">
+    <p>{{ marca.razao }}</p>
+    <p><a [href]="tel">{{ marca.telefone }}</a></p>
+    <p>© {{ ano }} {{ marca.nome }}</p>
+    <a href="/">{{ 'services.backHome' | translate }}</a>
+  </div>
+</footer>
+
+<div class="grao" aria-hidden="true"></div>

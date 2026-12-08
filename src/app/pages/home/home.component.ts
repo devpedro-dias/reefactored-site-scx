@@ -16,6 +16,7 @@ import { CotacaoComponent } from '../../components/cotacao/cotacao.component';
 import { NoticiasComponent } from '../../components/noticias/noticias.component';
 import { PAGINAS } from '../../saltmere/pagina.js';
 import { marcaRaiz, iniciaSaltmere } from '../../saltmere/inicia.js';
+import { chegar, ligaLinks } from '../../travessia/travessia';
 
 type Lingua = 'pt' | 'en';
 
@@ -32,9 +33,13 @@ type Lingua = 'pt' | 'en';
  * - sair da home, ou trocar a língua, recarrega a página: os módulos não têm
  *   "destroy", e o mar, o Lenis e os ScrollTriggers ficariam vivos.
  *
- * A cotação PTAX e as notícias do MDIC são componentes Angular: nascem no fim
- * do template e, antes do movimento ligar, vão para os lugares marcados com
- * data-angular (seção "Em pauta"). Mover o nó não desliga o componente.
+ * A cotação PTAX e as notícias do MDIC (da home antiga) são componentes
+ * Angular: nascem no fim do template e, antes do movimento ligar, vão para os
+ * lugares marcados com data-angular no HTML gerado (seção /06 "Em pauta").
+ * Mover o nó no DOM não desliga o componente: o Angular continua atualizando.
+ *
+ * Os links para as páginas de serviço fazem a travessia (src/app/travessia):
+ * o navio ou o avião da abertura cruza a tela na troca de página.
  */
 @Component({
   selector: 'app-home',
@@ -68,6 +73,7 @@ export class HomeComponent implements AfterViewInit {
     // a cotação e as notícias usam o tema do site: na home, sempre o escuro, sem gravar a escolha
     raiz.dataset['theme'] = 'dark';
     marcaRaiz();
+    chegar();
 
     this.router.events
       .pipe(
@@ -86,6 +92,7 @@ export class HomeComponent implements AfterViewInit {
       if (lugar) lugar.append(...Array.from(el.childNodes));
     });
     iniciaSaltmere();
+    this.destroyRef.onDestroy(ligaLinks(raiz));
   }
 
   /** Os links PT / EN do rodapé (HTML da template, fora do Angular). */

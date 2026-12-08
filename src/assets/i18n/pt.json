@@ -276,6 +276,11 @@
     },
     "backToHome": "Voltar para a home",
     "overview": "Visão geral",
-    "whatWeOffer": "O que oferecemos"
+    "whatWeOffer": "O que oferecemos",
+    "label": "Serviço",
+    "otherServices": "Outros serviços",
+    "backHome": "Voltar ao início",
+    "quote": "Cotar um frete",
+    "brand": "Agenciamentos marítimos"
   }
 }
