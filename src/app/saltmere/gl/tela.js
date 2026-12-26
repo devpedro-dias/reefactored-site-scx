@@ -6,7 +6,7 @@
 // lente só do lado de fora, com a cor da borda da imagem; o grão de filme passa por cima de tudo junto. A imagem e o
 // texto têm o mesmo macio da foto àquela distância. A tela liga como uma tela de verdade (um clarão cinza da luz de
 // fundo, duas piscadas, a imagem vem), a câmera respira devagar e entra com a rolagem.
-import { contexto, programa, triangulo, textura, liga, cobre } from './gl.js';
+import { abre, compilou, contexto, programa, triangulo, textura, liga, cobre } from './gl.js';
 import { homografia, inversa, aplica, colunas } from './homografia.js';
 
 const DPR_MAX = 1.5;
@@ -185,6 +185,12 @@ function desenhaLista(destinos, fonte) {
  * createImageBitmap, a própria <img> (aí a textura vira na subida). Usar a <img> da página evita baixar a foto duas vezes.
  */
 async function carrega(fonte) {
+  // do arquivo já baixado (a <img> da página deixou no cache), aberto fora da linha principal
+  const url = typeof fonte === 'string' ? fonte : (fonte.currentSrc || fonte.src);
+  try {
+    const bmp = await abre(url);
+    return { fonte: bmp, vira: false, w: bmp.width, h: bmp.height };
+  } catch { /* segue pela <img> */ }
   let img = fonte;
   if (typeof fonte === 'string') {
     img = new Image();
@@ -194,12 +200,6 @@ async function carrega(fonte) {
     img.loading = 'eager';
   }
   await img.decode();
-  if (typeof createImageBitmap === 'function') {
-    try {
-      const bmp = await createImageBitmap(img, { imageOrientation: 'flipY', premultiplyAlpha: 'none' });
-      return { fonte: bmp, vira: false, w: bmp.width, h: bmp.height };
-    } catch { /* fica a <img> */ }
-  }
   return { fonte: img, vira: true, w: img.naturalWidth, h: img.naturalHeight };
 }
 const quadroSeguinte = () => new Promise((ok) => requestAnimationFrame(() => ok()));
@@ -212,13 +212,7 @@ const quadroSeguinte = () => new Promise((ok) => requestAnimationFrame(() => ok(
 export function criaTela(canvas, { cena, foto, feed, destinos, fonte, movimento = true, respira = [1, 1], aoPintar = null }) {
   const gl = contexto(canvas, { alpha: false });
   if (!gl) return null;
-  let prog;
-  try {
-    prog = programa(gl, FRAG);
-  } catch (erro) {
-    console.warn('[tela]', erro);
-    return null;
-  }
+  const prog = programa(gl, FRAG);
   const desenha = triangulo(gl);
   const [FW, FH] = cena.tamanho;
   // os cantos em coordenadas de textura (y para cima) e a homografia de volta: da foto para o vidro (0..1)
@@ -318,6 +312,7 @@ export function criaTela(canvas, { cena, foto, feed, destinos, fonte, movimento 
   // as três subidas em quadros diferentes (a foto, o filme, a lista), para nenhuma travar a rolagem
   const pronto = (async () => {
     const [iFoto, iFeed] = await Promise.all([carrega(foto), carrega(feed), document.fonts?.ready]);
+    await compilou(gl, prog);
     await quadroSeguinte();
     texFoto = textura(gl, iFoto.fonte, { vira: iFoto.vira });
     await quadroSeguinte();
