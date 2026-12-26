@@ -17,7 +17,8 @@
 //
 // O mesmo motor serve a uma foto parada (cena: { agua: false, navio: false, aviao: false }) e a várias linhas de
 // palavras (um .base por linha): são os serviços, com a foto da névoa do porto no lugar do mar.
-import { contexto, programa, triangulo, alvo, par, textura, atualiza, liga, cobre } from './gl.js';
+import { contexto, programa, triangulo, alvo, par, textura, atualiza, liga, cobre, abre, compilou, custo } from './gl.js';
+import { Ritmo } from './folga';
 import { desenhaNavio, desenhaAviao } from './pecas.js';
 import FOTOS from './pecas-fotos.json';
 
@@ -65,17 +66,8 @@ const PERTO = { primeira: 8.5, intervalo: [21, 33], duracao: 2.35, comprimento: 
 // a passada da abertura da hero: as asas cobrem 1,45 vez a tela (a altura deitada, a largura de pé) e ela leva tanto
 const REVELA = { cobre: 1.45, duracao: 2.9 };
 
-// as fotos das peças, baixadas e decodificadas uma vez só (a hero e o rodapé sobem a mesma imagem cada um no seu GL)
-const fotos = new Map();
-function carrega(url) {
-  if (!fotos.has(url)) {
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = url;
-    fotos.set(url, img.decode().then(() => img));
-  }
-  return fotos.get(url);
-}
+// acima disto por quadro, em ms, no desenho mais leve, o mar fica na foto parada com a palavra em texto
+const PESA = 160;
 
 const CABECA = `#version 300 es
 precision highp float;
@@ -564,13 +556,12 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
   const variasLinhas = !!palavra && palavra.querySelectorAll('.base').length > 1;
   const AV = aviaoPerto ? { ...AVIAO, ...PERTO } : { ...AVIAO, desfoque: 0, obturador: 0.5 };
 
-  let p;
-  try {
-    p = { rastro: programa(gl, RASTRO), nevoa: programa(gl, NEVOA), borra: programa(gl, BORRA), tela: programa(gl, TELA) };
-  } catch (erro) {
-    console.warn('[mar]', erro);
-    return null;
-  }
+  const p = { rastro: programa(gl, RASTRO), nevoa: programa(gl, NEVOA), borra: programa(gl, BORRA), tela: programa(gl, TELA) };
+  const compilados = compilou(gl, ...Object.values(p));
+  compilados.catch(() => {});
+  // abre leve e sobe a nitidez conforme os quadros; quem não acompanha pinta só com a página parada
+  const ritmo = new Ritmo(() => { if (estado.pronto && tamanhos()) escreve(); }, [1, 0.8, 0.62]);
+  const densidade = () => Math.min(window.devicePixelRatio || 1, toque ? DPR_TOQUE : DPR_MAX) * ritmo.escala;
   const desenha = triangulo(gl);
 
   const estado = {
@@ -602,7 +593,7 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
   // ---------- tamanho ----------
   function tamanhos() {
     const caixa = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, toque ? DPR_TOQUE : DPR_MAX);
+    const dpr = densidade();
     const w = Math.max(2, Math.round(caixa.width * dpr));
     const h = Math.max(2, Math.round(caixa.height * dpr));
     if (w === estado.w && h === estado.h) return false;
@@ -980,8 +971,9 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
 
   function quadro(agora) {
     if (!estado.vivo) return;
+    ritmo.conta(agora);
     // mudou de tela (DPR 1 → 2) sem mudar de tamanho: refaz os alvos e a palavra
-    const dprAgora = Math.min(window.devicePixelRatio || 1, toque ? DPR_TOQUE : DPR_MAX);
+    const dprAgora = densidade();
     if (Math.abs(dprAgora - estado.dpr) > 0.01 && tamanhos()) escreve();
     // com movimento reduzido nada anda sozinho: sem mexida há 2,5 s e com os rastros parados, o laço dorme
     if (!movimento && agora - estado.mexida > DORME && !trechos.length && estado.paradoRastro > RASTRO_DORME && estado.paradoNevoa > NEVOA_DORME) {
@@ -1006,8 +998,10 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
     // os traços invisíveis e o avião
     if (estado.ondas && movimento && Math.random() < dt / TRACO_MEDIA) traco();
     if (comAviao && aviaoAuto && aviao && movimento && !estado.aviao && estado.tempo > estado.proximoAviao) passaAviao();
-    if (dt > 0) anda(dt, desloca);
-    pinta();
+    if (ritmo.vez(agora)) {
+      if (dt > 0) anda(dt, desloca);
+      pinta();
+    }
     estado.quadro++;
     requestAnimationFrame(quadro);
   }
@@ -1032,7 +1026,8 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
   // meio da travessia seria um pulo, e desenhar os canvases tomaria a CPU bem na abertura. As fotos baixam junto com a do
   // mar e quase sempre chegam antes do primeiro quadro; se chegam depois, o navio surge em NAVIO.surge s. Se uma foto
   // falha, entra o desenho de pecas.js. Com movimento reduzido o navio fica parado e o avião não passa.
-  const sobe = (fonte) => textura(gl, fonte, { premult: true });
+  // a foto (aberta fora da linha principal) já vem virada e com a cor multiplicada pelo alfa; o desenho sobe como canvas
+  const sobe = (fonte) => (fonte instanceof HTMLCanvasElement ? textura(gl, fonte, { premult: true }) : textura(gl, fonte, { vira: false }));
   // do alfa do avião: em 64 linhas (de baixo para cima, como a textura), onde fica a ponta da frente (0 a 1 da largura
   // do recorte; -1 sem avião na linha) e a envergadura (a fração da altura do recorte que as asas ocupam)
   function mede(fonte) {
@@ -1058,8 +1053,8 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
     return { frente, envergadura: baixo >= cima ? (baixo - cima + 1) / h : 1 };
   }
   const chegou = () => (estado.pintou && movimento ? performance.now() : -Infinity);
-  if (comNavio) carrega(FOTOS.navio.arquivo)
-    .then((img) => ({ w: img.naturalWidth, h: img.naturalHeight, casco: FOTOS.navio.casco, tex: sobe(img) }))
+  if (comNavio) abre(FOTOS.navio.arquivo, { premult: true })
+    .then((img) => ({ w: img.width, h: img.height, casco: FOTOS.navio.casco, tex: sobe(img) }))
     .catch(() => {
       const d = desenhaNavio();
       return { w: d.canvas.width, h: d.canvas.height, casco: d.casco, tex: sobe(d.canvas) };
@@ -1072,8 +1067,8 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
   let avisaAviao;
   const aviaoPronto = new Promise((ok) => { avisaAviao = ok; });
   if (comAviao) {
-    carrega(FOTOS.aviao.arquivo)
-      .then((img) => ({ w: img.naturalWidth, h: img.naturalHeight, ocupa: FOTOS.aviao.ocupa, tex: sobe(img), ...mede(img) }))
+    Promise.all([abre(FOTOS.aviao.arquivo, { premult: true }), abre(FOTOS.aviao.arquivo, { largura: 400 })])
+      .then(([img, menor]) => ({ w: img.width, h: img.height, ocupa: FOTOS.aviao.ocupa, tex: sobe(img), ...mede(menor) }))
       .catch(() => {
         const d = desenhaAviao();
         return { w: d.canvas.width, h: d.canvas.height, ocupa: 0.87, tex: sobe(d.canvas), ...mede(d.canvas) };
@@ -1086,13 +1081,11 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
   } else avisaAviao(false);
 
   const pronto = new Promise((resolve, reject) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = foto;
-    img.decode().then(async () => {
-      marW = img.naturalWidth;
-      marH = img.naturalHeight;
-      texMar = textura(gl, img, { espelha: fixo });
+    Promise.all([abre(foto), compilados]).then(async ([img]) => {
+      marW = img.width;
+      marH = img.height;
+      texMar = textura(gl, img, { espelha: fixo, vira: false });
+      await new Promise((ok) => requestAnimationFrame(ok));
       tamanhos();
       alturaAntes = canvas.getBoundingClientRect().height;
       if (palavra) {
@@ -1100,6 +1093,7 @@ export function criaMar(canvas, { foto, palavra, noite = 0, fixo = false, movime
         await document.fonts.load(`${est.fontWeight} 100px ${est.fontFamily}`);
       }
       escreve();
+      if (await custo(gl, pinta) > PESA) throw new Error('mar pesado para este aparelho');
       estado.pronto = true;
       observa.observe(canvas);
       pinta();

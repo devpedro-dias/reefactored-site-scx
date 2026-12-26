@@ -52,28 +52,34 @@ export function iniciaRodape() {
     onLeaveBack: () => raiz.classList.remove('cta-sumido'),
   });
 
-  const mar = canvas ? criaMar(canvas, { foto: 'assets/saltmere/img/mar.webp', palavra: txt, noite: NOITE, fixo: false, movimento: !reduzido(), toque: toque(), cena: CENA }) : null;
-  if (!mar) return;
-  window.__marRodape = mar;      // os testes leem o estado daqui
-  let formou = false;
-  mar.forma = 1;
-  canvas.addEventListener('mar:perdido', () => { raiz.classList.remove('rodape-vivo'); mar.desliga(); });
-  mar.pronto.then(async () => {
-    await document.fonts.ready;
-    ajusta();
-    mar.reescreve();
-    raiz.classList.add('rodape-vivo');
-    ScrollTrigger.create({
-      trigger: canvas, start: 'top bottom', end: 'bottom top',
-      onToggle: (st) => {
-        if (!st.isActive) { mar.desliga(); return; }
-        mar.liga();
-        if (!formou) {
-          formou = true;
-          gsap.to(mar, { forma: 0, duration: reduzido() ? 0.01 : FORMA_DUR, ease: 'power3.out', delay: 0.15, onComplete: () => mar.ondas(!reduzido()) });
-        }
-      },
-    });
-  }).catch((e) => console.warn('[rodapé]', e));
-  aoMudarLargura(() => requestAnimationFrame(() => mar.reescreve()));
+  if (!canvas) return;
+  // o segundo mar só nasce quando o rodapé se aproxima: junto com o da hero, os dois disputariam a placa na abertura
+  new IntersectionObserver(([e], ob) => {
+    if (!e.isIntersecting) return;
+    ob.disconnect();
+    const mar = criaMar(canvas, { foto: 'assets/saltmere/img/mar.webp', palavra: txt, noite: NOITE, fixo: false, movimento: !reduzido(), toque: toque(), cena: CENA });
+    if (!mar) return;
+    window.__marRodape = mar;      // os testes leem o estado daqui
+    let formou = false;
+    mar.forma = 1;
+    canvas.addEventListener('mar:perdido', () => { raiz.classList.remove('rodape-vivo'); mar.desliga(); });
+    mar.pronto.then(async () => {
+      await document.fonts.ready;
+      ajusta();
+      mar.reescreve();
+      raiz.classList.add('rodape-vivo');
+      ScrollTrigger.create({
+        trigger: canvas, start: 'top bottom', end: 'bottom top',
+        onToggle: (st) => {
+          if (!st.isActive) { mar.desliga(); return; }
+          mar.liga();
+          if (!formou) {
+            formou = true;
+            gsap.to(mar, { forma: 0, duration: reduzido() ? 0.01 : FORMA_DUR, ease: 'power3.out', delay: 0.15, onComplete: () => mar.ondas(!reduzido()) });
+          }
+        },
+      });
+    }).catch((e) => console.warn('[rodapé]', e));
+    aoMudarLargura(() => requestAnimationFrame(() => mar.reescreve()));
+  }, { rootMargin: '150% 0px' }).observe(canvas);
 }

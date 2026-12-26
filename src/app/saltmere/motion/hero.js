@@ -211,7 +211,7 @@ export function iniciaHero() {
 
   const pronto = Promise.race([
     Promise.all([mar.pronto, document.fonts.ready]),
-    new Promise((_, nao) => setTimeout(() => nao(new Error('mar demorou')), 5500)),
+    new Promise((_, nao) => setTimeout(() => nao(new Error('mar demorou')), 3500)),
   ]).then(() => {
     ajusta();
     raiz.classList.add('mar-vivo');

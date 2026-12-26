@@ -25,29 +25,78 @@ function compila(gl, tipo, fonte) {
   const s = gl.createShader(tipo);
   gl.shaderSource(s, fonte);
   gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-    const erro = gl.getShaderInfoLog(s);
-    gl.deleteShader(s);
-    throw new Error(`shader: ${erro}`);
-  }
   return s;
 }
 
-/** Programa com os uniforms numa tabela: p.u.uTempo é a localização. */
+/**
+ * Programa com os uniforms numa tabela: p.u.uTempo é a localização. Só pede a compilação; a tabela se preenche em
+ * `compilou`, porque perguntar o resultado na hora obriga a página a parar até a placa acabar (no Windows, segundos).
+ */
 export function programa(gl, frag, vert = VERTICE) {
   const p = gl.createProgram();
   gl.attachShader(p, compila(gl, gl.VERTEX_SHADER, vert));
   gl.attachShader(p, compila(gl, gl.FRAGMENT_SHADER, frag));
   gl.bindAttribLocation(p, 0, 'aPos');
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`programa: ${gl.getProgramInfoLog(p)}`);
-  const u = {};
-  const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-  for (let i = 0; i < n; i++) {
-    const { name } = gl.getActiveUniform(p, i);
-    u[name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, name);
+  return { p, u: {}, usa: () => gl.useProgram(p) };
+}
+
+const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+/** Espera a placa compilar os programas, com a página livre, e preenche os uniforms. Rejeita se algum falhar. */
+export async function compilou(gl, ...programas) {
+  const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+  await espera(16);
+  if (paralelo) while (!gl.isContextLost() && !programas.every(({ p }) => gl.getProgramParameter(p, paralelo.COMPLETION_STATUS_KHR))) await espera(16);
+  for (const { p, u } of programas) {
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      const erros = (gl.getAttachedShaders(p) ?? []).map((s) => gl.getShaderInfoLog(s)).join(' ');
+      throw new Error(`programa: ${gl.getProgramInfoLog(p)} ${erros}`);
+    }
+    const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) {
+      const { name } = gl.getActiveUniform(p, i);
+      u[name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, name);
+    }
+    await espera(0);
   }
-  return { p, u, usa: () => gl.useProgram(p) };
+}
+
+/** Quanto a placa leva para fazer um desenho, em ms, sem a página esperar por ela (o melhor de dois, depois de um ensaio). */
+export async function custo(gl, desenha) {
+  let melhor = Infinity;
+  for (let i = 0; i < 3; i++) {
+    desenha();
+    const marca = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    const t0 = performance.now();
+    if (!marca) return 0;
+    gl.flush();
+    while (!gl.isContextLost() && gl.clientWaitSync(marca, 0, 0) === gl.TIMEOUT_EXPIRED) await espera(4);
+    gl.deleteSync(marca);
+    if (i) melhor = Math.min(melhor, performance.now() - t0);
+  }
+  return melhor;
+}
+
+const arquivos = new Map();
+/** O arquivo de uma foto, baixado uma vez só. */
+const arquivo = (url) => {
+  if (!arquivos.has(url)) {
+    const p = fetch(url, { cache: 'force-cache' }).then((r) => { if (!r.ok) throw new Error(url); return r.blob(); });
+    p.catch(() => arquivos.delete(url));
+    arquivos.set(url, p);
+  }
+  return arquivos.get(url);
+};
+
+/**
+ * A foto aberta fora da linha principal e já de cabeça para baixo, pronta para subir (subir uma <img> abre a foto na
+ * hora do desenho e trava a rolagem). largura: abre menor, em pé, para medir.
+ */
+export async function abre(url, { premult = false, largura = 0 } = {}) {
+  const b = await arquivo(url);
+  if (largura) return createImageBitmap(b, { resizeWidth: largura, resizeQuality: 'medium' });
+  return createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: premult ? 'premultiply' : 'none' });
 }
 
 /** O triângulo que cobre a tela inteira (um VAO só para todos os programas). */
